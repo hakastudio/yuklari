@@ -142,9 +142,6 @@ interface SiteFooterProps {
 }
 
 const FOOTER_LINKS: Array<{ id: AppViewId; label: string }> = [
-  { id: 'database-gpx', label: 'Database GPX' },
-  { id: 'buat-rute', label: 'Buat Rute' },
-  { id: 'animasi-lari', label: 'Animasi .MP4' },
   { id: 'tentang', label: 'Tentang' },
   { id: 'panduan', label: 'Panduan' },
   { id: 'legal-syarat', label: 'Syarat' },
