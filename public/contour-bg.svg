@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Seamless periodic topographic waves: exact same Y & horizontal tangent at x=0 and x=640 -->
+    <path d="M0 90 C 110 90, 170 42, 320 42 C 470 42, 530 90, 640 90" stroke="#647494" stroke-opacity="0.16" stroke-width="1.2"/>
+    <path d="M0 128 C 110 128, 170 78, 320 78 C 470 78, 530 128, 640 128" stroke="#647494" stroke-opacity="0.21" stroke-width="1.3"/>
+    <path d="M0 166 C 110 166, 170 116, 320 116 C 470 116, 530 166, 640 166" stroke="#647494" stroke-opacity="0.14" stroke-width="1.1"/>
+
+    <!-- Closed summit hill 1 (left-center) -->
+    <path d="M145 250 C 205 230, 270 258, 280 314 C 290 368, 236 406, 176 398 C 116 390, 82 348, 89 302 C 96 260, 112 260, 145 250 Z" stroke="#647494" stroke-opacity="0.20" stroke-width="1.3"/>
+    <path d="M160 272 C 204 256, 250 276, 258 315 C 265 354, 224 382, 180 375 C 136 368, 110 338, 116 306 C 122 278, 134 279, 160 272 Z" stroke="#B8FF00" stroke-opacity="0.095" stroke-width="1.2"/>
+    <path d="M174 294 C 201 285, 229 297, 233 318 C 237 339, 213 354, 187 350 C 161 346, 146 329, 150 311 C 153 296, 159 297, 174 294 Z" stroke="#647494" stroke-opacity="0.17" stroke-width="1.1"/>
+
+    <!-- Closed ridge summit 2 (right-center, clear of tile borders) -->
+    <path d="M446 226 C 510 202, 574 240, 582 308 C 590 376, 534 426, 464 418 C 394 410, 352 354, 366 294 C 380 240, 402 242, 446 226 Z" stroke="#647494" stroke-opacity="0.19" stroke-width="1.3"/>
+    <path d="M457 253 C 505 235, 550 264, 556 312 C 562 360, 520 398, 468 392 C 416 386, 384 344, 396 301 C 406 262, 422 264, 457 253 Z" stroke="#647494" stroke-opacity="0.14" stroke-width="1.1"/>
+    <path d="M468 280 C 499 268, 528 287, 531 316 C 534 346, 508 369, 474 365 C 440 361, 420 334, 428 308 C 434 285, 445 287, 468 280 Z" stroke="#B8FF00" stroke-opacity="0.09" stroke-width="1.1"/>
+
+    <!-- Seamless periodic lower valley contours -->
+    <path d="M0 492 C 120 492, 190 546, 320 546 C 450 546, 520 492, 640 492" stroke="#647494" stroke-opacity="0.19" stroke-width="1.3"/>
+    <path d="M0 530 C 120 530, 190 584, 320 584 C 450 584, 520 530, 640 530" stroke="#647494" stroke-opacity="0.15" stroke-width="1.1"/>
+    <path d="M0 568 C 120 568, 190 618, 320 618 C 450 618, 520 568, 640 568" stroke="#647494" stroke-opacity="0.11" stroke-width="1"/>
+  </g>
+</svg>

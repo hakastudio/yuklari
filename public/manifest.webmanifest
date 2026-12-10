@@ -1,0 +1,63 @@
+{
+  "name": "yuklari - Alat Lari, Trail & Trekking",
+  "short_name": "yuklari",
+  "description": "Perangkat rute GPX, kalkulator pace, strategi lomba, dan studio video animasi lari MP4 untuk jalan raya, trail, dan pendakian gunung.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070A12",
+  "theme_color": "#070A12",
+  "lang": "id",
+  "categories": ["sports", "fitness", "navigation"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Database GPX",
+      "short_name": "GPX",
+      "description": "Jelajahi dan unduh rute lari, trail, dan gunung",
+      "url": "/#database-gpx",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Animasi Lari MP4",
+      "short_name": "Animasi",
+      "description": "Ubah data Strava atau Live GPS menjadi video animasi MP4",
+      "url": "/#animasi-lari",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Buat Rute Lari",
+      "short_name": "Buat Rute",
+      "description": "Gambar rute lari kota dan pendakian gunung Nusantara",
+      "url": "/#buat-rute",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Running Calculator",
+      "short_name": "Kalkulator",
+      "description": "Hitung Pace Road, Trail GAP, dan estimasi pendakian",
+      "url": "/#running-calculator",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
