@@ -95,12 +95,18 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
 
           <button
             type="button"
-            className="btn btn-primary btn-compact site-mobile-menu-btn"
+            className={`btn site-mobile-menu-btn ${menuOpen ? 'is-open' : ''}`}
             aria-expanded={menuOpen}
             aria-controls="site-mobile-nav-panel"
+            aria-label={menuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+            title={menuOpen ? 'Tutup Menu' : 'Menu Situs'}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {menuOpen ? 'Tutup Menu' : 'Menu Situs'}
+            <span className="hamburger-lines" aria-hidden="true">
+              <span className="hamburger-line hamburger-line-top" />
+              <span className="hamburger-line hamburger-line-mid" />
+              <span className="hamburger-line hamburger-line-bot" />
+            </span>
           </button>
         </div>
       </div>
