@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { CalendarSession, Discipline } from '../types';
+import { downloadBlobFile } from '../utils/download';
 
 interface RunningCalendarProToolProps {
   sessions: CalendarSession[];
@@ -99,14 +100,7 @@ export const RunningCalendarProTool: React.FC<RunningCalendarProToolProps> = ({
     const blob = new Blob([lines.join('\r\n')], {
       type: 'text/calendar;charset=utf-8',
     });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `yuklari-kalender-${selectedMonth}.ics`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    void downloadBlobFile(blob, `yuklari-kalender-${selectedMonth}.ics`);
   };
 
   return (

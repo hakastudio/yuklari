@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">yuklari</string>
-    <string name="title_activity_main">yuklari</string>
+    <string name="app_name">Yuklari</string>
+    <string name="title_activity_main">Yuklari</string>
     <string name="package_name">id.biz.yuklari</string>
     <string name="custom_url_scheme">id.biz.yuklari</string>
 </resources>

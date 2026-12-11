@@ -45,10 +45,14 @@ if ($Variant -eq 'release' -and -not (Test-Path $ksPath)) {
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
-Write-Host "[4/4] Mengompilasi Android APK ($Variant + ABI splits) dengan Gradle..."
+Write-Host "[4/4] Mengompilasi Android APK ($Variant + ABI splits) & AAB dengan Gradle..."
+$gradleFile = Get-Content "$root\android\app\build.gradle" -Raw
+$verMatch = [regex]::Match($gradleFile, 'versionName\s+"([^"]+)"')
+$appVer = if ($verMatch.Success) { $verMatch.Groups[1].Value } else { '1.1.0' }
+
 Set-Location "$root\android"
-$task = if ($Variant -eq 'release') { 'assembleRelease' } else { 'assembleDebug' }
-.\gradlew.bat $task --no-daemon
+$tasks = if ($Variant -eq 'release') { @('assembleRelease', 'bundleRelease') } else { @('assembleDebug') }
+.\gradlew.bat @tasks --no-daemon
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $destDir = Join-Path $root 'release-apk'
@@ -60,8 +64,18 @@ Get-ChildItem $outDir -Filter "*.apk" | ForEach-Object {
           elseif ($_.Name -match 'armeabi-v7a') { 'armeabi-v7a' }
           elseif ($_.Name -match 'universal') { 'universal' }
           else { $Variant }
-  $destFile = Join-Path $destDir "yuklari-v1.0.0-$arch.apk"
+  $destFile = Join-Path $destDir "yuklari-v$appVer-$arch.apk"
   Copy-Item $_.FullName $destFile -Force
   $mb = [Math]::Round((Get-Item $destFile).Length / 1MB, 2)
   Write-Host "Siap: $destFile ($mb MB)"
+}
+
+if ($Variant -eq 'release') {
+  $aabSrc = Join-Path "$root\android\app\build\outputs\bundle\release" 'app-release.aab'
+  if (Test-Path $aabSrc) {
+    $aabDest = Join-Path $destDir "yuklari-v$appVer-playstore.aab"
+    Copy-Item $aabSrc $aabDest -Force
+    $mb = [Math]::Round((Get-Item $aabDest).Length / 1MB, 2)
+    Write-Host "Siap Play Store AAB: $aabDest ($mb MB)"
+  }
 }

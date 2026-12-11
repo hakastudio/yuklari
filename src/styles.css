@@ -57,6 +57,8 @@
 html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
   width: 100%;
   max-width: 100%;
   overflow-x: clip;
@@ -70,6 +72,7 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   line-height: 1.5;
+  overscroll-behavior-y: contain;
   overflow-x: clip;
   position: relative;
 }
@@ -1474,11 +1477,11 @@ body {
 /* STATE 3: Phone (< 680px) */
 @media (max-width: 679px) {
   .site-header-inner {
-    padding: 10px 14px;
+    padding: 10px calc(14px + env(safe-area-inset-right, 0px)) 10px calc(14px + env(safe-area-inset-left, 0px));
   }
 
   .site-container {
-    padding: 20px 14px calc(44px + env(safe-area-inset-bottom, 0px));
+    padding: 20px calc(14px + env(safe-area-inset-right, 0px)) calc(44px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px));
   }
 
   .hero-split {

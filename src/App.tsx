@@ -200,6 +200,37 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [toolSwitcherOpen]);
 
+  useEffect(() => {
+    window.__yuklariHandleAndroidBack = () => {
+      const openDialogCloseBtn = document.querySelector<HTMLButtonElement>(
+        '[role="dialog"] button'
+      );
+      if (openDialogCloseBtn) {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+        return 'handled';
+      }
+      if (toolSwitcherOpen) {
+        setToolSwitcherOpen(false);
+        return 'handled';
+      }
+      if (activeView !== 'beranda') {
+        const nextView: AppViewId = isSitePage(activeView)
+          ? 'beranda'
+          : activeView === 'database-gpx'
+            ? 'beranda'
+            : 'database-gpx';
+        setActiveView(nextView);
+        window.location.hash = nextView;
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return 'handled';
+      }
+      return 'exit';
+    };
+    return () => {
+      delete window.__yuklariHandleAndroidBack;
+    };
+  }, [activeView, toolSwitcherOpen]);
+
   const navigateTo = (id: AppViewId) => {
     setActiveView(id);
     window.location.hash = id;

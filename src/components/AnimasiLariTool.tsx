@@ -14,6 +14,7 @@ import {
   parseStravaTextData,
   triggerGpxDownload,
 } from '../utils/gpx';
+import { downloadBlobFile, downloadDataUrlFile } from '../utils/download';
 import {
   ACTOR_OPTIONS,
   ActorKind,
@@ -1296,18 +1297,14 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
         },
       });
 
-      const url = URL.createObjectURL(result.blob);
-      const a = document.createElement('a');
       const slug = activityTitle
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/(^-|-$)/g, '');
-      a.href = url;
-      a.download = `${slug || 'yuklari-video'}-${videoQuality}.${result.extension}`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      await downloadBlobFile(
+        result.blob,
+        `${slug || 'yuklari-video'}-${videoQuality}.${result.extension}`
+      );
 
       const actualMb = (result.blob.size / (1024 * 1024)).toFixed(2);
       const audioTag = result.hasAudio ? ' + Audio Stereo' : ' (Tanpa Audio)';
@@ -1340,16 +1337,14 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
     renderScene(ctx, exportSpec.width, exportSpec.height, progress);
 
     const url = offscreen.toDataURL('image/png');
-    const a = document.createElement('a');
     const slug = activityTitle
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/(^-|-$)/g, '');
-    a.href = url;
-    a.download = `${slug || 'yuklari-poster'}-${exportSpec.width}x${exportSpec.height}.png`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    downloadDataUrlFile(
+      url,
+      `${slug || 'yuklari-poster'}-${exportSpec.width}x${exportSpec.height}.png`
+    );
   };
 
   // Source handlers

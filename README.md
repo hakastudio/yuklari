@@ -6,10 +6,10 @@
 
 <p>
   <a href="https://github.com/hakastudio/yuklari/releases">
-    <img src="https://img.shields.io/badge/DOWNLOAD%20APK-v1.0.0-B8FF00?style=for-the-badge&labelColor=111625" alt="Download APK v1.0.0" />
+    <img src="https://img.shields.io/badge/DOWNLOAD%20APK-v1.1.0-B8FF00?style=for-the-badge&labelColor=111625" alt="Download APK v1.1.0" />
   </a>
-  <img src="https://img.shields.io/badge/ANDROID-6.0%2B%20(API%2023%2B)-22E5B6?style=for-the-badge&labelColor=111625" alt="Android 6.0+" />
-  <img src="https://img.shields.io/badge/MODE-ANDROID%20%26%20PWA-38BDF8?style=for-the-badge&labelColor=111625" alt="Mode Android dan PWA" />
+  <img src="https://img.shields.io/badge/ANDROID-6.0%2B%20(API%2023%2B%20|%20SDK%2035)-22E5B6?style=for-the-badge&labelColor=111625" alt="Android 6.0+ SDK 35" />
+  <img src="https://img.shields.io/badge/SIGNING-APK%20v1%2Fv2%2Fv3%20%2B%20AAB-38BDF8?style=for-the-badge&labelColor=111625" alt="APK v1 v2 v3 dan AAB" />
 </p>
 
 <table>
@@ -33,13 +33,20 @@
 
 ---
 
-## Download APK
+## Download APK & Play Store AAB
 
-Unduh file `.apk` versi terbaru langsung dari halaman [GitHub Releases](https://github.com/hakastudio/yuklari/releases/tag/v1.0.0):
+Unduh versi terbaru `v1.1.0` langsung dari halaman [GitHub Releases](https://github.com/hakastudio/yuklari/releases/tag/v1.1.0):
 
-- `arm64-v8a` (`yuklari-v1.0.0-arm64-v8a.apk`, ~3.2 MB) | Direkomendasikan untuk mayoritas HP Android 64-bit modern
-- `armeabi-v7a` (`yuklari-v1.0.0-armeabi-v7a.apk`, ~3.2 MB) | Untuk HP Android 32-bit / perangkat lawas
-- `universal` (`yuklari-v1.0.0-universal.apk`, ~3.2 MB) | Kompatibel untuk semua arsitektur perangkat
+- `arm64-v8a` (`yuklari-v1.1.0-arm64-v8a.apk`, ~1.2 MB) | Direkomendasikan untuk mayoritas HP Android 64-bit modern
+- `armeabi-v7a` (`yuklari-v1.1.0-armeabi-v7a.apk`, ~1.2 MB) | Untuk HP Android 32-bit / perangkat lawas
+- `universal` (`yuklari-v1.1.0-universal.apk`, ~1.2 MB) | Kompatibel untuk semua arsitektur perangkat
+- `playstore-aab` (`yuklari-v1.1.0-playstore.aab`, ~1.6 MB) | Bundel Android App Bundle bertanda tangan untuk unggah ke Google Play Console
+
+### Peningkatan Keamanan & Tampilan Android (`v1.1.0`)
+
+- **Kompatibel Android 15 (Target SDK 35) & Notch Safe-Area**: Penyesuaian margin `edge-to-edge` otomatis, tema gelap terkunci (`#070A12`), penonaktifan *Force Dark* otomatis OEM agar warna tetap akurat, serta dukungan tombol Back fisik/gestur untuk menutup modal dan kembali halaman.
+- **Standar Keamanan Play Protect & Play Store**: `usesCleartextTraffic="false"` dengan `network_security_config.xml` ketat HTTPS-only (`certificates src="system"`), `allowBackup="false"` dengan aturan `dataExtractionRules`, R8 code minification & resource shrinking aktif, WebView aman (`allowFileAccess=false`, Safe Browsing aktif, zero mixed content, `webContentsDebuggingEnabled=false`), FileProvider terbatas ke direktori ekspor khusus, serta penandatanganan APK Signature Scheme **v1, v2, dan v3** plus **`.aab`**.
+- **Ekspor File Native Android**: Unduhan `.GPX`, video `.MP4/.WebM`, poster `.PNG`, `.CSV`, dan kalender `.ICS` tersimpan langsung ke `Download/Yuklari` (Android 10+) tanpa izin penyimpanan berisiko.
 
 Atau akses langsung versi Web App (PWA) di [yuklari.biz.id](https://yuklari.biz.id).
 

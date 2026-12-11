@@ -1,4 +1,5 @@
 import { GpxPoint, GpxRouteItem } from '../types';
+import { downloadBlobFile } from './download';
 
 const EARTH_RADIUS_KM = 6371;
 
@@ -438,18 +439,11 @@ ${trkpts}
 export function triggerGpxDownload(route: GpxRouteItem): void {
   const xml = buildGpxXml(route);
   const blob = new Blob([xml], { type: 'application/gpx+xml;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
   const slug = route.title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '');
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `${slug || 'yuklari-rute'}.gpx`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  void downloadBlobFile(blob, `${slug || 'yuklari-rute'}.gpx`);
 }
 
 export function projectPointsToSvg(

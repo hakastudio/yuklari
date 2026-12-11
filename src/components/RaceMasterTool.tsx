@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Discipline, GpxRouteItem, RaceCheckpoint } from '../types';
+import { downloadBlobFile } from '../utils/download';
 
 const DEFAULT_CHECKPOINTS: RaceCheckpoint[] = [
   {
@@ -178,14 +179,7 @@ export const RaceMasterTool: React.FC<RaceMasterToolProps> = ({
     const blob = new Blob([header + body], {
       type: 'text/csv;charset=utf-8',
     });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'yuklari-race-master-plan.csv';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    void downloadBlobFile(blob, 'yuklari-race-master-plan.csv');
   };
 
   const hasTightOrFailedCot = computedRows.some(
