@@ -321,7 +321,7 @@ export const BerandaPage: React.FC<BerandaPageProps> = ({
 
         <div className="discipline-split">
           <div
-            style={{ display: 'grid', gap: '8px' }}
+            className="discipline-tab-list"
             role="tablist"
             aria-label="Pilih kategori olahraga"
           >
@@ -390,7 +390,7 @@ export const BerandaPage: React.FC<BerandaPageProps> = ({
             ))}
           </div>
 
-          <div className="panel" style={{ display: 'grid', gap: '14px' }}>
+          <div className="panel" style={{ display: 'grid', gap: '14px', alignContent: 'start' }}>
             <h3 style={{ margin: 0, fontSize: '1.2rem' }}>
               {activeWorkflow.title}
             </h3>
