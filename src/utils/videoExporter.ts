@@ -19,22 +19,22 @@ const QUALITY_SHORT_EDGE: Record<
 > = {
   '480p': {
     shortPx: 480,
-    bitrate: 2_200_000,
+    bitrate: 2_400_000,
     name: '480p SD (Ringan WhatsApp)',
   },
   '720p': {
     shortPx: 720,
-    bitrate: 4_800_000,
+    bitrate: 5_000_000,
     name: '720p HD (Standar Tajam)',
   },
   '1080p': {
     shortPx: 1080,
-    bitrate: 8_500_000,
+    bitrate: 8_800_000,
     name: '1080p Full HD (Reels / TikTok / Strava)',
   },
   '1440p': {
     shortPx: 1440,
-    bitrate: 14_000_000,
+    bitrate: 14_500_000,
     name: '1440p 2K QHD (Ultra Tajam)',
   },
 };
@@ -68,7 +68,7 @@ export function getVideoResolutionSpec(
 
   const totalSecWithOutro = durationSec + 1;
   const estMb = Number(
-    ((q.bitrate * totalSecWithOutro) / 8 / (1024 * 1024)).toFixed(1)
+    (((q.bitrate + 128_000) * totalSecWithOutro) / 8 / (1024 * 1024)).toFixed(1)
   );
 
   return {
@@ -88,6 +88,7 @@ export interface ExportVideoParams {
   bitrate: number;
   durationSec: number;
   format: VideoFormatId;
+  audioBuffer?: AudioBuffer | null;
   renderFrameAtProgress: (
     ctx: CanvasRenderingContext2D,
     w: number,
@@ -100,13 +101,29 @@ export interface ExportVideoParams {
 export interface ExportVideoResult {
   blob: Blob;
   extension: 'mp4' | 'webm';
+  hasAudio: boolean;
   usedFallbackNotice?: string;
 }
 
+async function resampleAudioBuffer(
+  src: AudioBuffer,
+  targetSampleRate: number
+): Promise<AudioBuffer> {
+  if (src.sampleRate === targetSampleRate) return src;
+  const numCh = Math.min(2, src.numberOfChannels);
+  const frames = Math.ceil(src.duration * targetSampleRate);
+  const offline = new OfflineAudioContext(numCh, frames, targetSampleRate);
+  const node = offline.createBufferSource();
+  node.buffer = src;
+  node.connect(offline.destination);
+  node.start(0);
+  return await offline.startRendering();
+}
+
 /**
- * Encodes an animation directly into an H.264 .mp4 file using WebCodecs + mp4-muxer
- * (faster than real-time, exact frame accuracy), with automatic fallback to MediaRecorder
- * MP4 or WebM when running on browsers without WebCodecs VideoEncoder.
+ * Encodes an animation directly into an H.264 + AAC/Opus .mp4 file using WebCodecs + mp4-muxer
+ * (faster than real-time, exact frame & audio sync), with automatic fallback to MediaRecorder
+ * MP4 or WebM (with live audio stream muxing) when WebCodecs encoders are unavailable.
  */
 export async function exportRouteAnimationVideo(
   params: ExportVideoParams
@@ -118,6 +135,7 @@ export async function exportRouteAnimationVideo(
     bitrate,
     durationSec,
     format,
+    audioBuffer,
     renderFrameAtProgress,
     onProgress,
   } = params;
@@ -130,24 +148,26 @@ export async function exportRouteAnimationVideo(
     throw new Error('Gagal menyiapkan konteks kanvas 2D untuk ekspor video.');
   }
 
-  // Try deterministic H.264 MP4 via WebCodecs + mp4-muxer when format === 'mp4'
+  const wantsAudio = Boolean(audioBuffer && audioBuffer.length > 0);
+
+  // Path A: Deterministic H.264 (+ AAC/Opus) MP4 via WebCodecs + mp4-muxer
   if (
     format === 'mp4' &&
     typeof VideoEncoder !== 'undefined' &&
     typeof VideoFrame !== 'undefined'
   ) {
-    const candidateCodecs = [
-      'avc1.640034', // High Profile Level 5.2 (supports up to 4K)
-      'avc1.4d0034', // Main Profile Level 5.2
-      'avc1.420034', // Baseline Level 5.2
-      'avc1.64002a', // High Profile Level 4.2 (1080p)
-      'avc1.4d002a', // Main Profile Level 4.2
-      'avc1.42002a', // Baseline Level 4.2
-      'avc1.42001f', // Baseline Level 3.1 (720p)
+    const candidateVideoCodecs = [
+      'avc1.640034',
+      'avc1.4d0034',
+      'avc1.420034',
+      'avc1.64002a',
+      'avc1.4d002a',
+      'avc1.42002a',
+      'avc1.42001f',
     ];
 
-    let chosenCodec: string | null = null;
-    for (const c of candidateCodecs) {
+    let chosenVideoCodec: string | null = null;
+    for (const c of candidateVideoCodecs) {
       try {
         const check = await VideoEncoder.isConfigSupported({
           codec: c,
@@ -157,7 +177,7 @@ export async function exportRouteAnimationVideo(
           framerate: fps,
         });
         if (check.supported) {
-          chosenCodec = c;
+          chosenVideoCodec = c;
           break;
         }
       } catch {
@@ -165,7 +185,70 @@ export async function exportRouteAnimationVideo(
       }
     }
 
-    if (chosenCodec) {
+    // Probe WebCodecs AudioEncoder if soundtrack was selected
+    let chosenAudioPlan: {
+      webCodecsCodec: string;
+      muxerCodec: 'aac' | 'opus';
+      preparedBuffer: AudioBuffer;
+      numberOfChannels: number;
+      sampleRate: number;
+    } | null = null;
+
+    if (
+      wantsAudio &&
+      audioBuffer &&
+      typeof AudioEncoder !== 'undefined' &&
+      typeof AudioData !== 'undefined'
+    ) {
+      const numChannels = Math.min(2, audioBuffer.numberOfChannels);
+      // 1. Probe AAC-LC (universal support across WhatsApp, IG Reels, TikTok, QuickTime, Android/iOS)
+      try {
+        const aacCheck = await AudioEncoder.isConfigSupported({
+          codec: 'mp4a.40.2',
+          sampleRate: audioBuffer.sampleRate,
+          numberOfChannels: numChannels,
+          bitrate: 128_000,
+        });
+        if (aacCheck.supported) {
+          chosenAudioPlan = {
+            webCodecsCodec: 'mp4a.40.2',
+            muxerCodec: 'aac',
+            preparedBuffer: audioBuffer,
+            numberOfChannels: numChannels,
+            sampleRate: audioBuffer.sampleRate,
+          };
+        }
+      } catch {
+        // Fallback to Opus probe
+      }
+
+      // 2. Probe Opus (48 kHz) if AAC-LC is not available on this OS/browser
+      if (!chosenAudioPlan) {
+        try {
+          const opusCheck = await AudioEncoder.isConfigSupported({
+            codec: 'opus',
+            sampleRate: 48000,
+            numberOfChannels: numChannels,
+            bitrate: 128_000,
+          });
+          if (opusCheck.supported) {
+            const resampled = await resampleAudioBuffer(audioBuffer, 48000);
+            chosenAudioPlan = {
+              webCodecsCodec: 'opus',
+              muxerCodec: 'opus',
+              preparedBuffer: resampled,
+              numberOfChannels: numChannels,
+              sampleRate: 48000,
+            };
+          }
+        } catch {
+          // Will fall through to MediaRecorder if audio is required
+        }
+      }
+    }
+
+    // Proceed with WebCodecs MP4 when video codec is supported AND (either no audio requested OR audio encoder is ready)
+    if (chosenVideoCodec && (!wantsAudio || chosenAudioPlan !== null)) {
       const target = new ArrayBufferTarget();
       const muxer = new Muxer({
         target,
@@ -174,22 +257,33 @@ export async function exportRouteAnimationVideo(
           width,
           height,
         },
+        ...(chosenAudioPlan
+          ? {
+              audio: {
+                codec: chosenAudioPlan.muxerCodec,
+                numberOfChannels: chosenAudioPlan.numberOfChannels,
+                sampleRate: chosenAudioPlan.sampleRate,
+              },
+            }
+          : {}),
         fastStart: 'in-memory',
       });
 
       let encoderError: Error | null = null;
-      const encoder = new VideoEncoder({
+      const videoEncoder = new VideoEncoder({
         output: (chunk, meta) => {
           muxer.addVideoChunk(chunk, meta);
         },
         error: (err) => {
           encoderError =
-            err instanceof Error ? err : new Error('Gagal mengenkode H.264 MP4');
+            err instanceof Error
+              ? err
+              : new Error('Gagal mengenkode stream video H.264 MP4');
         },
       });
 
-      encoder.configure({
-        codec: chosenCodec,
+      videoEncoder.configure({
+        codec: chosenVideoCodec,
         width,
         height,
         bitrate,
@@ -197,16 +291,14 @@ export async function exportRouteAnimationVideo(
       });
 
       const activeFrames = Math.max(30, Math.round(durationSec * fps));
-      const outroHoldFrames = Math.round(fps * 1.0); // Hold 100% finish screen for 1 second
+      const outroHoldFrames = Math.round(fps * 1.0);
       const totalFrames = activeFrames + outroHoldFrames;
 
       for (let i = 0; i < totalFrames; i++) {
         if (encoderError) throw encoderError;
 
         const p =
-          i < activeFrames
-            ? i / Math.max(1, activeFrames - 1)
-            : 1;
+          i < activeFrames ? i / Math.max(1, activeFrames - 1) : 1;
         renderFrameAtProgress(ctx, width, height, p);
 
         const timestampUs = Math.round((i * 1_000_000) / fps);
@@ -217,19 +309,84 @@ export async function exportRouteAnimationVideo(
         });
 
         const keyFrame = i % (fps * 2) === 0;
-        encoder.encode(frame, { keyFrame });
+        videoEncoder.encode(frame, { keyFrame });
         frame.close();
 
-        // Yield periodically to keep UI responsive & avoid encoder queue backpressure
-        if (i % 6 === 0 || encoder.encodeQueueSize > 10) {
-          onProgress((i + 1) / totalFrames);
+        if (i % 6 === 0 || videoEncoder.encodeQueueSize > 10) {
+          const videoWeight = chosenAudioPlan ? 0.9 : 1.0;
+          onProgress(((i + 1) / totalFrames) * videoWeight);
           await new Promise((r) => window.setTimeout(r, 0));
         }
       }
 
-      await encoder.flush();
-      encoder.close();
+      await videoEncoder.flush();
+      videoEncoder.close();
       if (encoderError) throw encoderError;
+
+      // Encode & mux full stereo soundtrack if selected
+      if (chosenAudioPlan) {
+        let audioErr: Error | null = null;
+        const audioEncoder = new AudioEncoder({
+          output: (chunk, meta) => {
+            muxer.addAudioChunk(chunk, meta);
+          },
+          error: (err) => {
+            audioErr =
+              err instanceof Error
+                ? err
+                : new Error('Gagal mengenkode jalur audio MP4');
+          },
+        });
+
+        audioEncoder.configure({
+          codec: chosenAudioPlan.webCodecsCodec,
+          sampleRate: chosenAudioPlan.sampleRate,
+          numberOfChannels: chosenAudioPlan.numberOfChannels,
+          bitrate: 128_000,
+        });
+
+        const buf = chosenAudioPlan.preparedBuffer;
+        const sr = chosenAudioPlan.sampleRate;
+        const numCh = chosenAudioPlan.numberOfChannels;
+        const totalVideoSec = totalFrames / fps;
+        const maxSamples = Math.min(
+          buf.length,
+          Math.round(totalVideoSec * sr)
+        );
+        const ch0 = buf.getChannelData(0);
+        const ch1 = numCh > 1 ? buf.getChannelData(1) : ch0;
+        const blockSize = 1024;
+
+        for (let offset = 0; offset < maxSamples; offset += blockSize) {
+          if (audioErr) throw audioErr;
+          const count = Math.min(blockSize, maxSamples - offset);
+          const planar = new Float32Array(count * numCh);
+          planar.set(ch0.subarray(offset, offset + count), 0);
+          if (numCh > 1) {
+            planar.set(ch1.subarray(offset, offset + count), count);
+          }
+
+          const tsUs = Math.round((offset * 1_000_000) / sr);
+          const audioData = new AudioData({
+            format: 'f32-planar',
+            sampleRate: sr,
+            numberOfFrames: count,
+            numberOfChannels: numCh,
+            timestamp: tsUs,
+            data: planar,
+          });
+          audioEncoder.encode(audioData);
+          audioData.close();
+
+          if (audioEncoder.encodeQueueSize > 24) {
+            await new Promise((r) => window.setTimeout(r, 0));
+          }
+        }
+
+        await audioEncoder.flush();
+        audioEncoder.close();
+        if (audioErr) throw audioErr;
+      }
 
       muxer.finalize();
       onProgress(1);
@@ -237,11 +394,12 @@ export async function exportRouteAnimationVideo(
       return {
         blob: new Blob([target.buffer], { type: 'video/mp4' }),
         extension: 'mp4',
+        hasAudio: Boolean(chosenAudioPlan),
       };
     }
   }
 
-  // Real-time MediaRecorder path (for WebM OR fallback MP4 if MediaRecorder supports video/mp4)
+  // Path B: Real-time MediaRecorder (for WebM OR fallback MP4 with live AudioContext stream)
   if (
     typeof MediaRecorder === 'undefined' ||
     typeof offscreen.captureStream !== 'function'
@@ -251,16 +409,21 @@ export async function exportRouteAnimationVideo(
     );
   }
 
-  const mp4Mimes = [
-    'video/mp4;codecs=avc1.42E01E',
-    'video/mp4;codecs=avc1',
-    'video/mp4',
-  ];
-  const webmMimes = [
-    'video/webm;codecs=vp9',
-    'video/webm;codecs=vp8',
-    'video/webm',
-  ];
+  const mp4Mimes = wantsAudio
+    ? [
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/mp4;codecs=avc1,mp4a.40.2',
+        'video/mp4',
+      ]
+    : ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4'];
+
+  const webmMimes = wantsAudio
+    ? [
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm',
+      ]
+    : ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
 
   let selectedMime = '';
   let outExt: 'mp4' | 'webm' = format;
@@ -274,12 +437,14 @@ export async function exportRouteAnimationVideo(
     } else {
       const foundWebm = webmMimes.find((m) => MediaRecorder.isTypeSupported(m));
       if (!foundWebm) {
-        throw new Error('Tidak ada codec rekaman video yang didukung browser ini.');
+        throw new Error(
+          'Tidak ada codec rekaman video yang didukung browser ini.'
+        );
       }
       selectedMime = foundWebm;
       outExt = 'webm';
       fallbackNotice =
-        'Browser ini belum mendukung enkoder H.264 MP4 langsung, sehingga video disimpan dalam format .webm.';
+        'Browser ini belum mendukung enkoder H.264+AAC MP4 langsung, sehingga video+audio disimpan dalam format .webm.';
     }
   } else {
     selectedMime =
@@ -287,7 +452,9 @@ export async function exportRouteAnimationVideo(
     if (!selectedMime) {
       const foundMp4 = mp4Mimes.find((m) => MediaRecorder.isTypeSupported(m));
       if (!foundMp4) {
-        throw new Error('Tidak ada codec rekaman video yang didukung browser ini.');
+        throw new Error(
+          'Tidak ada codec rekaman video yang didukung browser ini.'
+        );
       }
       selectedMime = foundMp4;
       outExt = 'mp4';
@@ -295,34 +462,82 @@ export async function exportRouteAnimationVideo(
   }
 
   return new Promise<ExportVideoResult>((resolve, reject) => {
-    const stream = offscreen.captureStream(fps);
-    const recorder = new MediaRecorder(stream, {
+    const canvasStream = offscreen.captureStream(fps);
+    let recAudioCtx: AudioContext | null = null;
+    let recAudioSrc: AudioBufferSourceNode | null = null;
+
+    const tracks: MediaStreamTrack[] = [...canvasStream.getVideoTracks()];
+
+    if (wantsAudio && audioBuffer) {
+      try {
+        const AudioCtx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext?: typeof AudioContext })
+            .webkitAudioContext;
+        if (AudioCtx) {
+          recAudioCtx = new AudioCtx();
+          const dest = recAudioCtx.createMediaStreamDestination();
+          recAudioSrc = recAudioCtx.createBufferSource();
+          recAudioSrc.buffer = audioBuffer;
+          recAudioSrc.connect(dest);
+          tracks.push(...dest.stream.getAudioTracks());
+        }
+      } catch {
+        // Proceed without audio track if browser blocks AudioContext
+      }
+    }
+
+    const combinedStream = new MediaStream(tracks);
+    const recorder = new MediaRecorder(combinedStream, {
       mimeType: selectedMime,
       videoBitsPerSecond: bitrate,
+      ...(tracks.length > 1 ? { audioBitsPerSecond: 128_000 } : {}),
     });
     const chunks: BlobPart[] = [];
+
+    const cleanupAudio = () => {
+      if (recAudioSrc) {
+        try {
+          recAudioSrc.stop();
+        } catch {
+          // Ignore
+        }
+      }
+      if (recAudioCtx) {
+        recAudioCtx.close().catch(() => {});
+      }
+    };
 
     recorder.ondataavailable = (e) => {
       if (e.data && e.data.size > 0) chunks.push(e.data);
     };
     recorder.onerror = () => {
-      reject(new Error('Terjadi gangguan saat merekam stream video kanvas.'));
+      cleanupAudio();
+      reject(
+        new Error('Terjadi gangguan saat merekam stream video dan audio.')
+      );
     };
     recorder.onstop = () => {
+      cleanupAudio();
       onProgress(1);
       resolve({
         blob: new Blob(chunks, {
           type: outExt === 'mp4' ? 'video/mp4' : 'video/webm',
         }),
         extension: outExt,
+        hasAudio: tracks.length > 1,
         usedFallbackNotice: fallbackNotice,
       });
     };
 
     renderFrameAtProgress(ctx, width, height, 0);
     recorder.start(150);
+    if (recAudioCtx && recAudioSrc) {
+      recAudioCtx.resume().catch(() => {});
+      recAudioSrc.start(0);
+    }
 
-    const totalMs = (durationSec + 0.8) * 1000;
+    const totalMs = (durationSec + 0.95) * 1000;
     const activeMs = durationSec * 1000;
     const t0 = performance.now();
 
