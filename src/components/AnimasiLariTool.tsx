@@ -138,7 +138,7 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
   // Map Style, Camera 2.5D Follow, Route Color & HUD Mode
   const [mapStyle, setMapStyle] = useState<MapStyleId>(() =>
     defaultRoute?.discipline === 'TREK' || defaultRoute?.discipline === 'TRAIL'
-      ? 'cyclosm-topo'
+      ? 'esri-topo'
       : 'osm-standard'
   );
   const [cameraMode, setCameraMode] = useState<CameraMode>('chase-iso');
@@ -165,6 +165,7 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
   const [customAudioBuffer, setCustomAudioBuffer] =
     useState<AudioBuffer | null>(null);
   const [customAudioName, setCustomAudioName] = useState<string>('');
+  const [customAudioStartSec, setCustomAudioStartSec] = useState<number>(0);
   const [isTestingAudio, setIsTestingAudio] = useState<boolean>(false);
 
   // Video Format, Aspect Ratio & Download Resolution Controls
@@ -239,10 +240,10 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
     setDiscipline(initialRoute.discipline);
     setActorKind(defaultActorForDiscipline(initialRoute.discipline));
     if (initialRoute.discipline === 'TREK') {
-      setMapStyle('cyclosm-topo');
+      setMapStyle('esri-topo');
       setFollowZoomMeters(950);
     } else if (initialRoute.discipline === 'TRAIL') {
-      setMapStyle('cyclosm-topo');
+      setMapStyle('esri-topo');
       setFollowZoomMeters(680);
     } else {
       setMapStyle('osm-standard');
@@ -270,7 +271,7 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
     };
   }, []);
 
-  // Synthesize or adapt the active soundtrack whenever track, duration, volume, or custom buffer changes
+  // Synthesize or adapt the active soundtrack to match exact video duration (+1s outro climax)
   useEffect(() => {
     let cancelled = false;
     const prepare = async () => {
@@ -278,12 +279,13 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
         const buf = await buildSoundtrackAudioBuffer({
           trackId: audioTrackId,
           totalDurationSec: durationVideoSec + 1,
+          activeDurationSec: durationVideoSec,
           volume: audioVolumePct / 100,
           customSourceBuffer: customAudioBuffer,
+          customStartOffsetSec: customAudioStartSec,
         });
         if (!cancelled) {
           preparedAudioRef.current = buf;
-          // If user already interacted and preview is actively playing, sync live sound
           if (
             userHasInteractedRef.current &&
             isPlaying &&
@@ -313,6 +315,7 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
     durationVideoSec,
     audioVolumePct,
     customAudioBuffer,
+    customAudioStartSec,
     isPlaying,
     isPreviewMuted,
     isExportingVideo,
@@ -457,7 +460,7 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
         mapStyle === 'radar-dark' ||
         mapStyle === 'esri-satellite';
       const isMountainMap =
-        mapStyle === 'cyclosm-topo' ||
+        mapStyle === 'opentopomap' ||
         mapStyle === 'esri-topo' ||
         mapStyle === 'esri-satellite';
 
@@ -987,6 +990,59 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
     ]
   );
 
+  // Pre-warm preview map tiles along the route so scrolling/playing preview stays uniform with zero checkerboards
+  useEffect(() => {
+    if (mapStyle === 'radar-dark' || worldFrames.length < 2) return;
+    let cancelled = false;
+    const uPrev = Math.min(previewSpec.width, previewSpec.height) / 540;
+    const zoomScalePrev = mapCameraPlan.baseZoomScale * uPrev;
+    const pitchPrev =
+      cameraMode === 'overview'
+        ? 1.0
+        : cameraMode === 'follow-north'
+        ? 0.82
+        : 0.78;
+
+    const centers: Array<{ wx: number; wy: number }> = [];
+    if (cameraMode === 'overview') {
+      centers.push(
+        latLonToWorldPx(
+          mapCameraPlan.overviewCenterLat,
+          mapCameraPlan.overviewCenterLon,
+          mapCameraPlan.tileZoom
+        )
+      );
+    } else {
+      const samples = 18;
+      for (let i = 0; i <= samples; i++) {
+        const idx = Math.min(
+          worldFrames.length - 1,
+          Math.round((i / samples) * (worldFrames.length - 1))
+        );
+        centers.push({ wx: worldFrames[idx].wx, wy: worldFrames[idx].wy });
+      }
+    }
+
+    prefetchTilesForVideoExport({
+      styleId: mapStyle,
+      sampleWorldCenters: centers,
+      tileZoom: mapCameraPlan.tileZoom,
+      canvasW: previewSpec.width,
+      canvasH: previewSpec.height,
+      zoomScale: zoomScalePrev,
+      pitchSquash: pitchPrev,
+      maxTiles: 96,
+    }).then(() => {
+      if (!cancelled) {
+        setTileRenderTick((t) => (t + 1) % 100000);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [mapStyle, cameraMode, mapCameraPlan, worldFrames, previewSpec]);
+
   // Paint interactive preview canvas (repaints on progress change OR newly arrived map tiles)
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -996,7 +1052,7 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
     renderScene(ctx, previewSpec.width, previewSpec.height, progress);
   }, [renderScene, previewSpec, progress, tileRenderTick]);
 
-  // Live preview requestAnimationFrame loop
+  // Live preview requestAnimationFrame loop (includes synced 1.0s finish outro to match audio + exported video!)
   useEffect(() => {
     if (!isPlaying) {
       animStartRef.current = null;
@@ -1004,16 +1060,18 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
     }
 
     let rafId = 0;
+    const activeDur = Math.max(3, durationVideoSec);
+    const totalPreviewDur = activeDur + 1.0;
+
     const step = (timestamp: number) => {
       if (animStartRef.current === null) {
         animStartRef.current = timestamp;
       }
-      const elapsedSec = (timestamp - animStartRef.current) / 1000;
-      const nextP =
-        startOffsetProgressRef.current +
-        elapsedSec / Math.max(3, durationVideoSec);
+      const elapsedSec =
+        startOffsetProgressRef.current * activeDur +
+        (timestamp - animStartRef.current) / 1000;
 
-      if (nextP >= 1) {
+      if (elapsedSec >= totalPreviewDur) {
         setProgress(1);
         setIsPlaying(false);
         soundCtrlRef.current?.stopSource();
@@ -1021,6 +1079,7 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
         return;
       }
 
+      const nextP = Math.min(1, elapsedSec / activeDur);
       setProgress(nextP);
       rafId = window.requestAnimationFrame(step);
     };
@@ -1051,8 +1110,10 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
           buf = await buildSoundtrackAudioBuffer({
             trackId: audioTrackId,
             totalDurationSec: durationVideoSec + 1,
+            activeDurationSec: durationVideoSec,
             volume: audioVolumePct / 100,
             customSourceBuffer: customAudioBuffer,
+            customStartOffsetSec: customAudioStartSec,
           });
           preparedAudioRef.current = buf;
         }
@@ -1077,8 +1138,10 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
     const buf = await buildSoundtrackAudioBuffer({
       trackId: audioTrackId,
       totalDurationSec: durationVideoSec + 1,
+      activeDurationSec: durationVideoSec,
       volume: audioVolumePct / 100,
       customSourceBuffer: customAudioBuffer,
+      customStartOffsetSec: customAudioStartSec,
     });
     preparedAudioRef.current = buf;
     if (!buf) {
@@ -1111,10 +1174,11 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
       const decoded = await decodeUserAudioFile(file);
       setCustomAudioBuffer(decoded);
       setCustomAudioName(file.name);
+      setCustomAudioStartSec(0);
       setAudioTrackId('custom');
       setStatusBanner({
         kind: 'ok',
-        msg: `Audio "${file.name}" (${decoded.duration.toFixed(1)} detik) siap digabungkan ke video animasi.`,
+        msg: `Audio "${file.name}" (${decoded.duration.toFixed(1)} detik) dimuat dan siap disinkronkan ke durasi video (${durationVideoSec}d + 1d Outro).`,
       });
     } catch {
       setStatusBanner({
@@ -1194,18 +1258,20 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
         });
       }
 
-      // 2. Render exact stereo soundtrack AudioBuffer
+      // 2. Render exact stereo soundtrack AudioBuffer fitted to video duration (+1s outro climax)
       let exportAudioBuf: AudioBuffer | null = null;
       if (audioTrackId !== 'none' && audioVolumePct > 0) {
         setStatusBanner({
           kind: 'loading',
-          msg: 'Menyiapkan jalur musik stereo untuk digabungkan ke video...',
+          msg: 'Menyiapkan jalur musik stereo tersinkron untuk digabungkan ke video...',
         });
         exportAudioBuf = await buildSoundtrackAudioBuffer({
           trackId: audioTrackId,
           totalDurationSec: durationVideoSec + 1,
+          activeDurationSec: durationVideoSec,
           volume: audioVolumePct / 100,
           customSourceBuffer: customAudioBuffer,
+          customStartOffsetSec: customAudioStartSec,
         });
       }
 
@@ -1298,10 +1364,10 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
     setDiscipline(found.discipline);
     setActorKind(defaultActorForDiscipline(found.discipline));
     if (found.discipline === 'TREK') {
-      setMapStyle('cyclosm-topo');
+      setMapStyle('esri-topo');
       setFollowZoomMeters(950);
     } else if (found.discipline === 'TRAIL') {
-      setMapStyle('cyclosm-topo');
+      setMapStyle('esri-topo');
       setFollowZoomMeters(680);
     } else {
       setMapStyle('osm-standard');
@@ -1339,7 +1405,7 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
       if (parsedStats.elevGainM >= 260 || maxElevation >= 850) {
         setDiscipline('TREK');
         setActorKind('trail-hiker');
-        setMapStyle('cyclosm-topo');
+        setMapStyle('esri-topo');
         setFollowZoomMeters(950);
       }
 
@@ -1380,7 +1446,7 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
       if (parsedStats.elevGainM >= 260 || maxElevation >= 850) {
         setDiscipline('TREK');
         setActorKind('trail-hiker');
-        setMapStyle('cyclosm-topo');
+        setMapStyle('esri-topo');
         setFollowZoomMeters(950);
       }
 
@@ -2035,58 +2101,125 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
               <div
                 className="inset-box"
                 style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '8px',
+                  display: 'grid',
+                  gap: '10px',
                   fontSize: '0.83rem',
                 }}
               >
-                <span>
-                  {customAudioName
-                    ? `Lagu aktif: ${customAudioName}`
-                    : 'Belum ada file musik yang dipilih.'}
-                </span>
-                <button
-                  type="button"
-                  className="btn btn-compact"
-                  onClick={() => audioFileInputRef.current?.click()}
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '8px',
+                  }}
                 >
-                  {customAudioName ? 'Ganti File Lagu' : 'Pilih File Lagu'}
-                </button>
+                  <span>
+                    {customAudioName
+                      ? `Lagu aktif: ${customAudioName} (${(customAudioBuffer?.duration ?? 0).toFixed(1)}d)`
+                      : 'Belum ada file musik yang dipilih.'}
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn-compact"
+                    onClick={() => audioFileInputRef.current?.click()}
+                  >
+                    {customAudioName ? 'Ganti File Lagu' : 'Pilih File Lagu'}
+                  </button>
+                </div>
+
+                {customAudioBuffer && (
+                  <div className="two-col-grid" style={{ alignItems: 'end' }}>
+                    <div className="field-group">
+                      <label htmlFor="an-audio-offset" className="field-label">
+                        Mulai Lagu dari Detik ke-{customAudioStartSec}s
+                      </label>
+                      <input
+                        id="an-audio-offset"
+                        type="range"
+                        min={0}
+                        max={Math.max(
+                          0,
+                          Math.floor(customAudioBuffer.duration - 2)
+                        )}
+                        step={1}
+                        value={customAudioStartSec}
+                        onChange={(e) =>
+                          setCustomAudioStartSec(Number(e.target.value))
+                        }
+                        style={{ width: '100%', minHeight: '44px' }}
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      className="btn btn-compact"
+                      onClick={() => {
+                        const clipFit = Math.max(
+                          4,
+                          Math.min(
+                            45,
+                            Math.round(
+                              Math.max(
+                                4,
+                                customAudioBuffer.duration -
+                                  customAudioStartSec -
+                                  1
+                              )
+                            )
+                          )
+                        );
+                        setDurationVideoSec(clipFit);
+                      }}
+                    >
+                      Samakan Durasi Video ke Lagu
+                    </button>
+                  </div>
+                )}
               </div>
             )}
 
             {audioTrackId !== 'none' && (
-              <div className="two-col-grid" style={{ alignItems: 'end' }}>
-                <div className="field-group">
-                  <label htmlFor="an-vol" className="field-label">
-                    Volume Audio ({audioVolumePct}%)
-                  </label>
-                  <input
-                    id="an-vol"
-                    type="range"
-                    min={10}
-                    max={100}
-                    step={5}
-                    value={audioVolumePct}
-                    onChange={(e) => setAudioVolumePct(Number(e.target.value))}
-                    style={{ width: '100%', minHeight: '44px' }}
-                  />
+              <>
+                <div className="two-col-grid" style={{ alignItems: 'end' }}>
+                  <div className="field-group">
+                    <label htmlFor="an-vol" className="field-label">
+                      Volume Audio ({audioVolumePct}%)
+                    </label>
+                    <input
+                      id="an-vol"
+                      type="range"
+                      min={10}
+                      max={100}
+                      step={5}
+                      value={audioVolumePct}
+                      onChange={(e) => setAudioVolumePct(Number(e.target.value))}
+                      style={{ width: '100%', minHeight: '44px' }}
+                    />
+                  </div>
+
+                  <div style={{ display: 'flex', gap: '8px' }}>
+                    <button
+                      type="button"
+                      className="btn btn-compact"
+                      style={{ flex: 1 }}
+                      onClick={handleTestAudioSample}
+                    >
+                      {isTestingAudio ? 'Hentikan Tes' : 'Tes Dengar Musik'}
+                    </button>
+                  </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '8px' }}>
-                  <button
-                    type="button"
-                    className="btn btn-compact"
-                    style={{ flex: 1 }}
-                    onClick={handleTestAudioSample}
-                  >
-                    {isTestingAudio ? 'Hentikan Tes' : 'Tes Dengar Musik'}
-                  </button>
+                <div
+                  className="inset-box mono"
+                  style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}
+                >
+                  Sinkronisasi Audio: Tersambung penuh ke durasi{' '}
+                  <strong>{durationVideoSec}d + 1d Outro ({durationVideoSec + 1}.0s)</strong>{' '}
+                  dengan klimaks garis finish &amp; fade-out otomatis.
                 </div>
-              </div>
+              </>
             )}
           </div>
 
@@ -2120,7 +2253,7 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
 
               <div className="field-group">
                 <label htmlFor="an-dur" className="field-label">
-                  Durasi Video
+                  Durasi Video &amp; Musik ({durationVideoSec}d + 1d Outro)
                 </label>
                 <select
                   id="an-dur"
@@ -2128,10 +2261,16 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
                   value={durationVideoSec}
                   onChange={(e) => setDurationVideoSec(Number(e.target.value))}
                 >
-                  <option value={6}>6 Detik (+1d Outro)</option>
-                  <option value={10}>10 Detik (+1d Outro)</option>
-                  <option value={15}>15 Detik (+1d Outro)</option>
-                  <option value={22}>22 Detik (+1d Outro)</option>
+                  <option value={6}>6 Detik (+1d Outro = 7d)</option>
+                  <option value={10}>10 Detik (+1d Outro = 11d)</option>
+                  <option value={15}>15 Detik (+1d Outro = 16d)</option>
+                  <option value={22}>22 Detik (+1d Outro = 23d)</option>
+                  <option value={30}>30 Detik (+1d Outro = 31d)</option>
+                  {![6, 10, 15, 22, 30].includes(durationVideoSec) && (
+                    <option value={durationVideoSec}>
+                      {durationVideoSec} Detik (+1d Outro = {durationVideoSec + 1}d)
+                    </option>
+                  )}
                 </select>
               </div>
             </div>

@@ -287,14 +287,25 @@ function schedulePluckOrPadNote(
 export async function buildSoundtrackAudioBuffer(params: {
   trackId: AudioTrackId;
   totalDurationSec: number;
+  activeDurationSec?: number;
   volume: number;
   customSourceBuffer?: AudioBuffer | null;
+  customStartOffsetSec?: number;
 }): Promise<AudioBuffer | null> {
-  const { trackId, totalDurationSec, volume, customSourceBuffer } = params;
+  const {
+    trackId,
+    totalDurationSec,
+    activeDurationSec = Math.max(2, totalDurationSec - 1),
+    volume,
+    customSourceBuffer,
+    customStartOffsetSec = 0,
+  } = params;
   const clampedVol = Math.max(0, Math.min(1.2, volume));
   if (trackId === 'none' || clampedVol <= 0.001) return null;
 
   const dur = Math.max(2, totalDurationSec);
+  const activeDur = Math.max(1.5, Math.min(dur, activeDurationSec));
+  const outroLen = Math.max(0.45, dur - activeDur);
   const totalFrames = Math.ceil(dur * SAMPLE_RATE);
 
   if (trackId === 'custom') {
@@ -302,20 +313,28 @@ export async function buildSoundtrackAudioBuffer(params: {
     const offline = new OfflineAudioContext(2, totalFrames, SAMPLE_RATE);
     const master = offline.createGain();
     master.gain.setValueAtTime(0.001, 0);
-    master.gain.linearRampToValueAtTime(clampedVol, 0.15);
-    master.gain.setValueAtTime(clampedVol, Math.max(0.2, dur - 0.85));
+    master.gain.linearRampToValueAtTime(clampedVol, Math.min(0.2, activeDur * 0.2));
+    master.gain.setValueAtTime(clampedVol, Math.max(0.25, dur - Math.min(1.15, outroLen + 0.35)));
     master.gain.linearRampToValueAtTime(0.0001, dur);
     master.connect(offline.destination);
 
-    // Loop custom audio seamlessly if shorter than video duration
-    let cursor = 0;
-    const clipDur = Math.max(0.2, customSourceBuffer.duration);
-    while (cursor < dur) {
+    // Trim from user-chosen start offset & loop seamlessly to fill exact video duration
+    const clipTotal = Math.max(0.3, customSourceBuffer.duration);
+    const safeOffset = Math.max(0, Math.min(Math.max(0, clipTotal - 0.5), customStartOffsetSec));
+    const firstSegLen = Math.max(0.25, clipTotal - safeOffset);
+
+    const firstSrc = offline.createBufferSource();
+    firstSrc.buffer = customSourceBuffer;
+    firstSrc.connect(master);
+    firstSrc.start(0, safeOffset, Math.min(dur, firstSegLen));
+
+    let cursor = firstSegLen;
+    while (cursor < dur - 0.05) {
       const src = offline.createBufferSource();
       src.buffer = customSourceBuffer;
       src.connect(master);
-      src.start(cursor);
-      cursor += clipDur;
+      src.start(cursor, 0, Math.min(clipTotal, dur - cursor));
+      cursor += clipTotal;
     }
     return await offline.startRendering();
   }
@@ -387,11 +406,11 @@ export async function buildSoundtrackAudioBuffer(params: {
       bt += 1.75 + (birdIdx % 3) * 0.35;
     }
 
-    // Soft rhythmic trail/road footsteps (~166 SPM = 0.36s per step) + warm ambient chord drone
+    // Soft rhythmic trail/road footsteps stop right at activeDur finish line
     const stepInterval = 0.36;
     let st = 0.1;
     let stepCount = 0;
-    while (st < dur - 0.2) {
+    while (st < activeDur - 0.12) {
       const n = offline.createBufferSource();
       n.buffer = noiseBuf;
       const lp = offline.createBiquadFilter();
@@ -410,14 +429,14 @@ export async function buildSoundtrackAudioBuffer(params: {
       stepCount++;
     }
 
-    // Gentle warm sunrise acoustic fifths drone
+    // Gentle warm sunrise acoustic fifths drone + bright finish resolution chime
     const padChords = [
       [60, 67, 72],
       [65, 69, 76],
     ];
     let pt = 0;
     let ci = 0;
-    while (pt < dur) {
+    while (pt < activeDur - 0.25) {
       const ch = padChords[ci % padChords.length];
       ch.forEach((m, idx) =>
         schedulePluckOrPadNote(
@@ -425,7 +444,7 @@ export async function buildSoundtrackAudioBuffer(params: {
           compressor,
           m,
           pt,
-          Math.min(3.8, dur - pt),
+          Math.min(3.8, activeDur - pt + 0.2),
           'epiano',
           0.06,
           (idx - 1) * 0.3
@@ -434,6 +453,20 @@ export async function buildSoundtrackAudioBuffer(params: {
       pt += 3.6;
       ci++;
     }
+
+    // Finish chime across outro
+    [60, 67, 72, 79].forEach((m, idx) =>
+      schedulePluckOrPadNote(
+        offline,
+        compressor,
+        m,
+        activeDur,
+        Math.max(0.5, outroLen - 0.05),
+        'epiano',
+        0.075,
+        (idx - 1.5) * 0.25
+      )
+    );
 
     return await offline.startRendering();
   }
@@ -487,36 +520,35 @@ export async function buildSoundtrackAudioBuffer(params: {
   } as const;
 
   const cfg = presetMap[trackId];
-  const beatSec = 60 / cfg.bpm;
-  const step16 = beatSec / 4;
-  const barSec = beatSec * 4;
+  const nominalBarSec = (60 / cfg.bpm) * 4;
+  // Fit an exact integer number of musical bars cleanly across activeDur so the climax lands AT the finish line!
+  const numBars = Math.max(2, Math.round(activeDur / nominalBarSec));
+  const barSec = activeDur / numBars;
+  const step16 = barSec / 16;
 
-  let barIndex = 0;
-  for (let barStart = 0; barStart < dur; barStart += barSec) {
+  for (let barIndex = 0; barIndex < numBars; barIndex++) {
+    const barStart = barIndex * barSec;
     const chord = cfg.chords[barIndex % cfg.chords.length];
     const bassRoot = cfg.bassRoots[barIndex % cfg.bassRoots.length];
 
     // Warm background harmonic pad / e-piano bed per bar
     chord.forEach((midi, idx) => {
-      const noteTime = barStart;
-      if (noteTime < dur) {
-        schedulePluckOrPadNote(
-          offline,
-          compressor,
-          midi,
-          noteTime,
-          Math.min(barSec * 0.96, dur - noteTime),
-          trackId === 'chill-cruise' ? 'epiano' : 'pad',
-          trackId === 'epic-trail' ? 0.085 : 0.06,
-          (idx - 1.5) * 0.25
-        );
-      }
+      schedulePluckOrPadNote(
+        offline,
+        compressor,
+        midi,
+        barStart,
+        barSec * 0.96,
+        trackId === 'chill-cruise' ? 'epiano' : 'pad',
+        trackId === 'epic-trail' ? 0.085 : 0.06,
+        (idx - 1.5) * 0.25
+      );
     });
 
     // 16th-note grid per bar
     for (let s = 0; s < 16; s++) {
       const t = barStart + s * step16;
-      if (t >= dur - 0.03) break;
+      if (t >= activeDur - 0.02) break;
 
       // Kick pattern
       if (trackId === 'chill-cruise') {
@@ -528,13 +560,12 @@ export async function buildSoundtrackAudioBuffer(params: {
           scheduleKick(offline, compressor, t, s % 8 === 0 ? 0.66 : 0.44);
         }
       } else {
-        // Four-on-the-floor energetic sport pulse
         if (s % 4 === 0) {
           scheduleKick(offline, compressor, t, 0.65);
         }
       }
 
-      // Snare / Rimshot on beats 2 & 4 (steps 4 & 12)
+      // Snare / Rimshot on beats 2 & 4
       if (s === 4 || s === 12) {
         scheduleSnareOrRim(
           offline,
@@ -569,7 +600,7 @@ export async function buildSoundtrackAudioBuffer(params: {
         );
       }
 
-      // Driving Bassline (8th notes or off-beat bounce)
+      // Driving Bassline
       if (trackId === 'upbeat-run' || trackId === 'sprint-bass') {
         if (s % 4 === 2 || s === 14 || s === 0) {
           const octaveJump = s === 14 ? 12 : 0;
@@ -593,7 +624,7 @@ export async function buildSoundtrackAudioBuffer(params: {
         );
       }
 
-      // Melodic Sport Arpeggio / Hook (8th notes)
+      // Melodic Sport Arpeggio / Hook
       if (s % 2 === 0) {
         const arpIdx = cfg.arpPattern[(s / 2) % cfg.arpPattern.length];
         const noteMidi = chord[arpIdx] + 12;
@@ -613,9 +644,33 @@ export async function buildSoundtrackAudioBuffer(params: {
         );
       }
     }
-
-    barIndex++;
   }
+
+  // Musical Finish Climax right on the Finish Line (`activeDur`), sustaining cleanly through the Outro!
+  const tonicChord = cfg.chords[0];
+  const tonicBass = cfg.bassRoots[0];
+  scheduleKick(offline, compressor, activeDur, 0.72);
+  scheduleHat(offline, compressor, noiseBuf, activeDur, true, 0.16, 0);
+  scheduleBassNote(
+    offline,
+    compressor,
+    tonicBass,
+    activeDur,
+    Math.max(0.45, outroLen - 0.05),
+    0.34
+  );
+  tonicChord.forEach((midi, idx) => {
+    schedulePluckOrPadNote(
+      offline,
+      compressor,
+      midi + 12,
+      activeDur,
+      Math.max(0.5, outroLen - 0.04),
+      trackId === 'chill-cruise' ? 'epiano' : 'pad',
+      0.095,
+      (idx - 1.5) * 0.25
+    );
+  });
 
   return await offline.startRendering();
 }

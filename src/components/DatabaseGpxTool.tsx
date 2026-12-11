@@ -851,7 +851,7 @@ const RouteDetailContent: React.FC<{
   const [tileTick, setTileTick] = useState<number>(0);
 
   const detailMapStyle: MapStyleId =
-    route.discipline === 'ROAD' ? 'osm-standard' : 'cyclosm-topo';
+    route.discipline === 'ROAD' ? 'osm-standard' : 'esri-topo';
 
   useEffect(() => {
     return subscribeTileLoads(() => {
