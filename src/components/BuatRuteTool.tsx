@@ -667,8 +667,115 @@ export const BuatRuteTool: React.FC<BuatRuteToolProps> = ({
     ]);
   };
 
+  const [isSnappingOsm, setIsSnappingOsm] = useState<boolean>(false);
+
   const reverseRoute = () => {
     setWaypoints([...waypoints].reverse());
+  };
+
+  const handleSnapToRealOsmRoad = async () => {
+    if (gpxPoints.length < 2 || isSnappingOsm) return;
+    setIsSnappingOsm(true);
+    setGpsStatus({
+      type: 'loading',
+      msg: 'Menyelaraskan titik rute agar mengikuti belokan jalan & jalur asli OpenStreetMap...',
+    });
+
+    try {
+      // Sample up to 18 anchor waypoints if route already has many points
+      const anchors =
+        gpxPoints.length <= 18
+          ? gpxPoints
+          : gpxPoints.filter(
+              (_, i) =>
+                i === 0 ||
+                i === gpxPoints.length - 1 ||
+                i % Math.ceil(gpxPoints.length / 16) === 0
+            );
+
+      const coordStr = anchors
+        .map((pt) => `${pt.lon.toFixed(5)},${pt.lat.toFixed(5)}`)
+        .join(';');
+      const url = `https://routing.openstreetmap.de/routed-foot/route/v1/driving/${coordStr}?overview=full&geometries=geojson`;
+      const resp = await fetch(url);
+      const data = await resp.json();
+      if (data.code !== 'Ok' || !data.routes?.[0]?.geometry?.coordinates?.length) {
+        throw new Error(
+          'Tidak ditemukan jaringan jalan/jalur OSM di antara titik tersebut.'
+        );
+      }
+
+      const rawCoords = data.routes[0].geometry.coordinates as Array<
+        [number, number]
+      >;
+      // Downsample cleanly to <= 75 road-following points so editor stays fast & crisp
+      const step = rawCoords.length > 75 ? Math.ceil(rawCoords.length / 75) : 1;
+      const picked = rawCoords.filter(
+        (_, i) => i % step === 0 || i === rawCoords.length - 1
+      );
+
+      let minLat = Infinity;
+      let maxLat = -Infinity;
+      let minLon = Infinity;
+      let maxLon = -Infinity;
+      for (const [lon, lat] of picked) {
+        if (lat < minLat) minLat = lat;
+        if (lat > maxLat) maxLat = lat;
+        if (lon < minLon) minLon = lon;
+        if (lon > maxLon) maxLon = lon;
+      }
+
+      const midLat = Number(((minLat + maxLat) / 2).toFixed(6));
+      const midLon = Number(((minLon + maxLon) / 2).toFixed(6));
+      const latKm = (maxLat - minLat) * 111.32;
+      const lonKm =
+        (maxLon - minLon) * 111.32 * Math.cos((midLat * Math.PI) / 180);
+      const nextSpanKm = Math.max(
+        1.5,
+        Number((Math.max(latKm, lonKm) * 1.28).toFixed(1))
+      );
+      const nextLatDeg = kmSpanToLatDeg(nextSpanKm);
+      const nextLonDeg = kmSpanToLonDeg(nextSpanKm, midLat);
+
+      const rawPctPts = picked.map(([lon, lat], idx) => ({
+        xPct: Math.max(3, Math.min(97, ((lon - midLon) / nextLonDeg + 0.5) * 100)),
+        yPct: Math.max(3, Math.min(97, (0.5 - (lat - midLat) / nextLatDeg) * 100)),
+        poiKind: (idx === 0
+          ? 'POS_SHELTER'
+          : idx === picked.length - 1
+          ? waypoints[waypoints.length - 1]?.poiKind ?? 'TRACK'
+          : 'TRACK') as WaypointPoiKind,
+        poiLabel:
+          idx === 0
+            ? 'Start Jalan Peta'
+            : idx === picked.length - 1
+            ? 'Finish Jalan Peta'
+            : '',
+      }));
+
+      setCenterLat(midLat);
+      setCenterLon(midLon);
+      setSpanKm(nextSpanKm);
+      setWaypoints(
+        applyContourToWaypoints(rawPctPts, contourMode, baseEleM, targetPeakEleM)
+      );
+
+      const realKm = (data.routes[0].distance / 1000).toFixed(2);
+      setGpsStatus({
+        type: 'ok',
+        msg: `Rute berhasil ditempelkan ke jalan asli OpenStreetMap (${picked.length} titik belokan jalan, jarak ${realKm} km).`,
+      });
+    } catch (err) {
+      setGpsStatus({
+        type: 'error',
+        msg:
+          err instanceof Error
+            ? err.message
+            : 'Gagal menyelaraskan rute ke jalan OpenStreetMap.',
+      });
+    } finally {
+      setIsSnappingOsm(false);
+    }
   };
 
   const buildCurrentRouteObject = (): GpxRouteItem => {
@@ -870,7 +977,7 @@ export const BuatRuteTool: React.FC<BuatRuteToolProps> = ({
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 185px), 1fr))',
                   gap: '12px',
                   alignItems: 'end',
                 }}
@@ -970,7 +1077,7 @@ export const BuatRuteTool: React.FC<BuatRuteToolProps> = ({
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(195px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
                   gap: '10px',
                 }}
               >
@@ -1013,7 +1120,7 @@ export const BuatRuteTool: React.FC<BuatRuteToolProps> = ({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 170px), 1fr))',
               gap: '12px',
             }}
           >
@@ -1113,7 +1220,7 @@ export const BuatRuteTool: React.FC<BuatRuteToolProps> = ({
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 185px), 1fr))',
             gap: '12px',
             paddingTop: '12px',
             borderTop: '1px solid var(--border-subtle)',
@@ -1333,7 +1440,7 @@ export const BuatRuteTool: React.FC<BuatRuteToolProps> = ({
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
+                gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
                 gap: '8px',
               }}
             >
@@ -1402,6 +1509,16 @@ export const BuatRuteTool: React.FC<BuatRuteToolProps> = ({
               untuk meletakkan titik koordinat.
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <button
+                type="button"
+                className="btn btn-primary btn-compact"
+                onClick={handleSnapToRealOsmRoad}
+                disabled={waypoints.length < 2 || isSnappingOsm}
+              >
+                {isSnappingOsm
+                  ? 'Menyelaraskan Jalan...'
+                  : 'Ikuti Jalan Peta Asli (OSM)'}
+              </button>
               <button
                 type="button"
                 className="btn btn-compact"
@@ -1708,7 +1825,7 @@ export const BuatRuteTool: React.FC<BuatRuteToolProps> = ({
                 <tbody>
                   {waypoints.map((wp, idx) => (
                     <tr key={wp.id}>
-                      <td className="mono">
+                      <td data-label="Titik #" className="mono">
                         {idx + 1}
                         {idx === 0
                           ? ' (S)'
@@ -1716,14 +1833,13 @@ export const BuatRuteTool: React.FC<BuatRuteToolProps> = ({
                           ? ' (F)'
                           : ''}
                       </td>
-                      <td className="mono" style={{ whiteSpace: 'nowrap' }}>
+                      <td data-label="Koordinat WGS84" className="mono">
                         {gpxPoints[idx]?.lat}, {gpxPoints[idx]?.lon}
                       </td>
-                      <td>
+                      <td data-label="Peran Titik / POI" className="td-stack">
                         <select
                           aria-label={`Jenis POI titik ${idx + 1}`}
                           className="select-control"
-                          style={{ minWidth: '165px' }}
                           value={wp.poiKind}
                           onChange={(e) => {
                             const kind = e.target.value as WaypointPoiKind;
@@ -1741,12 +1857,11 @@ export const BuatRuteTool: React.FC<BuatRuteToolProps> = ({
                           ))}
                         </select>
                       </td>
-                      <td>
+                      <td data-label="Nama Pos / Belokan" className="td-stack">
                         <input
                           type="text"
                           aria-label={`Nama keterangan titik ${idx + 1}`}
                           className="input-control"
-                          style={{ minWidth: '145px' }}
                           value={wp.poiLabel}
                           placeholder="Nama simpang / pos..."
                           onChange={(e) => {
@@ -1759,12 +1874,12 @@ export const BuatRuteTool: React.FC<BuatRuteToolProps> = ({
                           }}
                         />
                       </td>
-                      <td>
+                      <td data-label="Elevasi (mdpl)">
                         <input
                           type="number"
                           aria-label={`Elevasi titik ${idx + 1} dalam mdpl`}
                           className="input-control mono"
-                          style={{ width: '110px' }}
+                          style={{ maxWidth: '130px' }}
                           value={wp.ele}
                           onChange={(e) => {
                             const nextEle = Number(e.target.value);
@@ -1776,7 +1891,7 @@ export const BuatRuteTool: React.FC<BuatRuteToolProps> = ({
                           }}
                         />
                       </td>
-                      <td>
+                      <td data-label="Aksi">
                         <button
                           type="button"
                           className="btn btn-compact"

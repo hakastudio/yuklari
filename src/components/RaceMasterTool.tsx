@@ -232,7 +232,7 @@ export const RaceMasterTool: React.FC<RaceMasterToolProps> = ({
         className="panel"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
           gap: '14px',
           marginBottom: '20px',
         }}
@@ -370,19 +370,30 @@ export const RaceMasterTool: React.FC<RaceMasterToolProps> = ({
               <tbody>
                 {computedRows.map((row) => (
                   <tr key={row.id}>
-                    <td style={{ fontWeight: 600 }}>{row.name}</td>
-                    <td className="mono">{row.distanceKm} km</td>
-                    <td className="mono" style={{ color: 'var(--gain-ink)' }}>
+                    <td data-label="Pos / WS" style={{ fontWeight: 600 }}>
+                      {row.name}
+                    </td>
+                    <td data-label="Jarak" className="mono">
+                      {row.distanceKm} km
+                    </td>
+                    <td
+                      data-label="Tanjakan Segmen"
+                      className="mono"
+                      style={{ color: 'var(--gain-ink)' }}
+                    >
                       +{row.elevGainM} m
                     </td>
-                    <td className="mono">{formatElapsed(row.elapsedMin)}</td>
+                    <td data-label="Target Durasi" className="mono">
+                      {formatElapsed(row.elapsedMin)}
+                    </td>
                     <td
+                      data-label="Jam Tiba"
                       className="mono"
                       style={{ fontWeight: 700, color: 'var(--text-accent)' }}
                     >
                       {row.clockArrival}
                     </td>
-                    <td className="mono">
+                    <td data-label="Status COT" className="mono">
                       {row.cotMargin === null ? (
                         'Tanpa COT'
                       ) : row.cotMargin >= 15 ? (
@@ -399,8 +410,10 @@ export const RaceMasterTool: React.FC<RaceMasterToolProps> = ({
                         </span>
                       )}
                     </td>
-                    <td>{row.nutritionPlan}</td>
-                    <td>
+                    <td data-label="Rencana Nutrisi" className="td-stack">
+                      <span>{row.nutritionPlan}</span>
+                    </td>
+                    <td data-label="Aksi">
                       <button
                         type="button"
                         className="btn btn-compact"
@@ -432,7 +445,7 @@ export const RaceMasterTool: React.FC<RaceMasterToolProps> = ({
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 170px), 1fr))',
             gap: '12px',
           }}
         >

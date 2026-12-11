@@ -56,11 +56,10 @@ export function useScrollMotion(activeView: AppViewId) {
 
       if (!reduced && contourRef.current) {
         const shiftY = -((scrollY * 0.36) % 640);
-        const swayX = Math.sin(scrollY * 0.0032) * 24;
-        const scale = 1 + Math.min(0.06, ratio * 0.06);
-        contourRef.current.style.transform = `translate3d(${swayX.toFixed(
+        const swayX = Math.sin(scrollY * 0.0032) * 22;
+        contourRef.current.style.backgroundPosition = `${swayX.toFixed(
           1
-        )}px, ${shiftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+        )}px ${shiftY.toFixed(1)}px`;
       }
 
       // Safety sweep on every scroll frame: ensure any visible target never stays hidden

@@ -57,11 +57,15 @@
 html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  width: 100%;
+  max-width: 100%;
   overflow-x: clip;
 }
 
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
@@ -70,20 +74,28 @@ body {
   position: relative;
 }
 
+#root,
+.app-shell {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
 /* Topographic Contour Parallax Layer + Top Scroll Progress Indicator (Desktop & Mobile) */
 .topo-contour-backdrop {
   position: fixed;
-  top: 0;
-  left: -40px;
-  right: -40px;
-  height: calc(100dvh + 640px);
+  inset: 0;
+  width: 100%;
+  max-width: 100vw;
+  height: 100dvh;
   background-image: url('/contour-bg.svg');
   background-repeat: repeat;
   background-size: 640px 640px;
   opacity: 1;
   pointer-events: none;
+  overflow: hidden;
   z-index: 0;
-  will-change: transform;
 }
 
 .scroll-progress-track {
@@ -822,6 +834,8 @@ body {
 .select-control,
 .textarea-control {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 9px 12px;
   font-family: inherit;
@@ -830,6 +844,7 @@ body {
   background: var(--bg-input);
   border: 1px solid var(--border-control);
   border-radius: 8px;
+  text-overflow: ellipsis;
   scroll-margin-bottom: 130px;
 }
 
@@ -893,6 +908,8 @@ body {
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 20px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .inset-box {
@@ -900,6 +917,19 @@ body {
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
   padding: 12px 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.workspace-main > *,
+.split-workbench > *,
+.two-col-grid > *,
+.three-col-grid > *,
+.gpx-grid > *,
+.gpx-filter-bar > *,
+.panel > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Status Banners (Empty, Loading, Error, Notice) */
@@ -1274,11 +1304,11 @@ body {
 
   .hero-split,
   .discipline-split {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .tool-directory-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 6px;
   }
 
@@ -1313,7 +1343,7 @@ body {
   }
 
   .split-workbench {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .calendar-grid {
@@ -1363,7 +1393,7 @@ body {
   }
 
   .workspace-tools-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .workspace-main {
@@ -1375,8 +1405,13 @@ body {
     padding-bottom: 14px;
   }
 
+  .page-title {
+    font-size: 1.34rem;
+    word-break: break-word;
+  }
+
   .panel {
-    padding: 15px;
+    padding: 14px;
   }
 
   .gpx-grid,
@@ -1384,7 +1419,75 @@ body {
   .two-col-grid,
   .three-col-grid,
   .calendar-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .segmented-row .seg-btn {
+    flex: 1 1 calc(50% - 8px);
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    text-align: center;
+  }
+
+  /* Responsive Stacked Mobile Cards for All Data Tables (Zero Sideways Overflow!) */
+  .table-scroll {
+    overflow-x: visible;
+    border: none;
+    border-radius: 0;
+  }
+
+  .data-table,
+  .data-table tbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+  }
+
+  .data-table thead {
+    display: none;
+  }
+
+  .data-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 12px;
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+  }
+
+  .data-table td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(148, 163, 196, 0.1);
+    word-break: break-word;
+    min-width: 0;
+  }
+
+  .data-table td:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .data-table td[data-label]::before {
+    content: attr(data-label);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .data-table td.td-stack {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
   }
 
   .gpx-card-footer {

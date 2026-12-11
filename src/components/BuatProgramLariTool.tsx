@@ -291,7 +291,7 @@ export const BuatProgramLariTool: React.FC<BuatProgramLariToolProps> = ({
         className="panel"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 185px), 1fr))',
           gap: '14px',
           marginBottom: '22px',
         }}
@@ -421,13 +421,23 @@ export const BuatProgramLariTool: React.FC<BuatProgramLariToolProps> = ({
                 <tbody>
                   {week.sessions.map((s) => (
                     <tr key={s.dayName}>
-                      <td style={{ fontWeight: 600 }}>{s.dayName}</td>
-                      <td>{s.title}</td>
-                      <td className="mono">{s.km} km</td>
-                      <td className="mono" style={{ color: 'var(--gain-ink)' }}>
+                      <td data-label="Hari" style={{ fontWeight: 600 }}>
+                        {s.dayName}
+                      </td>
+                      <td data-label="Sesi Latihan">{s.title}</td>
+                      <td data-label="Target Jarak" className="mono">
+                        {s.km} km
+                      </td>
+                      <td
+                        data-label="Target Elevasi"
+                        className="mono"
+                        style={{ color: 'var(--gain-ink)' }}
+                      >
                         +{s.elevM} m
                       </td>
-                      <td>{s.notes}</td>
+                      <td data-label="Panduan Eksekusi" className="td-stack">
+                        <span>{s.notes}</span>
+                      </td>
                     </tr>
                   ))}
                 </tbody>

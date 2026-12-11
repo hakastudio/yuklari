@@ -147,7 +147,7 @@ export const RunningCalendarProTool: React.FC<RunningCalendarProToolProps> = ({
         className="panel"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
           gap: '14px',
           marginBottom: '20px',
           alignItems: 'end',
@@ -367,7 +367,7 @@ export const RunningCalendarProTool: React.FC<RunningCalendarProToolProps> = ({
                     gap: '12px',
                   }}
                 >
-                  <div style={{ minWidth: '220px', flex: '1 1 260px' }}>
+                  <div style={{ minWidth: 0, flex: '1 1 200px' }}>
                     <div
                       className="mono"
                       style={{

@@ -2,373 +2,5566 @@ import { GpxRouteItem } from '../types';
 
 export const SAMPLE_ROUTES: GpxRouteItem[] = [
   {
-    id: 'sample-lampung-pkor-sumpahpemuda',
-    title: 'Loop Stadion Sumpah Pemuda PKOR Way Halim 5K',
-    city: 'Bandar Lampung',
-    discipline: 'ROAD',
-    distanceKm: 5.04,
-    elevGainM: 34,
-    elevLossM: 34,
-    uploader: 'Contoh Rute (Lampung Runners)',
-    note: 'Sirkuit aspal keliling Stadion Sumpah Pemuda & pelataran PKOR Way Halim, ramai pagi dan sore.',
-    suggestedNames: ['PKOR Sumpah Pemuda 5K Loop', 'Way Halim Stadium Circuit'],
-    createdAt: '2026-12-09T06:00:00Z',
-    isSample: true,
-    featured: true,
-    points: [
-      { lat: -5.3802, lon: 105.2768, ele: 95 },
-      { lat: -5.3788, lon: 105.2784, ele: 98 },
-      { lat: -5.3791, lon: 105.2812, ele: 102 },
-      { lat: -5.3814, lon: 105.2825, ele: 105 },
-      { lat: -5.3841, lon: 105.2818, ele: 99 },
-      { lat: -5.3854, lon: 105.2792, ele: 93 },
-      { lat: -5.3848, lon: 105.2762, ele: 91 },
-      { lat: -5.3824, lon: 105.2751, ele: 94 },
-      { lat: -5.3802, lon: 105.2768, ele: 95 },
+    "id": "sample-lampung-pkor-sumpahpemuda",
+    "title": "Loop Stadion Sumpah Pemuda & PKOR Way Halim",
+    "city": "Bandar Lampung",
+    "discipline": "ROAD",
+    "distanceKm": 3.68,
+    "elevGainM": 17,
+    "elevLossM": 17,
+    "uploader": "Database Peta Asli OSM (Lampung)",
+    "note": "Jalur aspal nyata mengikuti lingkar jalan Stadion Sumpah Pemuda dan kompleks olahraga PKOR Way Halim.",
+    "suggestedNames": [
+      "PKOR Sumpah Pemuda Loop",
+      "Way Halim Stadium Road"
     ],
+    "createdAt": "2026-12-09T06:00:00Z",
+    "isSample": true,
+    "featured": true,
+    "points": [
+      {
+        "lat": -5.38036,
+        "lon": 105.27766,
+        "ele": 92
+      },
+      {
+        "lat": -5.38008,
+        "lon": 105.27803,
+        "ele": 93
+      },
+      {
+        "lat": -5.38002,
+        "lon": 105.27824,
+        "ele": 93
+      },
+      {
+        "lat": -5.38006,
+        "lon": 105.27833,
+        "ele": 93
+      },
+      {
+        "lat": -5.38032,
+        "lon": 105.27844,
+        "ele": 93
+      },
+      {
+        "lat": -5.38048,
+        "lon": 105.27837,
+        "ele": 94
+      },
+      {
+        "lat": -5.38078,
+        "lon": 105.27836,
+        "ele": 94
+      },
+      {
+        "lat": -5.38084,
+        "lon": 105.2782,
+        "ele": 94
+      },
+      {
+        "lat": -5.3812,
+        "lon": 105.27816,
+        "ele": 95
+      },
+      {
+        "lat": -5.37902,
+        "lon": 105.28103,
+        "ele": 98
+      },
+      {
+        "lat": -5.38214,
+        "lon": 105.28362,
+        "ele": 99
+      },
+      {
+        "lat": -5.38265,
+        "lon": 105.28244,
+        "ele": 100
+      },
+      {
+        "lat": -5.38271,
+        "lon": 105.27955,
+        "ele": 102
+      },
+      {
+        "lat": -5.38281,
+        "lon": 105.27956,
+        "ele": 103
+      },
+      {
+        "lat": -5.38281,
+        "lon": 105.28005,
+        "ele": 103
+      },
+      {
+        "lat": -5.38295,
+        "lon": 105.28004,
+        "ele": 103
+      },
+      {
+        "lat": -5.38296,
+        "lon": 105.27956,
+        "ele": 104
+      },
+      {
+        "lat": -5.38431,
+        "lon": 105.27956,
+        "ele": 106
+      },
+      {
+        "lat": -5.38433,
+        "lon": 105.28004,
+        "ele": 106
+      },
+      {
+        "lat": -5.38387,
+        "lon": 105.28001,
+        "ele": 107
+      },
+      {
+        "lat": -5.38386,
+        "lon": 105.28065,
+        "ele": 107
+      },
+      {
+        "lat": -5.38387,
+        "lon": 105.28001,
+        "ele": 108
+      },
+      {
+        "lat": -5.38433,
+        "lon": 105.28004,
+        "ele": 108
+      },
+      {
+        "lat": -5.38431,
+        "lon": 105.27956,
+        "ele": 108
+      },
+      {
+        "lat": -5.38389,
+        "lon": 105.27957,
+        "ele": 108
+      },
+      {
+        "lat": -5.38389,
+        "lon": 105.2772,
+        "ele": 105
+      },
+      {
+        "lat": -5.38374,
+        "lon": 105.27718,
+        "ele": 104
+      },
+      {
+        "lat": -5.3836,
+        "lon": 105.2768,
+        "ele": 104
+      },
+      {
+        "lat": -5.38374,
+        "lon": 105.27718,
+        "ele": 103
+      },
+      {
+        "lat": -5.38389,
+        "lon": 105.2772,
+        "ele": 102
+      },
+      {
+        "lat": -5.38386,
+        "lon": 105.27765,
+        "ele": 101
+      },
+      {
+        "lat": -5.38341,
+        "lon": 105.27772,
+        "ele": 100
+      },
+      {
+        "lat": -5.38343,
+        "lon": 105.27957,
+        "ele": 96
+      },
+      {
+        "lat": -5.38296,
+        "lon": 105.27956,
+        "ele": 95
+      },
+      {
+        "lat": -5.38295,
+        "lon": 105.28004,
+        "ele": 94
+      },
+      {
+        "lat": -5.38281,
+        "lon": 105.28005,
+        "ele": 93
+      },
+      {
+        "lat": -5.38281,
+        "lon": 105.27956,
+        "ele": 92
+      },
+      {
+        "lat": -5.38271,
+        "lon": 105.27955,
+        "ele": 92
+      },
+      {
+        "lat": -5.38272,
+        "lon": 105.27794,
+        "ele": 91
+      },
+      {
+        "lat": -5.38084,
+        "lon": 105.2782,
+        "ele": 91
+      },
+      {
+        "lat": -5.38078,
+        "lon": 105.27836,
+        "ele": 91
+      },
+      {
+        "lat": -5.38048,
+        "lon": 105.27837,
+        "ele": 91
+      },
+      {
+        "lat": -5.38032,
+        "lon": 105.27844,
+        "ele": 91
+      },
+      {
+        "lat": -5.38006,
+        "lon": 105.27833,
+        "ele": 91
+      },
+      {
+        "lat": -5.38002,
+        "lon": 105.27824,
+        "ele": 91
+      },
+      {
+        "lat": -5.38008,
+        "lon": 105.27803,
+        "ele": 91
+      },
+      {
+        "lat": -5.38036,
+        "lon": 105.27766,
+        "ele": 92
+      }
+    ]
   },
   {
-    id: 'sample-lampung-unila-loop',
-    title: 'Lingkar Kampus Unila & Embung Gedung Meneng',
-    city: 'Bandar Lampung',
-    discipline: 'ROAD',
-    distanceKm: 4.62,
-    elevGainM: 48,
-    elevLossM: 48,
-    uploader: 'Contoh Rute (Kampus Unila)',
-    note: 'Melewati Gerbang Unila, Bundaran Rektorat, GSG, Lapangan Sepak Bola, dan Embung Rusunawa.',
-    suggestedNames: ['Unila Campus Canopy 4.6K'],
-    createdAt: '2026-12-09T05:45:00Z',
-    isSample: true,
-    featured: true,
-    points: [
-      { lat: -5.3688, lon: 105.2418, ele: 108 },
-      { lat: -5.3658, lon: 105.2405, ele: 114 },
-      { lat: -5.3621, lon: 105.2414, ele: 121 },
-      { lat: -5.3608, lon: 105.2446, ele: 125 },
-      { lat: -5.3632, lon: 105.2471, ele: 118 },
-      { lat: -5.3669, lon: 105.2464, ele: 111 },
-      { lat: -5.3691, lon: 105.2441, ele: 107 },
-      { lat: -5.3688, lon: 105.2418, ele: 108 },
+    "id": "sample-lampung-unila-loop",
+    "title": "Lingkar Jalan Kampus Unila & Rektorat Gedung Meneng",
+    "city": "Bandar Lampung",
+    "discipline": "ROAD",
+    "distanceKm": 6.59,
+    "elevGainM": 28,
+    "elevLossM": 28,
+    "uploader": "Database Peta Asli OSM (Kampus Unila)",
+    "note": "Rute jalan kampus nyata melewati Bundaran Rektorat Unila, GSG, jalan fakultas, dan area Embung Unila.",
+    "suggestedNames": [
+      "Unila Campus Road Loop"
     ],
+    "createdAt": "2026-12-09T05:45:00Z",
+    "isSample": true,
+    "featured": true,
+    "points": [
+      {
+        "lat": -5.3696,
+        "lon": 105.24458,
+        "ele": 105
+      },
+      {
+        "lat": -5.36967,
+        "lon": 105.24487,
+        "ele": 105
+      },
+      {
+        "lat": -5.37011,
+        "lon": 105.24472,
+        "ele": 106
+      },
+      {
+        "lat": -5.37035,
+        "lon": 105.24552,
+        "ele": 107
+      },
+      {
+        "lat": -5.37096,
+        "lon": 105.24681,
+        "ele": 109
+      },
+      {
+        "lat": -5.37022,
+        "lon": 105.2471,
+        "ele": 109
+      },
+      {
+        "lat": -5.36995,
+        "lon": 105.24728,
+        "ele": 110
+      },
+      {
+        "lat": -5.36921,
+        "lon": 105.24782,
+        "ele": 110
+      },
+      {
+        "lat": -5.36869,
+        "lon": 105.24833,
+        "ele": 111
+      },
+      {
+        "lat": -5.36736,
+        "lon": 105.24767,
+        "ele": 111
+      },
+      {
+        "lat": -5.36637,
+        "lon": 105.24741,
+        "ele": 111
+      },
+      {
+        "lat": -5.36583,
+        "lon": 105.24712,
+        "ele": 111
+      },
+      {
+        "lat": -5.36543,
+        "lon": 105.24712,
+        "ele": 111
+      },
+      {
+        "lat": -5.36503,
+        "lon": 105.24728,
+        "ele": 111
+      },
+      {
+        "lat": -5.3641,
+        "lon": 105.24701,
+        "ele": 111
+      },
+      {
+        "lat": -5.36351,
+        "lon": 105.24651,
+        "ele": 111
+      },
+      {
+        "lat": -5.36307,
+        "lon": 105.24595,
+        "ele": 111
+      },
+      {
+        "lat": -5.36561,
+        "lon": 105.24421,
+        "ele": 113
+      },
+      {
+        "lat": -5.36582,
+        "lon": 105.24398,
+        "ele": 114
+      },
+      {
+        "lat": -5.36576,
+        "lon": 105.24382,
+        "ele": 114
+      },
+      {
+        "lat": -5.36583,
+        "lon": 105.24369,
+        "ele": 114
+      },
+      {
+        "lat": -5.36728,
+        "lon": 105.24272,
+        "ele": 118
+      },
+      {
+        "lat": -5.36703,
+        "lon": 105.24228,
+        "ele": 119
+      },
+      {
+        "lat": -5.3661,
+        "lon": 105.24104,
+        "ele": 122
+      },
+      {
+        "lat": -5.36703,
+        "lon": 105.24228,
+        "ele": 125
+      },
+      {
+        "lat": -5.36728,
+        "lon": 105.24272,
+        "ele": 126
+      },
+      {
+        "lat": -5.36583,
+        "lon": 105.24369,
+        "ele": 129
+      },
+      {
+        "lat": -5.36576,
+        "lon": 105.24382,
+        "ele": 129
+      },
+      {
+        "lat": -5.36582,
+        "lon": 105.24398,
+        "ele": 129
+      },
+      {
+        "lat": -5.36561,
+        "lon": 105.24421,
+        "ele": 130
+      },
+      {
+        "lat": -5.36307,
+        "lon": 105.24595,
+        "ele": 130
+      },
+      {
+        "lat": -5.36287,
+        "lon": 105.24601,
+        "ele": 130
+      },
+      {
+        "lat": -5.36096,
+        "lon": 105.24359,
+        "ele": 127
+      },
+      {
+        "lat": -5.36133,
+        "lon": 105.24333,
+        "ele": 126
+      },
+      {
+        "lat": -5.36096,
+        "lon": 105.24359,
+        "ele": 126
+      },
+      {
+        "lat": -5.36287,
+        "lon": 105.24601,
+        "ele": 123
+      },
+      {
+        "lat": -5.36307,
+        "lon": 105.24595,
+        "ele": 123
+      },
+      {
+        "lat": -5.36345,
+        "lon": 105.24643,
+        "ele": 122
+      },
+      {
+        "lat": -5.36307,
+        "lon": 105.24595,
+        "ele": 122
+      },
+      {
+        "lat": -5.36463,
+        "lon": 105.24484,
+        "ele": 122
+      },
+      {
+        "lat": -5.36472,
+        "lon": 105.24492,
+        "ele": 122
+      },
+      {
+        "lat": -5.36481,
+        "lon": 105.24487,
+        "ele": 122
+      },
+      {
+        "lat": -5.36598,
+        "lon": 105.24405,
+        "ele": 122
+      },
+      {
+        "lat": -5.36606,
+        "lon": 105.24408,
+        "ele": 122
+      },
+      {
+        "lat": -5.36669,
+        "lon": 105.24489,
+        "ele": 122
+      },
+      {
+        "lat": -5.36675,
+        "lon": 105.24484,
+        "ele": 122
+      },
+      {
+        "lat": -5.36726,
+        "lon": 105.24557,
+        "ele": 122
+      },
+      {
+        "lat": -5.36675,
+        "lon": 105.24484,
+        "ele": 122
+      },
+      {
+        "lat": -5.36669,
+        "lon": 105.24489,
+        "ele": 122
+      },
+      {
+        "lat": -5.366,
+        "lon": 105.24405,
+        "ele": 121
+      },
+      {
+        "lat": -5.36488,
+        "lon": 105.24484,
+        "ele": 120
+      },
+      {
+        "lat": -5.36472,
+        "lon": 105.24492,
+        "ele": 119
+      },
+      {
+        "lat": -5.36463,
+        "lon": 105.24484,
+        "ele": 119
+      },
+      {
+        "lat": -5.36307,
+        "lon": 105.24595,
+        "ele": 116
+      },
+      {
+        "lat": -5.36351,
+        "lon": 105.24651,
+        "ele": 114
+      },
+      {
+        "lat": -5.3641,
+        "lon": 105.24701,
+        "ele": 113
+      },
+      {
+        "lat": -5.36503,
+        "lon": 105.24728,
+        "ele": 110
+      },
+      {
+        "lat": -5.36543,
+        "lon": 105.24712,
+        "ele": 109
+      },
+      {
+        "lat": -5.36583,
+        "lon": 105.24712,
+        "ele": 109
+      },
+      {
+        "lat": -5.36637,
+        "lon": 105.24741,
+        "ele": 107
+      },
+      {
+        "lat": -5.36736,
+        "lon": 105.24767,
+        "ele": 106
+      },
+      {
+        "lat": -5.36869,
+        "lon": 105.24833,
+        "ele": 104
+      },
+      {
+        "lat": -5.36921,
+        "lon": 105.24782,
+        "ele": 103
+      },
+      {
+        "lat": -5.36995,
+        "lon": 105.24728,
+        "ele": 103
+      },
+      {
+        "lat": -5.37022,
+        "lon": 105.2471,
+        "ele": 102
+      },
+      {
+        "lat": -5.37096,
+        "lon": 105.24681,
+        "ele": 103
+      },
+      {
+        "lat": -5.37035,
+        "lon": 105.24552,
+        "ele": 103
+      },
+      {
+        "lat": -5.37011,
+        "lon": 105.24472,
+        "ele": 104
+      },
+      {
+        "lat": -5.36967,
+        "lon": 105.24487,
+        "ele": 105
+      },
+      {
+        "lat": -5.3696,
+        "lon": 105.24458,
+        "ele": 105
+      }
+    ]
   },
   {
-    id: 'sample-lampung-itera-10k',
-    title: 'Boulevard Kampus ITERA & Kebun Raya 10K',
-    city: 'Lampung Selatan / Bandar Lampung',
-    discipline: 'ROAD',
-    distanceKm: 9.85,
-    elevGainM: 62,
-    elevLossM: 62,
-    uploader: 'Contoh Rute (ITERA Run)',
-    note: 'Jalur lebar memutar Embung A-E dan Kebun Raya ITERA dengan panorama Gunung Betung.',
-    suggestedNames: ['ITERA Botanical 10K'],
-    createdAt: '2026-12-08T16:15:00Z',
-    isSample: true,
-    featured: false,
-    points: [
-      { lat: -5.3578, lon: 105.3112, ele: 96 },
-      { lat: -5.3542, lon: 105.3145, ele: 102 },
-      { lat: -5.3535, lon: 105.3208, ele: 108 },
-      { lat: -5.3585, lon: 105.3245, ele: 112 },
-      { lat: -5.3642, lon: 105.3222, ele: 104 },
-      { lat: -5.3655, lon: 105.3158, ele: 97 },
-      { lat: -5.3618, lon: 105.3118, ele: 94 },
-      { lat: -5.3578, lon: 105.3112, ele: 96 },
+    "id": "sample-lampung-itera-10k",
+    "title": "Boulevard Kampus ITERA & Embung Kebun Raya",
+    "city": "Lampung Selatan / Bandar Lampung",
+    "discipline": "ROAD",
+    "distanceKm": 12.82,
+    "elevGainM": 22,
+    "elevLossM": 22,
+    "uploader": "Database Peta Asli OSM (ITERA)",
+    "note": "Jalur jalan boulevard asli di dalam kompleks Institut Teknologi Sumatera (ITERA) dan Embung Kebun Raya.",
+    "suggestedNames": [
+      "ITERA Boulevard Real Loop"
     ],
+    "createdAt": "2026-12-08T16:15:00Z",
+    "isSample": true,
+    "featured": false,
+    "points": [
+      {
+        "lat": -5.3576,
+        "lon": 105.31479,
+        "ele": 94
+      },
+      {
+        "lat": -5.35702,
+        "lon": 105.31475,
+        "ele": 94
+      },
+      {
+        "lat": -5.35686,
+        "lon": 105.31446,
+        "ele": 94
+      },
+      {
+        "lat": -5.35521,
+        "lon": 105.3198,
+        "ele": 97
+      },
+      {
+        "lat": -5.3555,
+        "lon": 105.31902,
+        "ele": 98
+      },
+      {
+        "lat": -5.35731,
+        "lon": 105.31288,
+        "ele": 100
+      },
+      {
+        "lat": -5.35878,
+        "lon": 105.30588,
+        "ele": 102
+      },
+      {
+        "lat": -5.35896,
+        "lon": 105.30558,
+        "ele": 102
+      },
+      {
+        "lat": -5.36062,
+        "lon": 105.3045,
+        "ele": 103
+      },
+      {
+        "lat": -5.36116,
+        "lon": 105.30544,
+        "ele": 103
+      },
+      {
+        "lat": -5.36124,
+        "lon": 105.30824,
+        "ele": 103
+      },
+      {
+        "lat": -5.36136,
+        "lon": 105.30834,
+        "ele": 103
+      },
+      {
+        "lat": -5.37359,
+        "lon": 105.3085,
+        "ele": 104
+      },
+      {
+        "lat": -5.37388,
+        "lon": 105.30857,
+        "ele": 104
+      },
+      {
+        "lat": -5.37361,
+        "lon": 105.31035,
+        "ele": 105
+      },
+      {
+        "lat": -5.37366,
+        "lon": 105.31919,
+        "ele": 108
+      },
+      {
+        "lat": -5.37375,
+        "lon": 105.31931,
+        "ele": 109
+      },
+      {
+        "lat": -5.37367,
+        "lon": 105.3195,
+        "ele": 109
+      },
+      {
+        "lat": -5.3738,
+        "lon": 105.31998,
+        "ele": 109
+      },
+      {
+        "lat": -5.37455,
+        "lon": 105.32137,
+        "ele": 110
+      },
+      {
+        "lat": -5.37461,
+        "lon": 105.32161,
+        "ele": 110
+      },
+      {
+        "lat": -5.376,
+        "lon": 105.32407,
+        "ele": 111
+      },
+      {
+        "lat": -5.36852,
+        "lon": 105.32412,
+        "ele": 114
+      },
+      {
+        "lat": -5.376,
+        "lon": 105.32407,
+        "ele": 114
+      },
+      {
+        "lat": -5.37461,
+        "lon": 105.32161,
+        "ele": 113
+      },
+      {
+        "lat": -5.37455,
+        "lon": 105.32137,
+        "ele": 113
+      },
+      {
+        "lat": -5.3738,
+        "lon": 105.31998,
+        "ele": 112
+      },
+      {
+        "lat": -5.37367,
+        "lon": 105.3195,
+        "ele": 112
+      },
+      {
+        "lat": -5.37375,
+        "lon": 105.31931,
+        "ele": 111
+      },
+      {
+        "lat": -5.37366,
+        "lon": 105.31919,
+        "ele": 111
+      },
+      {
+        "lat": -5.37361,
+        "lon": 105.31035,
+        "ele": 104
+      },
+      {
+        "lat": -5.37388,
+        "lon": 105.30857,
+        "ele": 103
+      },
+      {
+        "lat": -5.37359,
+        "lon": 105.3085,
+        "ele": 102
+      },
+      {
+        "lat": -5.36136,
+        "lon": 105.30834,
+        "ele": 93
+      },
+      {
+        "lat": -5.36124,
+        "lon": 105.30824,
+        "ele": 93
+      },
+      {
+        "lat": -5.36116,
+        "lon": 105.30544,
+        "ele": 92
+      },
+      {
+        "lat": -5.36062,
+        "lon": 105.3045,
+        "ele": 92
+      },
+      {
+        "lat": -5.35896,
+        "lon": 105.30558,
+        "ele": 92
+      },
+      {
+        "lat": -5.35878,
+        "lon": 105.30588,
+        "ele": 92
+      },
+      {
+        "lat": -5.35745,
+        "lon": 105.3123,
+        "ele": 93
+      },
+      {
+        "lat": -5.35686,
+        "lon": 105.31446,
+        "ele": 94
+      },
+      {
+        "lat": -5.35702,
+        "lon": 105.31475,
+        "ele": 94
+      },
+      {
+        "lat": -5.3576,
+        "lon": 105.31479,
+        "ele": 94
+      }
+    ]
   },
   {
-    id: 'sample-lampung-adipura-pahoman',
-    title: 'CFD Tugu Adipura Enggal - Stadion Pahoman Loop',
-    city: 'Bandar Lampung',
-    discipline: 'ROAD',
-    distanceKm: 6.45,
-    elevGainM: 84,
-    elevLossM: 84,
-    uploader: 'Contoh Rute (CFD Bandar Lampung)',
-    note: 'Start Bundaran Gajah Tugu Adipura, menyusuri Jl. Jend. Sudirman, lingkar Stadion Pahoman, kembali via Jl. Ahmad Yani.',
-    suggestedNames: ['Bundaran Gajah Pahoman 6.5K'],
-    createdAt: '2026-12-07T06:00:00Z',
-    isSample: true,
-    featured: false,
-    points: [
-      { lat: -5.4221, lon: 105.2581, ele: 68 },
-      { lat: -5.4205, lon: 105.2638, ele: 79 },
-      { lat: -5.4242, lon: 105.2678, ele: 94 },
-      { lat: -5.4281, lon: 105.2665, ele: 88 },
-      { lat: -5.4272, lon: 105.2602, ele: 74 },
-      { lat: -5.4245, lon: 105.2558, ele: 65 },
-      { lat: -5.4221, lon: 105.2581, ele: 68 },
+    "id": "sample-lampung-adipura-pahoman",
+    "title": "CFD Tugu Adipura Enggal - Sudirman - Stadion Pahoman",
+    "city": "Bandar Lampung",
+    "discipline": "ROAD",
+    "distanceKm": 6.54,
+    "elevGainM": 39,
+    "elevLossM": 39,
+    "uploader": "Database Peta Asli OSM (CFD Lampung)",
+    "note": "Rute jalan raya asli dari Bundaran Gajah Tugu Adipura menyusuri Jl. Jend. Sudirman, lingkar Stadion Pahoman, dan kembali ke pusat kota.",
+    "suggestedNames": [
+      "Bundaran Gajah Pahoman Loop"
     ],
+    "createdAt": "2026-12-07T06:00:00Z",
+    "isSample": true,
+    "featured": false,
+    "points": [
+      {
+        "lat": -5.42243,
+        "lon": 105.25818,
+        "ele": 66
+      },
+      {
+        "lat": -5.4224,
+        "lon": 105.2583,
+        "ele": 66
+      },
+      {
+        "lat": -5.42291,
+        "lon": 105.25834,
+        "ele": 67
+      },
+      {
+        "lat": -5.42293,
+        "lon": 105.26046,
+        "ele": 71
+      },
+      {
+        "lat": -5.42317,
+        "lon": 105.26046,
+        "ele": 71
+      },
+      {
+        "lat": -5.42329,
+        "lon": 105.26428,
+        "ele": 74
+      },
+      {
+        "lat": -5.42573,
+        "lon": 105.26436,
+        "ele": 74
+      },
+      {
+        "lat": -5.42605,
+        "lon": 105.26871,
+        "ele": 75
+      },
+      {
+        "lat": -5.42675,
+        "lon": 105.26873,
+        "ele": 76
+      },
+      {
+        "lat": -5.42681,
+        "lon": 105.26894,
+        "ele": 77
+      },
+      {
+        "lat": -5.42705,
+        "lon": 105.26899,
+        "ele": 77
+      },
+      {
+        "lat": -5.427,
+        "lon": 105.27003,
+        "ele": 79
+      },
+      {
+        "lat": -5.42807,
+        "lon": 105.27005,
+        "ele": 82
+      },
+      {
+        "lat": -5.42807,
+        "lon": 105.26917,
+        "ele": 84
+      },
+      {
+        "lat": -5.42797,
+        "lon": 105.26845,
+        "ele": 86
+      },
+      {
+        "lat": -5.42804,
+        "lon": 105.26734,
+        "ele": 90
+      },
+      {
+        "lat": -5.42844,
+        "lon": 105.26733,
+        "ele": 91
+      },
+      {
+        "lat": -5.42955,
+        "lon": 105.26714,
+        "ele": 94
+      },
+      {
+        "lat": -5.42939,
+        "lon": 105.26467,
+        "ele": 100
+      },
+      {
+        "lat": -5.42835,
+        "lon": 105.26475,
+        "ele": 101
+      },
+      {
+        "lat": -5.4284,
+        "lon": 105.26555,
+        "ele": 101
+      },
+      {
+        "lat": -5.4283,
+        "lon": 105.26567,
+        "ele": 101
+      },
+      {
+        "lat": -5.42812,
+        "lon": 105.2657,
+        "ele": 102
+      },
+      {
+        "lat": -5.42813,
+        "lon": 105.26586,
+        "ele": 102
+      },
+      {
+        "lat": -5.42812,
+        "lon": 105.26568,
+        "ele": 101
+      },
+      {
+        "lat": -5.4283,
+        "lon": 105.26567,
+        "ele": 101
+      },
+      {
+        "lat": -5.4284,
+        "lon": 105.26555,
+        "ele": 101
+      },
+      {
+        "lat": -5.42835,
+        "lon": 105.26475,
+        "ele": 101
+      },
+      {
+        "lat": -5.42939,
+        "lon": 105.26467,
+        "ele": 100
+      },
+      {
+        "lat": -5.42955,
+        "lon": 105.26714,
+        "ele": 96
+      },
+      {
+        "lat": -5.42844,
+        "lon": 105.26733,
+        "ele": 94
+      },
+      {
+        "lat": -5.42804,
+        "lon": 105.26734,
+        "ele": 93
+      },
+      {
+        "lat": -5.42797,
+        "lon": 105.26845,
+        "ele": 92
+      },
+      {
+        "lat": -5.42807,
+        "lon": 105.26917,
+        "ele": 91
+      },
+      {
+        "lat": -5.42807,
+        "lon": 105.27005,
+        "ele": 90
+      },
+      {
+        "lat": -5.427,
+        "lon": 105.27003,
+        "ele": 90
+      },
+      {
+        "lat": -5.42705,
+        "lon": 105.26899,
+        "ele": 90
+      },
+      {
+        "lat": -5.42648,
+        "lon": 105.26888,
+        "ele": 90
+      },
+      {
+        "lat": -5.42636,
+        "lon": 105.26897,
+        "ele": 90
+      },
+      {
+        "lat": -5.42587,
+        "lon": 105.26895,
+        "ele": 90
+      },
+      {
+        "lat": -5.42574,
+        "lon": 105.26877,
+        "ele": 90
+      },
+      {
+        "lat": -5.42522,
+        "lon": 105.26869,
+        "ele": 90
+      },
+      {
+        "lat": -5.42508,
+        "lon": 105.2664,
+        "ele": 90
+      },
+      {
+        "lat": -5.42447,
+        "lon": 105.26644,
+        "ele": 90
+      },
+      {
+        "lat": -5.42451,
+        "lon": 105.26694,
+        "ele": 89
+      },
+      {
+        "lat": -5.42447,
+        "lon": 105.26644,
+        "ele": 89
+      },
+      {
+        "lat": -5.42398,
+        "lon": 105.26647,
+        "ele": 88
+      },
+      {
+        "lat": -5.42392,
+        "lon": 105.26531,
+        "ele": 86
+      },
+      {
+        "lat": -5.42403,
+        "lon": 105.26431,
+        "ele": 84
+      },
+      {
+        "lat": -5.42329,
+        "lon": 105.26428,
+        "ele": 82
+      },
+      {
+        "lat": -5.42317,
+        "lon": 105.26046,
+        "ele": 71
+      },
+      {
+        "lat": -5.42243,
+        "lon": 105.2605,
+        "ele": 69
+      },
+      {
+        "lat": -5.42242,
+        "lon": 105.26041,
+        "ele": 68
+      },
+      {
+        "lat": -5.42123,
+        "lon": 105.26039,
+        "ele": 66
+      },
+      {
+        "lat": -5.42101,
+        "lon": 105.25945,
+        "ele": 64
+      },
+      {
+        "lat": -5.41975,
+        "lon": 105.25945,
+        "ele": 63
+      },
+      {
+        "lat": -5.41974,
+        "lon": 105.25916,
+        "ele": 63
+      },
+      {
+        "lat": -5.41975,
+        "lon": 105.25945,
+        "ele": 63
+      },
+      {
+        "lat": -5.42236,
+        "lon": 105.25945,
+        "ele": 64
+      },
+      {
+        "lat": -5.42238,
+        "lon": 105.25832,
+        "ele": 66
+      },
+      {
+        "lat": -5.42243,
+        "lon": 105.25818,
+        "ele": 66
+      }
+    ]
   },
   {
-    id: 'sample-lampung-tahura-gunungbetung',
-    title: 'Trekking & Trail Tahura WAR - Puncak Gunung Betung',
-    city: 'Bandar Lampung / Pesawaran',
-    discipline: 'TREK',
-    distanceKm: 7.25,
-    elevGainM: 895,
-    elevLossM: 35,
-    uploader: 'Contoh Rute (Lampung Trail & Trek)',
-    note: 'Start Gerbang Youth Camp Tahura WAR Batu Putu melewati kebun kakao, pos air terjun, dan punggungan hutan menuju Puncak Gunung Betung 1240 mdpl.',
-    suggestedNames: ['Tahura Puncak Gunung Betung Trek'],
-    createdAt: '2026-12-06T05:30:00Z',
-    isSample: true,
-    featured: true,
-    points: [
-      { lat: -5.4125, lon: 105.2065, ele: 345 },
-      { lat: -5.4148, lon: 105.2036, ele: 392 },
-      { lat: -5.4141, lon: 105.1998, ele: 448 },
-      { lat: -5.4169, lon: 105.1965, ele: 510 },
-      { lat: -5.4198, lon: 105.1942, ele: 575 },
-      { lat: -5.4206, lon: 105.1904, ele: 642 },
-      { lat: -5.4234, lon: 105.1878, ele: 715 },
-      { lat: -5.4228, lon: 105.1841, ele: 782 },
-      { lat: -5.4256, lon: 105.1808, ele: 855 },
-      { lat: -5.4284, lon: 105.1782, ele: 930 },
-      { lat: -5.4292, lon: 105.1745, ele: 1015 },
-      { lat: -5.4316, lon: 105.1714, ele: 1105 },
-      { lat: -5.4328, lon: 105.1686, ele: 1185 },
-      { lat: -5.43333, lon: 105.16667, ele: 1240 },
+    "id": "sample-lampung-tahura-gunungbetung",
+    "title": "Trekking Batu Putu - Tahura WAR Gunung Betung",
+    "city": "Bandar Lampung / Pesawaran",
+    "discipline": "TREK",
+    "distanceKm": 5.15,
+    "elevGainM": 900,
+    "elevLossM": 0,
+    "uploader": "Database Peta Asli OSM (Lampung Trek)",
+    "note": "Jalur nyata menanjak dari kawasan Batu Putu menuju punggungan hutan Tahura Wan Abdul Rachman Gunung Betung.",
+    "suggestedNames": [
+      "Tahura Gunung Betung Trek"
     ],
+    "createdAt": "2026-12-06T05:30:00Z",
+    "isSample": true,
+    "featured": true,
+    "points": [
+      {
+        "lat": -5.41131,
+        "lon": 105.21033,
+        "ele": 340
+      },
+      {
+        "lat": -5.41146,
+        "lon": 105.20989,
+        "ele": 346
+      },
+      {
+        "lat": -5.4115,
+        "lon": 105.2092,
+        "ele": 357
+      },
+      {
+        "lat": -5.41136,
+        "lon": 105.20681,
+        "ele": 397
+      },
+      {
+        "lat": -5.41155,
+        "lon": 105.20542,
+        "ele": 422
+      },
+      {
+        "lat": -5.41152,
+        "lon": 105.20425,
+        "ele": 443
+      },
+      {
+        "lat": -5.41167,
+        "lon": 105.20294,
+        "ele": 467
+      },
+      {
+        "lat": -5.41222,
+        "lon": 105.20303,
+        "ele": 477
+      },
+      {
+        "lat": -5.41251,
+        "lon": 105.20363,
+        "ele": 489
+      },
+      {
+        "lat": -5.41276,
+        "lon": 105.20388,
+        "ele": 496
+      },
+      {
+        "lat": -5.41335,
+        "lon": 105.20421,
+        "ele": 508
+      },
+      {
+        "lat": -5.41392,
+        "lon": 105.2044,
+        "ele": 519
+      },
+      {
+        "lat": -5.41452,
+        "lon": 105.20424,
+        "ele": 531
+      },
+      {
+        "lat": -5.41518,
+        "lon": 105.20387,
+        "ele": 545
+      },
+      {
+        "lat": -5.41604,
+        "lon": 105.20359,
+        "ele": 562
+      },
+      {
+        "lat": -5.41646,
+        "lon": 105.20334,
+        "ele": 572
+      },
+      {
+        "lat": -5.41732,
+        "lon": 105.20189,
+        "ele": 604
+      },
+      {
+        "lat": -5.41809,
+        "lon": 105.20112,
+        "ele": 624
+      },
+      {
+        "lat": -5.41831,
+        "lon": 105.20102,
+        "ele": 629
+      },
+      {
+        "lat": -5.4189,
+        "lon": 105.20091,
+        "ele": 641
+      },
+      {
+        "lat": -5.41917,
+        "lon": 105.20129,
+        "ele": 650
+      },
+      {
+        "lat": -5.42004,
+        "lon": 105.20153,
+        "ele": 667
+      },
+      {
+        "lat": -5.42025,
+        "lon": 105.20024,
+        "ele": 693
+      },
+      {
+        "lat": -5.42025,
+        "lon": 105.19868,
+        "ele": 723
+      },
+      {
+        "lat": -5.42059,
+        "lon": 105.19557,
+        "ele": 785
+      },
+      {
+        "lat": -5.4205,
+        "lon": 105.19487,
+        "ele": 799
+      },
+      {
+        "lat": -5.42051,
+        "lon": 105.19428,
+        "ele": 810
+      },
+      {
+        "lat": -5.42037,
+        "lon": 105.19376,
+        "ele": 821
+      },
+      {
+        "lat": -5.42068,
+        "lon": 105.19294,
+        "ele": 839
+      },
+      {
+        "lat": -5.42027,
+        "lon": 105.1918,
+        "ele": 863
+      },
+      {
+        "lat": -5.42158,
+        "lon": 105.19169,
+        "ele": 889
+      },
+      {
+        "lat": -5.42148,
+        "lon": 105.1907,
+        "ele": 909
+      },
+      {
+        "lat": -5.42113,
+        "lon": 105.18906,
+        "ele": 943
+      },
+      {
+        "lat": -5.42117,
+        "lon": 105.1874,
+        "ele": 977
+      },
+      {
+        "lat": -5.42093,
+        "lon": 105.1861,
+        "ele": 1003
+      },
+      {
+        "lat": -5.42065,
+        "lon": 105.18566,
+        "ele": 1014
+      },
+      {
+        "lat": -5.42011,
+        "lon": 105.18555,
+        "ele": 1025
+      },
+      {
+        "lat": -5.41997,
+        "lon": 105.18494,
+        "ele": 1038
+      },
+      {
+        "lat": -5.41966,
+        "lon": 105.18423,
+        "ele": 1054
+      },
+      {
+        "lat": -5.41969,
+        "lon": 105.1839,
+        "ele": 1060
+      },
+      {
+        "lat": -5.42037,
+        "lon": 105.18312,
+        "ele": 1082
+      },
+      {
+        "lat": -5.42109,
+        "lon": 105.1828,
+        "ele": 1098
+      },
+      {
+        "lat": -5.42259,
+        "lon": 105.18245,
+        "ele": 1130
+      },
+      {
+        "lat": -5.42492,
+        "lon": 105.18272,
+        "ele": 1178
+      },
+      {
+        "lat": -5.42539,
+        "lon": 105.18238,
+        "ele": 1190
+      },
+      {
+        "lat": -5.42688,
+        "lon": 105.18194,
+        "ele": 1222
+      },
+      {
+        "lat": -5.42759,
+        "lon": 105.18147,
+        "ele": 1240
+      }
+    ]
   },
   {
-    id: 'sample-sdhbg-5k',
-    title: 'Rute 5K SDHBG',
-    city: 'Bangka Tengah',
-    discipline: 'ROAD',
-    distanceKm: 4.33,
-    elevGainM: 37,
-    elevLossM: 37,
-    uploader: 'Contoh Rute (SDHBG)',
-    note: 'Loop aspal datar untuk tempo run pagi dan latihan interval 5K.',
-    suggestedNames: ['Loop Pagi 5K Koba'],
-    createdAt: '2026-11-28T06:00:00Z',
-    isSample: true,
-    featured: true,
-    points: [
-      { lat: -2.4952, lon: 106.4182, ele: 18 },
-      { lat: -2.4912, lon: 106.4176, ele: 24 },
-      { lat: -2.4864, lon: 106.4148, ele: 33 },
-      { lat: -2.4828, lon: 106.4112, ele: 44 },
-      { lat: -2.4879, lon: 106.4084, ele: 39 },
-      { lat: -2.4926, lon: 106.4091, ele: 31 },
-      { lat: -2.4945, lon: 106.4068, ele: 26 },
-      { lat: -2.4947, lon: 106.4101, ele: 23 },
-      { lat: -2.4959, lon: 106.4114, ele: 20 },
-      { lat: -2.4961, lon: 106.4151, ele: 25 },
-      { lat: -2.4981, lon: 106.4158, ele: 19 },
-      { lat: -2.4979, lon: 106.4179, ele: 18 },
-      { lat: -2.4952, lon: 106.4182, ele: 18 },
+    "id": "sample-gbk-senayan-10k",
+    "title": "Loop Stadion Utama GBK Senayan & Koridor Sudirman",
+    "city": "Jakarta Pusat",
+    "discipline": "ROAD",
+    "distanceKm": 10.93,
+    "elevGainM": 18,
+    "elevLossM": 18,
+    "uploader": "Database Peta Asli OSM (Jakarta)",
+    "note": "Rute jalan nyata mengelilingi Ring Road Kompleks Gelora Bung Karno Senayan dan koridor CFD Jl. Jend. Sudirman.",
+    "suggestedNames": [
+      "GBK Senayan Sudirman 11K"
     ],
+    "createdAt": "2026-12-08T05:15:00Z",
+    "isSample": true,
+    "featured": true,
+    "points": [
+      {
+        "lat": -6.21857,
+        "lon": 106.80131,
+        "ele": 12
+      },
+      {
+        "lat": -6.21797,
+        "lon": 106.80141,
+        "ele": 12
+      },
+      {
+        "lat": -6.21732,
+        "lon": 106.80183,
+        "ele": 13
+      },
+      {
+        "lat": -6.21712,
+        "lon": 106.80214,
+        "ele": 13
+      },
+      {
+        "lat": -6.21701,
+        "lon": 106.80266,
+        "ele": 13
+      },
+      {
+        "lat": -6.21681,
+        "lon": 106.80267,
+        "ele": 13
+      },
+      {
+        "lat": -6.2169,
+        "lon": 106.8031,
+        "ele": 13
+      },
+      {
+        "lat": -6.21727,
+        "lon": 106.8037,
+        "ele": 14
+      },
+      {
+        "lat": -6.21751,
+        "lon": 106.80388,
+        "ele": 14
+      },
+      {
+        "lat": -6.21776,
+        "lon": 106.80403,
+        "ele": 14
+      },
+      {
+        "lat": -6.2186,
+        "lon": 106.8042,
+        "ele": 14
+      },
+      {
+        "lat": -6.21861,
+        "lon": 106.80683,
+        "ele": 15
+      },
+      {
+        "lat": -6.21905,
+        "lon": 106.80683,
+        "ele": 16
+      },
+      {
+        "lat": -6.21905,
+        "lon": 106.80691,
+        "ele": 16
+      },
+      {
+        "lat": -6.2212,
+        "lon": 106.80689,
+        "ele": 16
+      },
+      {
+        "lat": -6.22125,
+        "lon": 106.80847,
+        "ele": 17
+      },
+      {
+        "lat": -6.22189,
+        "lon": 106.80887,
+        "ele": 17
+      },
+      {
+        "lat": -6.22072,
+        "lon": 106.81028,
+        "ele": 18
+      },
+      {
+        "lat": -6.21893,
+        "lon": 106.81097,
+        "ele": 18
+      },
+      {
+        "lat": -6.21906,
+        "lon": 106.81107,
+        "ele": 18
+      },
+      {
+        "lat": -6.21926,
+        "lon": 106.81175,
+        "ele": 18
+      },
+      {
+        "lat": -6.21924,
+        "lon": 106.81192,
+        "ele": 18
+      },
+      {
+        "lat": -6.21878,
+        "lon": 106.81245,
+        "ele": 18
+      },
+      {
+        "lat": -6.21782,
+        "lon": 106.81253,
+        "ele": 19
+      },
+      {
+        "lat": -6.21788,
+        "lon": 106.8135,
+        "ele": 19
+      },
+      {
+        "lat": -6.21775,
+        "lon": 106.81407,
+        "ele": 19
+      },
+      {
+        "lat": -6.21542,
+        "lon": 106.81703,
+        "ele": 19
+      },
+      {
+        "lat": -6.21457,
+        "lon": 106.81804,
+        "ele": 19
+      },
+      {
+        "lat": -6.21436,
+        "lon": 106.81814,
+        "ele": 19
+      },
+      {
+        "lat": -6.21197,
+        "lon": 106.8177,
+        "ele": 19
+      },
+      {
+        "lat": -6.21005,
+        "lon": 106.81767,
+        "ele": 19
+      },
+      {
+        "lat": -6.20869,
+        "lon": 106.81758,
+        "ele": 20
+      },
+      {
+        "lat": -6.20815,
+        "lon": 106.81747,
+        "ele": 20
+      },
+      {
+        "lat": -6.20861,
+        "lon": 106.81757,
+        "ele": 20
+      },
+      {
+        "lat": -6.2087,
+        "lon": 106.81744,
+        "ele": 20
+      },
+      {
+        "lat": -6.20862,
+        "lon": 106.81778,
+        "ele": 20
+      },
+      {
+        "lat": -6.2087,
+        "lon": 106.81779,
+        "ele": 20
+      },
+      {
+        "lat": -6.20872,
+        "lon": 106.8177,
+        "ele": 20
+      },
+      {
+        "lat": -6.20852,
+        "lon": 106.81767,
+        "ele": 20
+      },
+      {
+        "lat": -6.20848,
+        "lon": 106.81781,
+        "ele": 20
+      },
+      {
+        "lat": -6.2085,
+        "lon": 106.81998,
+        "ele": 21
+      },
+      {
+        "lat": -6.20803,
+        "lon": 106.82031,
+        "ele": 21
+      },
+      {
+        "lat": -6.20737,
+        "lon": 106.8206,
+        "ele": 21
+      },
+      {
+        "lat": -6.20754,
+        "lon": 106.82181,
+        "ele": 21
+      },
+      {
+        "lat": -6.20443,
+        "lon": 106.82211,
+        "ele": 23
+      },
+      {
+        "lat": -6.20363,
+        "lon": 106.82227,
+        "ele": 23
+      },
+      {
+        "lat": -6.20273,
+        "lon": 106.8226,
+        "ele": 23
+      },
+      {
+        "lat": -6.20085,
+        "lon": 106.82297,
+        "ele": 24
+      },
+      {
+        "lat": -6.20273,
+        "lon": 106.8226,
+        "ele": 25
+      },
+      {
+        "lat": -6.20363,
+        "lon": 106.82227,
+        "ele": 26
+      },
+      {
+        "lat": -6.20443,
+        "lon": 106.82211,
+        "ele": 26
+      },
+      {
+        "lat": -6.20811,
+        "lon": 106.82171,
+        "ele": 27
+      },
+      {
+        "lat": -6.20937,
+        "lon": 106.82129,
+        "ele": 27
+      },
+      {
+        "lat": -6.2127,
+        "lon": 106.81963,
+        "ele": 28
+      },
+      {
+        "lat": -6.21374,
+        "lon": 106.81887,
+        "ele": 28
+      },
+      {
+        "lat": -6.21385,
+        "lon": 106.81858,
+        "ele": 28
+      },
+      {
+        "lat": -6.21395,
+        "lon": 106.81857,
+        "ele": 28
+      },
+      {
+        "lat": -6.21438,
+        "lon": 106.81809,
+        "ele": 27
+      },
+      {
+        "lat": -6.21457,
+        "lon": 106.81804,
+        "ele": 27
+      },
+      {
+        "lat": -6.21542,
+        "lon": 106.81703,
+        "ele": 27
+      },
+      {
+        "lat": -6.21775,
+        "lon": 106.81407,
+        "ele": 25
+      },
+      {
+        "lat": -6.21788,
+        "lon": 106.8135,
+        "ele": 25
+      },
+      {
+        "lat": -6.21782,
+        "lon": 106.81253,
+        "ele": 24
+      },
+      {
+        "lat": -6.21878,
+        "lon": 106.81245,
+        "ele": 24
+      },
+      {
+        "lat": -6.21924,
+        "lon": 106.81192,
+        "ele": 23
+      },
+      {
+        "lat": -6.21926,
+        "lon": 106.81175,
+        "ele": 23
+      },
+      {
+        "lat": -6.21906,
+        "lon": 106.81107,
+        "ele": 23
+      },
+      {
+        "lat": -6.21893,
+        "lon": 106.81097,
+        "ele": 22
+      },
+      {
+        "lat": -6.22072,
+        "lon": 106.81028,
+        "ele": 21
+      },
+      {
+        "lat": -6.22189,
+        "lon": 106.80887,
+        "ele": 19
+      },
+      {
+        "lat": -6.22125,
+        "lon": 106.80847,
+        "ele": 19
+      },
+      {
+        "lat": -6.22123,
+        "lon": 106.80834,
+        "ele": 19
+      },
+      {
+        "lat": -6.21861,
+        "lon": 106.80836,
+        "ele": 16
+      },
+      {
+        "lat": -6.2186,
+        "lon": 106.8042,
+        "ele": 13
+      },
+      {
+        "lat": -6.21776,
+        "lon": 106.80403,
+        "ele": 13
+      },
+      {
+        "lat": -6.21732,
+        "lon": 106.80375,
+        "ele": 13
+      },
+      {
+        "lat": -6.21699,
+        "lon": 106.80329,
+        "ele": 12
+      },
+      {
+        "lat": -6.21682,
+        "lon": 106.80277,
+        "ele": 12
+      },
+      {
+        "lat": -6.2169,
+        "lon": 106.80214,
+        "ele": 12
+      },
+      {
+        "lat": -6.21738,
+        "lon": 106.8015,
+        "ele": 11
+      },
+      {
+        "lat": -6.21818,
+        "lon": 106.80114,
+        "ele": 11
+      },
+      {
+        "lat": -6.21859,
+        "lon": 106.80111,
+        "ele": 11
+      },
+      {
+        "lat": -6.21859,
+        "lon": 106.80006,
+        "ele": 11
+      },
+      {
+        "lat": -6.2189,
+        "lon": 106.80006,
+        "ele": 11
+      },
+      {
+        "lat": -6.21889,
+        "lon": 106.79905,
+        "ele": 10
+      },
+      {
+        "lat": -6.2194,
+        "lon": 106.79905,
+        "ele": 10
+      },
+      {
+        "lat": -6.21944,
+        "lon": 106.79895,
+        "ele": 10
+      },
+      {
+        "lat": -6.22099,
+        "lon": 106.79902,
+        "ele": 10
+      },
+      {
+        "lat": -6.22151,
+        "lon": 106.8003,
+        "ele": 10
+      },
+      {
+        "lat": -6.22143,
+        "lon": 106.80034,
+        "ele": 10
+      },
+      {
+        "lat": -6.22151,
+        "lon": 106.8003,
+        "ele": 10
+      },
+      {
+        "lat": -6.22099,
+        "lon": 106.79902,
+        "ele": 11
+      },
+      {
+        "lat": -6.21944,
+        "lon": 106.79895,
+        "ele": 11
+      },
+      {
+        "lat": -6.2194,
+        "lon": 106.79905,
+        "ele": 11
+      },
+      {
+        "lat": -6.21889,
+        "lon": 106.79905,
+        "ele": 11
+      },
+      {
+        "lat": -6.2189,
+        "lon": 106.80006,
+        "ele": 11
+      },
+      {
+        "lat": -6.21859,
+        "lon": 106.80006,
+        "ele": 12
+      },
+      {
+        "lat": -6.21857,
+        "lon": 106.80131,
+        "ele": 12
+      }
+    ]
   },
   {
-    id: 'sample-bukit-tunggul',
-    title: 'Jalur Pendakian Gunung Bukit Tunggul 2209 mdpl',
-    city: 'Bandung Barat',
-    discipline: 'TRAIL',
-    distanceKm: 3.15,
-    elevGainM: 764,
-    elevLossM: 12,
-    uploader: 'Contoh Rute (Bandung Trail)',
-    note: 'Jalur single track asli Bukit Tunggul melewati batas ladang dan punggungan hutan menuju puncak 2209 mdpl.',
-    suggestedNames: ['Single Track Puncak Bukit Tunggul'],
-    createdAt: '2026-12-02T05:30:00Z',
-    isSample: true,
-    featured: true,
-    points: [
-      { lat: -6.81947, lon: 107.71157, ele: 1445 },
-      { lat: -6.818, lon: 107.71316, ele: 1475 },
-      { lat: -6.81891, lon: 107.714, ele: 1508 },
-      { lat: -6.81906, lon: 107.71425, ele: 1542 },
-      { lat: -6.81935, lon: 107.71445, ele: 1577 },
-      { lat: -6.81856, lon: 107.71501, ele: 1612 },
-      { lat: -6.81778, lon: 107.71554, ele: 1647 },
-      { lat: -6.81792, lon: 107.71618, ele: 1683 },
-      { lat: -6.81834, lon: 107.71585, ele: 1720 },
-      { lat: -6.81882, lon: 107.71735, ele: 1756 },
-      { lat: -6.8187, lon: 107.71851, ele: 1793 },
-      { lat: -6.81812, lon: 107.71934, ele: 1830 },
-      { lat: -6.8169, lon: 107.72037, ele: 1867 },
-      { lat: -6.81627, lon: 107.72099, ele: 1905 },
-      { lat: -6.81543, lon: 107.72161, ele: 1942 },
-      { lat: -6.81502, lon: 107.7219, ele: 1980 },
-      { lat: -6.81445, lon: 107.72289, ele: 2018 },
-      { lat: -6.81373, lon: 107.72333, ele: 2056 },
-      { lat: -6.81268, lon: 107.72407, ele: 2094 },
-      { lat: -6.81208, lon: 107.72479, ele: 2132 },
-      { lat: -6.81147, lon: 107.72556, ele: 2170 },
-      { lat: -6.81112, lon: 107.72639, ele: 2209 },
+    "id": "sample-bandung-gasibu-dago",
+    "title": "Loop Gasibu Gedung Sate - CFD Ir. H. Juanda Dago",
+    "city": "Bandung",
+    "discipline": "ROAD",
+    "distanceKm": 6.37,
+    "elevGainM": 67,
+    "elevLossM": 67,
+    "uploader": "Database Peta Asli OSM (Bandung Road)",
+    "note": "Jalur lari jalan perkotaan Bandung mengikuti Lapangan Gasibu, Jl. Ir. H. Juanda (Dago), Jl. Merdeka, dan Taman Maluku.",
+    "suggestedNames": [
+      "Gasibu Dago City Run"
     ],
+    "createdAt": "2026-12-04T05:40:00Z",
+    "isSample": true,
+    "featured": false,
+    "points": [
+      {
+        "lat": -6.90031,
+        "lon": 107.6192,
+        "ele": 715
+      },
+      {
+        "lat": -6.89956,
+        "lon": 107.61918,
+        "ele": 717
+      },
+      {
+        "lat": -6.89942,
+        "lon": 107.61908,
+        "ele": 718
+      },
+      {
+        "lat": -6.89861,
+        "lon": 107.61901,
+        "ele": 720
+      },
+      {
+        "lat": -6.89861,
+        "lon": 107.61896,
+        "ele": 720
+      },
+      {
+        "lat": -6.89837,
+        "lon": 107.61895,
+        "ele": 721
+      },
+      {
+        "lat": -6.89838,
+        "lon": 107.61868,
+        "ele": 722
+      },
+      {
+        "lat": -6.89811,
+        "lon": 107.61871,
+        "ele": 722
+      },
+      {
+        "lat": -6.89795,
+        "lon": 107.61862,
+        "ele": 723
+      },
+      {
+        "lat": -6.89767,
+        "lon": 107.61874,
+        "ele": 724
+      },
+      {
+        "lat": -6.89681,
+        "lon": 107.61857,
+        "ele": 726
+      },
+      {
+        "lat": -6.89664,
+        "lon": 107.61856,
+        "ele": 726
+      },
+      {
+        "lat": -6.89647,
+        "lon": 107.61866,
+        "ele": 726
+      },
+      {
+        "lat": -6.89628,
+        "lon": 107.61858,
+        "ele": 727
+      },
+      {
+        "lat": -6.89608,
+        "lon": 107.61867,
+        "ele": 727
+      },
+      {
+        "lat": -6.8958,
+        "lon": 107.61865,
+        "ele": 727
+      },
+      {
+        "lat": -6.89568,
+        "lon": 107.61871,
+        "ele": 728
+      },
+      {
+        "lat": -6.89521,
+        "lon": 107.6187,
+        "ele": 728
+      },
+      {
+        "lat": -6.89484,
+        "lon": 107.61854,
+        "ele": 728
+      },
+      {
+        "lat": -6.89454,
+        "lon": 107.61857,
+        "ele": 729
+      },
+      {
+        "lat": -6.89454,
+        "lon": 107.61834,
+        "ele": 729
+      },
+      {
+        "lat": -6.89404,
+        "lon": 107.61834,
+        "ele": 729
+      },
+      {
+        "lat": -6.89399,
+        "lon": 107.61823,
+        "ele": 729
+      },
+      {
+        "lat": -6.89411,
+        "lon": 107.61823,
+        "ele": 729
+      },
+      {
+        "lat": -6.89406,
+        "lon": 107.618,
+        "ele": 729
+      },
+      {
+        "lat": -6.89384,
+        "lon": 107.6181,
+        "ele": 729
+      },
+      {
+        "lat": -6.89349,
+        "lon": 107.61812,
+        "ele": 729
+      },
+      {
+        "lat": -6.89349,
+        "lon": 107.61785,
+        "ele": 729
+      },
+      {
+        "lat": -6.89252,
+        "lon": 107.6178,
+        "ele": 728
+      },
+      {
+        "lat": -6.89232,
+        "lon": 107.61765,
+        "ele": 728
+      },
+      {
+        "lat": -6.89176,
+        "lon": 107.61621,
+        "ele": 728
+      },
+      {
+        "lat": -6.89145,
+        "lon": 107.61335,
+        "ele": 732
+      },
+      {
+        "lat": -6.89075,
+        "lon": 107.61339,
+        "ele": 734
+      },
+      {
+        "lat": -6.89075,
+        "lon": 107.61334,
+        "ele": 734
+      },
+      {
+        "lat": -6.89058,
+        "lon": 107.61335,
+        "ele": 735
+      },
+      {
+        "lat": -6.89058,
+        "lon": 107.61328,
+        "ele": 735
+      },
+      {
+        "lat": -6.89033,
+        "lon": 107.61331,
+        "ele": 736
+      },
+      {
+        "lat": -6.89032,
+        "lon": 107.61326,
+        "ele": 736
+      },
+      {
+        "lat": -6.88745,
+        "lon": 107.61353,
+        "ele": 750
+      },
+      {
+        "lat": -6.88736,
+        "lon": 107.61147,
+        "ele": 760
+      },
+      {
+        "lat": -6.88756,
+        "lon": 107.61147,
+        "ele": 761
+      },
+      {
+        "lat": -6.88765,
+        "lon": 107.61127,
+        "ele": 762
+      },
+      {
+        "lat": -6.88789,
+        "lon": 107.61109,
+        "ele": 764
+      },
+      {
+        "lat": -6.88927,
+        "lon": 107.61103,
+        "ele": 769
+      },
+      {
+        "lat": -6.88927,
+        "lon": 107.6106,
+        "ele": 771
+      },
+      {
+        "lat": -6.8894,
+        "lon": 107.61047,
+        "ele": 771
+      },
+      {
+        "lat": -6.8897,
+        "lon": 107.61047,
+        "ele": 772
+      },
+      {
+        "lat": -6.8897,
+        "lon": 107.61038,
+        "ele": 772
+      },
+      {
+        "lat": -6.89092,
+        "lon": 107.61044,
+        "ele": 774
+      },
+      {
+        "lat": -6.89126,
+        "lon": 107.61031,
+        "ele": 774
+      },
+      {
+        "lat": -6.89135,
+        "lon": 107.61041,
+        "ele": 774
+      },
+      {
+        "lat": -6.89197,
+        "lon": 107.61043,
+        "ele": 774
+      },
+      {
+        "lat": -6.89197,
+        "lon": 107.61049,
+        "ele": 774
+      },
+      {
+        "lat": -6.89245,
+        "lon": 107.6105,
+        "ele": 773
+      },
+      {
+        "lat": -6.89255,
+        "lon": 107.61058,
+        "ele": 773
+      },
+      {
+        "lat": -6.89322,
+        "lon": 107.6106,
+        "ele": 772
+      },
+      {
+        "lat": -6.89363,
+        "lon": 107.61194,
+        "ele": 769
+      },
+      {
+        "lat": -6.89383,
+        "lon": 107.61294,
+        "ele": 766
+      },
+      {
+        "lat": -6.89561,
+        "lon": 107.61278,
+        "ele": 761
+      },
+      {
+        "lat": -6.89843,
+        "lon": 107.6127,
+        "ele": 755
+      },
+      {
+        "lat": -6.89869,
+        "lon": 107.61267,
+        "ele": 755
+      },
+      {
+        "lat": -6.89877,
+        "lon": 107.6126,
+        "ele": 755
+      },
+      {
+        "lat": -6.89909,
+        "lon": 107.61259,
+        "ele": 755
+      },
+      {
+        "lat": -6.89917,
+        "lon": 107.61266,
+        "ele": 755
+      },
+      {
+        "lat": -6.89975,
+        "lon": 107.61265,
+        "ele": 754
+      },
+      {
+        "lat": -6.90001,
+        "lon": 107.61254,
+        "ele": 754
+      },
+      {
+        "lat": -6.9001,
+        "lon": 107.61277,
+        "ele": 754
+      },
+      {
+        "lat": -6.9004,
+        "lon": 107.6127,
+        "ele": 754
+      },
+      {
+        "lat": -6.90055,
+        "lon": 107.61347,
+        "ele": 754
+      },
+      {
+        "lat": -6.90274,
+        "lon": 107.61352,
+        "ele": 755
+      },
+      {
+        "lat": -6.90334,
+        "lon": 107.61441,
+        "ele": 755
+      },
+      {
+        "lat": -6.9036,
+        "lon": 107.61506,
+        "ele": 754
+      },
+      {
+        "lat": -6.90484,
+        "lon": 107.6159,
+        "ele": 751
+      },
+      {
+        "lat": -6.90516,
+        "lon": 107.61597,
+        "ele": 751
+      },
+      {
+        "lat": -6.90516,
+        "lon": 107.61651,
+        "ele": 749
+      },
+      {
+        "lat": -6.90607,
+        "lon": 107.61663,
+        "ele": 746
+      },
+      {
+        "lat": -6.90603,
+        "lon": 107.61846,
+        "ele": 737
+      },
+      {
+        "lat": -6.90615,
+        "lon": 107.61847,
+        "ele": 737
+      },
+      {
+        "lat": -6.90613,
+        "lon": 107.61899,
+        "ele": 734
+      },
+      {
+        "lat": -6.90597,
+        "lon": 107.61961,
+        "ele": 730
+      },
+      {
+        "lat": -6.90592,
+        "lon": 107.62033,
+        "ele": 727
+      },
+      {
+        "lat": -6.90599,
+        "lon": 107.62092,
+        "ele": 724
+      },
+      {
+        "lat": -6.90612,
+        "lon": 107.62118,
+        "ele": 722
+      },
+      {
+        "lat": -6.90614,
+        "lon": 107.62143,
+        "ele": 721
+      },
+      {
+        "lat": -6.90511,
+        "lon": 107.62153,
+        "ele": 716
+      },
+      {
+        "lat": -6.90483,
+        "lon": 107.62117,
+        "ele": 715
+      },
+      {
+        "lat": -6.90461,
+        "lon": 107.62113,
+        "ele": 714
+      },
+      {
+        "lat": -6.90442,
+        "lon": 107.6212,
+        "ele": 713
+      },
+      {
+        "lat": -6.90436,
+        "lon": 107.62115,
+        "ele": 713
+      },
+      {
+        "lat": -6.90423,
+        "lon": 107.62123,
+        "ele": 713
+      },
+      {
+        "lat": -6.90393,
+        "lon": 107.62096,
+        "ele": 712
+      },
+      {
+        "lat": -6.9038,
+        "lon": 107.62101,
+        "ele": 711
+      },
+      {
+        "lat": -6.90371,
+        "lon": 107.62095,
+        "ele": 711
+      },
+      {
+        "lat": -6.90293,
+        "lon": 107.62173,
+        "ele": 709
+      },
+      {
+        "lat": -6.903,
+        "lon": 107.62155,
+        "ele": 709
+      },
+      {
+        "lat": -6.90221,
+        "lon": 107.6206,
+        "ele": 709
+      },
+      {
+        "lat": -6.90196,
+        "lon": 107.62017,
+        "ele": 710
+      },
+      {
+        "lat": -6.90168,
+        "lon": 107.61991,
+        "ele": 711
+      },
+      {
+        "lat": -6.90134,
+        "lon": 107.61986,
+        "ele": 711
+      },
+      {
+        "lat": -6.90135,
+        "lon": 107.61974,
+        "ele": 711
+      },
+      {
+        "lat": -6.90127,
+        "lon": 107.6197,
+        "ele": 712
+      },
+      {
+        "lat": -6.90127,
+        "lon": 107.6193,
+        "ele": 712
+      },
+      {
+        "lat": -6.90103,
+        "lon": 107.61922,
+        "ele": 713
+      },
+      {
+        "lat": -6.90031,
+        "lon": 107.6192,
+        "ele": 715
+      }
+    ]
   },
   {
-    id: 'sample-gunung-butak',
-    title: 'Jalur Pendakian Gunung Butak via Panderman 2868 mdpl',
-    city: 'Batu',
-    discipline: 'TREK',
-    distanceKm: 11.25,
-    elevGainM: 1553,
-    elevLossM: 35,
-    uploader: 'Contoh Rute (Trek Jawa Timur)',
-    note: 'Jalur pendakian asli dari Toyomerto Panderman menyusuri hutan cemara, Tanjakan PHP, sabana edelweis, hingga Puncak Gunung Butak 2868 mdpl.',
-    suggestedNames: ['Trek Sabana Butak via Panderman'],
-    createdAt: '2026-12-05T04:45:00Z',
-    isSample: true,
-    featured: true,
-    points: [
-      { lat: -7.8904, lon: 112.49544, ele: 1315 },
-      { lat: -7.8909, lon: 112.49412, ele: 1362 },
-      { lat: -7.89047, lon: 112.4929, ele: 1413 },
-      { lat: -7.89453, lon: 112.49056, ele: 1466 },
-      { lat: -7.89534, lon: 112.4894, ele: 1520 },
-      { lat: -7.89763, lon: 112.4895, ele: 1575 },
-      { lat: -7.89951, lon: 112.48823, ele: 1630 },
-      { lat: -7.90433, lon: 112.48868, ele: 1686 },
-      { lat: -7.90656, lon: 112.48697, ele: 1743 },
-      { lat: -7.90744, lon: 112.48547, ele: 1800 },
-      { lat: -7.90694, lon: 112.48436, ele: 1857 },
-      { lat: -7.90611, lon: 112.48314, ele: 1915 },
-      { lat: -7.90685, lon: 112.48305, ele: 1972 },
-      { lat: -7.9109, lon: 112.47995, ele: 2031 },
-      { lat: -7.91292, lon: 112.48051, ele: 2089 },
-      { lat: -7.91564, lon: 112.48144, ele: 2148 },
-      { lat: -7.91977, lon: 112.48107, ele: 2207 },
-      { lat: -7.9232, lon: 112.48066, ele: 2266 },
-      { lat: -7.92671, lon: 112.48118, ele: 2325 },
-      { lat: -7.93084, lon: 112.47911, ele: 2385 },
-      { lat: -7.93487, lon: 112.47741, ele: 2445 },
-      { lat: -7.93721, lon: 112.47362, ele: 2505 },
-      { lat: -7.93971, lon: 112.47259, ele: 2565 },
-      { lat: -7.94285, lon: 112.47135, ele: 2625 },
-      { lat: -7.94636, lon: 112.46956, ele: 2686 },
-      { lat: -7.95094, lon: 112.46834, ele: 2746 },
-      { lat: -7.9532, lon: 112.46622, ele: 2807 },
-      { lat: -7.95532, lon: 112.46514, ele: 2868 },
+    "id": "sample-jogja-ugm-wisdompark",
+    "title": "Lingkar Boulevard Kampus UGM & Wisdom Park Lembah",
+    "city": "Yogyakarta",
+    "discipline": "ROAD",
+    "distanceKm": 4.16,
+    "elevGainM": 24,
+    "elevLossM": 24,
+    "uploader": "Database Peta Asli OSM (Yogyakarta)",
+    "note": "Rute jalan kampus nyata memutari Graha Sabha Pramana UGM, Boulevard UGM, dan kawasan hijau Lembah UGM.",
+    "suggestedNames": [
+      "UGM Wisdom Park Loop"
     ],
+    "createdAt": "2026-12-03T05:45:00Z",
+    "isSample": true,
+    "featured": false,
+    "points": [
+      {
+        "lat": -7.77072,
+        "lon": 110.37766,
+        "ele": 132
+      },
+      {
+        "lat": -7.77067,
+        "lon": 110.37739,
+        "ele": 132
+      },
+      {
+        "lat": -7.77079,
+        "lon": 110.37725,
+        "ele": 133
+      },
+      {
+        "lat": -7.7707,
+        "lon": 110.37694,
+        "ele": 133
+      },
+      {
+        "lat": -7.7696,
+        "lon": 110.37722,
+        "ele": 135
+      },
+      {
+        "lat": -7.76952,
+        "lon": 110.37706,
+        "ele": 135
+      },
+      {
+        "lat": -7.76593,
+        "lon": 110.37852,
+        "ele": 141
+      },
+      {
+        "lat": -7.76708,
+        "lon": 110.38271,
+        "ele": 142
+      },
+      {
+        "lat": -7.76692,
+        "lon": 110.38358,
+        "ele": 142
+      },
+      {
+        "lat": -7.76708,
+        "lon": 110.38276,
+        "ele": 143
+      },
+      {
+        "lat": -7.76842,
+        "lon": 110.38275,
+        "ele": 144
+      },
+      {
+        "lat": -7.76863,
+        "lon": 110.38236,
+        "ele": 144
+      },
+      {
+        "lat": -7.7691,
+        "lon": 110.38201,
+        "ele": 145
+      },
+      {
+        "lat": -7.76968,
+        "lon": 110.38173,
+        "ele": 146
+      },
+      {
+        "lat": -7.77119,
+        "lon": 110.38127,
+        "ele": 148
+      },
+      {
+        "lat": -7.77129,
+        "lon": 110.38157,
+        "ele": 149
+      },
+      {
+        "lat": -7.77176,
+        "lon": 110.38143,
+        "ele": 150
+      },
+      {
+        "lat": -7.7723,
+        "lon": 110.38159,
+        "ele": 151
+      },
+      {
+        "lat": -7.77236,
+        "lon": 110.38187,
+        "ele": 151
+      },
+      {
+        "lat": -7.77344,
+        "lon": 110.38153,
+        "ele": 153
+      },
+      {
+        "lat": -7.77357,
+        "lon": 110.3817,
+        "ele": 153
+      },
+      {
+        "lat": -7.77344,
+        "lon": 110.38153,
+        "ele": 153
+      },
+      {
+        "lat": -7.77236,
+        "lon": 110.38187,
+        "ele": 154
+      },
+      {
+        "lat": -7.7723,
+        "lon": 110.38159,
+        "ele": 154
+      },
+      {
+        "lat": -7.77179,
+        "lon": 110.38143,
+        "ele": 154
+      },
+      {
+        "lat": -7.77129,
+        "lon": 110.38157,
+        "ele": 154
+      },
+      {
+        "lat": -7.77118,
+        "lon": 110.38124,
+        "ele": 154
+      },
+      {
+        "lat": -7.77189,
+        "lon": 110.38103,
+        "ele": 154
+      },
+      {
+        "lat": -7.77221,
+        "lon": 110.38086,
+        "ele": 153
+      },
+      {
+        "lat": -7.77255,
+        "lon": 110.38055,
+        "ele": 152
+      },
+      {
+        "lat": -7.77259,
+        "lon": 110.38037,
+        "ele": 152
+      },
+      {
+        "lat": -7.77257,
+        "lon": 110.37994,
+        "ele": 151
+      },
+      {
+        "lat": -7.77265,
+        "lon": 110.3794,
+        "ele": 150
+      },
+      {
+        "lat": -7.77168,
+        "lon": 110.37617,
+        "ele": 140
+      },
+      {
+        "lat": -7.77465,
+        "lon": 110.37494,
+        "ele": 132
+      },
+      {
+        "lat": -7.77168,
+        "lon": 110.37617,
+        "ele": 130
+      },
+      {
+        "lat": -7.77181,
+        "lon": 110.3766,
+        "ele": 130
+      },
+      {
+        "lat": -7.7707,
+        "lon": 110.37694,
+        "ele": 131
+      },
+      {
+        "lat": -7.77079,
+        "lon": 110.37725,
+        "ele": 131
+      },
+      {
+        "lat": -7.77067,
+        "lon": 110.37739,
+        "ele": 132
+      },
+      {
+        "lat": -7.77072,
+        "lon": 110.37766,
+        "ele": 132
+      }
+    ]
   },
   {
-    id: 'sample-gbk-senayan-10k',
-    title: 'Loop Jalan Raya Senayan Sudirman 10K',
-    city: 'Jakarta Pusat',
-    discipline: 'ROAD',
-    distanceKm: 10.12,
-    elevGainM: 42,
-    elevLossM: 42,
-    uploader: 'Contoh Rute (Road Jakarta)',
-    note: 'Rute long run Minggu pagi melewati koridor bebas kendaraan.',
-    suggestedNames: ['CFD Sudirman Loop 10K'],
-    createdAt: '2026-11-20T05:15:00Z',
-    isSample: true,
-    featured: false,
-    points: [
-      { lat: -6.2185, lon: 106.8025, ele: 14 },
-      { lat: -6.2142, lon: 106.8112, ele: 18 },
-      { lat: -6.2065, lon: 106.8205, ele: 22 },
-      { lat: -6.1972, lon: 106.8231, ele: 26 },
-      { lat: -6.1968, lon: 106.8218, ele: 25 },
-      { lat: -6.2071, lon: 106.8189, ele: 19 },
-      { lat: -6.2158, lon: 106.8088, ele: 16 },
-      { lat: -6.2214, lon: 106.8012, ele: 21 },
-      { lat: -6.2185, lon: 106.8025, ele: 14 },
+    "id": "sample-tahura-trail-15k",
+    "title": "Tahura Djuanda - Maribaya - Tebing Keraton Trail",
+    "city": "Bandung",
+    "discipline": "TRAIL",
+    "distanceKm": 13.61,
+    "elevGainM": 423,
+    "elevLossM": 0,
+    "uploader": "Database Peta Asli OSM (Bandung Trail)",
+    "note": "Jalur lintas hutan asli dari Taman Hutan Raya Ir. H. Djuanda Dago Pakar menembus Maribaya hingga tanjakan Tebing Keraton.",
+    "suggestedNames": [
+      "Tahura Maribaya Tebing Keraton"
     ],
+    "createdAt": "2026-12-07T06:10:00Z",
+    "isSample": true,
+    "featured": true,
+    "points": [
+      {
+        "lat": -6.85841,
+        "lon": 107.63056,
+        "ele": 795
+      },
+      {
+        "lat": -6.85838,
+        "lon": 107.63065,
+        "ele": 795
+      },
+      {
+        "lat": -6.85897,
+        "lon": 107.63074,
+        "ele": 797
+      },
+      {
+        "lat": -6.86017,
+        "lon": 107.62996,
+        "ele": 801
+      },
+      {
+        "lat": -6.86049,
+        "lon": 107.6295,
+        "ele": 802
+      },
+      {
+        "lat": -6.86202,
+        "lon": 107.62855,
+        "ele": 807
+      },
+      {
+        "lat": -6.86212,
+        "lon": 107.62832,
+        "ele": 808
+      },
+      {
+        "lat": -6.86198,
+        "lon": 107.62777,
+        "ele": 810
+      },
+      {
+        "lat": -6.86208,
+        "lon": 107.62748,
+        "ele": 811
+      },
+      {
+        "lat": -6.86256,
+        "lon": 107.6272,
+        "ele": 812
+      },
+      {
+        "lat": -6.86335,
+        "lon": 107.62583,
+        "ele": 817
+      },
+      {
+        "lat": -6.86324,
+        "lon": 107.62532,
+        "ele": 819
+      },
+      {
+        "lat": -6.86329,
+        "lon": 107.62496,
+        "ele": 820
+      },
+      {
+        "lat": -6.86382,
+        "lon": 107.6242,
+        "ele": 823
+      },
+      {
+        "lat": -6.86439,
+        "lon": 107.62387,
+        "ele": 825
+      },
+      {
+        "lat": -6.86399,
+        "lon": 107.62334,
+        "ele": 827
+      },
+      {
+        "lat": -6.86346,
+        "lon": 107.62331,
+        "ele": 828
+      },
+      {
+        "lat": -6.8626,
+        "lon": 107.62355,
+        "ele": 831
+      },
+      {
+        "lat": -6.86222,
+        "lon": 107.62334,
+        "ele": 832
+      },
+      {
+        "lat": -6.86123,
+        "lon": 107.62341,
+        "ele": 836
+      },
+      {
+        "lat": -6.86092,
+        "lon": 107.62305,
+        "ele": 837
+      },
+      {
+        "lat": -6.8607,
+        "lon": 107.62302,
+        "ele": 838
+      },
+      {
+        "lat": -6.85992,
+        "lon": 107.62339,
+        "ele": 841
+      },
+      {
+        "lat": -6.85973,
+        "lon": 107.62353,
+        "ele": 841
+      },
+      {
+        "lat": -6.85954,
+        "lon": 107.62389,
+        "ele": 843
+      },
+      {
+        "lat": -6.85931,
+        "lon": 107.62403,
+        "ele": 843
+      },
+      {
+        "lat": -6.8577,
+        "lon": 107.62463,
+        "ele": 849
+      },
+      {
+        "lat": -6.85727,
+        "lon": 107.62471,
+        "ele": 850
+      },
+      {
+        "lat": -6.85714,
+        "lon": 107.62505,
+        "ele": 852
+      },
+      {
+        "lat": -6.85603,
+        "lon": 107.62524,
+        "ele": 855
+      },
+      {
+        "lat": -6.85589,
+        "lon": 107.62549,
+        "ele": 856
+      },
+      {
+        "lat": -6.85489,
+        "lon": 107.62568,
+        "ele": 859
+      },
+      {
+        "lat": -6.85414,
+        "lon": 107.62612,
+        "ele": 862
+      },
+      {
+        "lat": -6.85368,
+        "lon": 107.62696,
+        "ele": 865
+      },
+      {
+        "lat": -6.85365,
+        "lon": 107.62746,
+        "ele": 867
+      },
+      {
+        "lat": -6.85278,
+        "lon": 107.6282,
+        "ele": 871
+      },
+      {
+        "lat": -6.85157,
+        "lon": 107.62947,
+        "ele": 877
+      },
+      {
+        "lat": -6.85143,
+        "lon": 107.63009,
+        "ele": 879
+      },
+      {
+        "lat": -6.8511,
+        "lon": 107.63017,
+        "ele": 880
+      },
+      {
+        "lat": -6.85054,
+        "lon": 107.63009,
+        "ele": 882
+      },
+      {
+        "lat": -6.85025,
+        "lon": 107.63018,
+        "ele": 883
+      },
+      {
+        "lat": -6.85031,
+        "lon": 107.63045,
+        "ele": 884
+      },
+      {
+        "lat": -6.85087,
+        "lon": 107.6309,
+        "ele": 886
+      },
+      {
+        "lat": -6.85089,
+        "lon": 107.63138,
+        "ele": 888
+      },
+      {
+        "lat": -6.85034,
+        "lon": 107.63202,
+        "ele": 890
+      },
+      {
+        "lat": -6.85024,
+        "lon": 107.63237,
+        "ele": 892
+      },
+      {
+        "lat": -6.84977,
+        "lon": 107.63305,
+        "ele": 894
+      },
+      {
+        "lat": -6.84962,
+        "lon": 107.6342,
+        "ele": 898
+      },
+      {
+        "lat": -6.84984,
+        "lon": 107.63426,
+        "ele": 899
+      },
+      {
+        "lat": -6.85038,
+        "lon": 107.63387,
+        "ele": 901
+      },
+      {
+        "lat": -6.85145,
+        "lon": 107.63335,
+        "ele": 905
+      },
+      {
+        "lat": -6.85168,
+        "lon": 107.63351,
+        "ele": 906
+      },
+      {
+        "lat": -6.85162,
+        "lon": 107.63397,
+        "ele": 908
+      },
+      {
+        "lat": -6.85185,
+        "lon": 107.634,
+        "ele": 909
+      },
+      {
+        "lat": -6.85198,
+        "lon": 107.63416,
+        "ele": 909
+      },
+      {
+        "lat": -6.85061,
+        "lon": 107.63519,
+        "ele": 915
+      },
+      {
+        "lat": -6.85061,
+        "lon": 107.63654,
+        "ele": 920
+      },
+      {
+        "lat": -6.84855,
+        "lon": 107.63899,
+        "ele": 931
+      },
+      {
+        "lat": -6.84813,
+        "lon": 107.63987,
+        "ele": 934
+      },
+      {
+        "lat": -6.84668,
+        "lon": 107.6416,
+        "ele": 942
+      },
+      {
+        "lat": -6.84589,
+        "lon": 107.64214,
+        "ele": 945
+      },
+      {
+        "lat": -6.84468,
+        "lon": 107.64241,
+        "ele": 949
+      },
+      {
+        "lat": -6.84327,
+        "lon": 107.64301,
+        "ele": 955
+      },
+      {
+        "lat": -6.8422,
+        "lon": 107.64426,
+        "ele": 960
+      },
+      {
+        "lat": -6.84099,
+        "lon": 107.64606,
+        "ele": 968
+      },
+      {
+        "lat": -6.83955,
+        "lon": 107.64718,
+        "ele": 974
+      },
+      {
+        "lat": -6.8382,
+        "lon": 107.64775,
+        "ele": 979
+      },
+      {
+        "lat": -6.83732,
+        "lon": 107.64878,
+        "ele": 984
+      },
+      {
+        "lat": -6.83656,
+        "lon": 107.65035,
+        "ele": 990
+      },
+      {
+        "lat": -6.83628,
+        "lon": 107.6506,
+        "ele": 991
+      },
+      {
+        "lat": -6.83411,
+        "lon": 107.65165,
+        "ele": 1000
+      },
+      {
+        "lat": -6.83362,
+        "lon": 107.65137,
+        "ele": 1002
+      },
+      {
+        "lat": -6.83341,
+        "lon": 107.65033,
+        "ele": 1006
+      },
+      {
+        "lat": -6.83379,
+        "lon": 107.64969,
+        "ele": 1008
+      },
+      {
+        "lat": -6.83391,
+        "lon": 107.64919,
+        "ele": 1010
+      },
+      {
+        "lat": -6.83335,
+        "lon": 107.64899,
+        "ele": 1012
+      },
+      {
+        "lat": -6.83311,
+        "lon": 107.64929,
+        "ele": 1013
+      },
+      {
+        "lat": -6.83288,
+        "lon": 107.64927,
+        "ele": 1014
+      },
+      {
+        "lat": -6.83224,
+        "lon": 107.64771,
+        "ele": 1020
+      },
+      {
+        "lat": -6.83246,
+        "lon": 107.64659,
+        "ele": 1024
+      },
+      {
+        "lat": -6.83236,
+        "lon": 107.64626,
+        "ele": 1025
+      },
+      {
+        "lat": -6.83281,
+        "lon": 107.64574,
+        "ele": 1028
+      },
+      {
+        "lat": -6.83277,
+        "lon": 107.64514,
+        "ele": 1030
+      },
+      {
+        "lat": -6.83255,
+        "lon": 107.64503,
+        "ele": 1031
+      },
+      {
+        "lat": -6.83137,
+        "lon": 107.64533,
+        "ele": 1035
+      },
+      {
+        "lat": -6.83113,
+        "lon": 107.64518,
+        "ele": 1036
+      },
+      {
+        "lat": -6.83081,
+        "lon": 107.64462,
+        "ele": 1039
+      },
+      {
+        "lat": -6.82975,
+        "lon": 107.64485,
+        "ele": 1042
+      },
+      {
+        "lat": -6.82978,
+        "lon": 107.64554,
+        "ele": 1045
+      },
+      {
+        "lat": -6.8296,
+        "lon": 107.64625,
+        "ele": 1047
+      },
+      {
+        "lat": -6.83005,
+        "lon": 107.64652,
+        "ele": 1049
+      },
+      {
+        "lat": -6.83014,
+        "lon": 107.64671,
+        "ele": 1050
+      },
+      {
+        "lat": -6.82963,
+        "lon": 107.64723,
+        "ele": 1053
+      },
+      {
+        "lat": -6.82975,
+        "lon": 107.64742,
+        "ele": 1053
+      },
+      {
+        "lat": -6.83019,
+        "lon": 107.64757,
+        "ele": 1055
+      },
+      {
+        "lat": -6.83034,
+        "lon": 107.64772,
+        "ele": 1056
+      },
+      {
+        "lat": -6.83034,
+        "lon": 107.64794,
+        "ele": 1057
+      },
+      {
+        "lat": -6.82998,
+        "lon": 107.64811,
+        "ele": 1058
+      },
+      {
+        "lat": -6.82991,
+        "lon": 107.64836,
+        "ele": 1059
+      },
+      {
+        "lat": -6.83001,
+        "lon": 107.64868,
+        "ele": 1060
+      },
+      {
+        "lat": -6.83033,
+        "lon": 107.64911,
+        "ele": 1062
+      },
+      {
+        "lat": -6.83069,
+        "lon": 107.65038,
+        "ele": 1067
+      },
+      {
+        "lat": -6.83064,
+        "lon": 107.65066,
+        "ele": 1068
+      },
+      {
+        "lat": -6.83033,
+        "lon": 107.65101,
+        "ele": 1069
+      },
+      {
+        "lat": -6.83031,
+        "lon": 107.65129,
+        "ele": 1070
+      },
+      {
+        "lat": -6.83048,
+        "lon": 107.65174,
+        "ele": 1072
+      },
+      {
+        "lat": -6.83087,
+        "lon": 107.65206,
+        "ele": 1074
+      },
+      {
+        "lat": -6.83121,
+        "lon": 107.65273,
+        "ele": 1077
+      },
+      {
+        "lat": -6.83165,
+        "lon": 107.65491,
+        "ele": 1085
+      },
+      {
+        "lat": -6.83227,
+        "lon": 107.65624,
+        "ele": 1090
+      },
+      {
+        "lat": -6.83231,
+        "lon": 107.65671,
+        "ele": 1092
+      },
+      {
+        "lat": -6.83276,
+        "lon": 107.65731,
+        "ele": 1094
+      },
+      {
+        "lat": -6.8336,
+        "lon": 107.65735,
+        "ele": 1097
+      },
+      {
+        "lat": -6.83396,
+        "lon": 107.65726,
+        "ele": 1099
+      },
+      {
+        "lat": -6.83433,
+        "lon": 107.65739,
+        "ele": 1100
+      },
+      {
+        "lat": -6.83509,
+        "lon": 107.65728,
+        "ele": 1103
+      },
+      {
+        "lat": -6.83488,
+        "lon": 107.65747,
+        "ele": 1104
+      },
+      {
+        "lat": -6.83474,
+        "lon": 107.65788,
+        "ele": 1105
+      },
+      {
+        "lat": -6.83463,
+        "lon": 107.65792,
+        "ele": 1106
+      },
+      {
+        "lat": -6.83478,
+        "lon": 107.65795,
+        "ele": 1106
+      },
+      {
+        "lat": -6.83527,
+        "lon": 107.65769,
+        "ele": 1108
+      },
+      {
+        "lat": -6.83555,
+        "lon": 107.6574,
+        "ele": 1110
+      },
+      {
+        "lat": -6.83575,
+        "lon": 107.65682,
+        "ele": 1112
+      },
+      {
+        "lat": -6.83579,
+        "lon": 107.65598,
+        "ele": 1115
+      },
+      {
+        "lat": -6.83611,
+        "lon": 107.65559,
+        "ele": 1117
+      },
+      {
+        "lat": -6.83625,
+        "lon": 107.65551,
+        "ele": 1118
+      },
+      {
+        "lat": -6.83663,
+        "lon": 107.65573,
+        "ele": 1119
+      },
+      {
+        "lat": -6.83701,
+        "lon": 107.65564,
+        "ele": 1121
+      },
+      {
+        "lat": -6.8375,
+        "lon": 107.65527,
+        "ele": 1123
+      },
+      {
+        "lat": -6.83833,
+        "lon": 107.65533,
+        "ele": 1126
+      },
+      {
+        "lat": -6.83895,
+        "lon": 107.65503,
+        "ele": 1128
+      },
+      {
+        "lat": -6.83897,
+        "lon": 107.65522,
+        "ele": 1129
+      },
+      {
+        "lat": -6.83934,
+        "lon": 107.65517,
+        "ele": 1130
+      },
+      {
+        "lat": -6.8393,
+        "lon": 107.65544,
+        "ele": 1131
+      },
+      {
+        "lat": -6.83943,
+        "lon": 107.65577,
+        "ele": 1133
+      },
+      {
+        "lat": -6.83968,
+        "lon": 107.65572,
+        "ele": 1133
+      },
+      {
+        "lat": -6.8398,
+        "lon": 107.65562,
+        "ele": 1134
+      },
+      {
+        "lat": -6.83985,
+        "lon": 107.65534,
+        "ele": 1135
+      },
+      {
+        "lat": -6.84004,
+        "lon": 107.65529,
+        "ele": 1136
+      },
+      {
+        "lat": -6.84105,
+        "lon": 107.65541,
+        "ele": 1140
+      },
+      {
+        "lat": -6.841,
+        "lon": 107.65567,
+        "ele": 1140
+      },
+      {
+        "lat": -6.84117,
+        "lon": 107.65643,
+        "ele": 1143
+      },
+      {
+        "lat": -6.84138,
+        "lon": 107.65657,
+        "ele": 1144
+      },
+      {
+        "lat": -6.84194,
+        "lon": 107.65661,
+        "ele": 1146
+      },
+      {
+        "lat": -6.84431,
+        "lon": 107.65519,
+        "ele": 1156
+      },
+      {
+        "lat": -6.84481,
+        "lon": 107.6546,
+        "ele": 1159
+      },
+      {
+        "lat": -6.84436,
+        "lon": 107.65552,
+        "ele": 1163
+      },
+      {
+        "lat": -6.84362,
+        "lon": 107.65619,
+        "ele": 1167
+      },
+      {
+        "lat": -6.84288,
+        "lon": 107.65782,
+        "ele": 1173
+      },
+      {
+        "lat": -6.84247,
+        "lon": 107.65805,
+        "ele": 1175
+      },
+      {
+        "lat": -6.84185,
+        "lon": 107.6582,
+        "ele": 1177
+      },
+      {
+        "lat": -6.8415,
+        "lon": 107.65823,
+        "ele": 1179
+      },
+      {
+        "lat": -6.84069,
+        "lon": 107.65798,
+        "ele": 1182
+      },
+      {
+        "lat": -6.83895,
+        "lon": 107.65844,
+        "ele": 1188
+      },
+      {
+        "lat": -6.83877,
+        "lon": 107.65906,
+        "ele": 1191
+      },
+      {
+        "lat": -6.83841,
+        "lon": 107.65962,
+        "ele": 1193
+      },
+      {
+        "lat": -6.83696,
+        "lon": 107.66067,
+        "ele": 1200
+      },
+      {
+        "lat": -6.83687,
+        "lon": 107.66112,
+        "ele": 1201
+      },
+      {
+        "lat": -6.83694,
+        "lon": 107.6614,
+        "ele": 1202
+      },
+      {
+        "lat": -6.83713,
+        "lon": 107.66161,
+        "ele": 1203
+      },
+      {
+        "lat": -6.83684,
+        "lon": 107.66172,
+        "ele": 1204
+      },
+      {
+        "lat": -6.83594,
+        "lon": 107.66247,
+        "ele": 1209
+      },
+      {
+        "lat": -6.83538,
+        "lon": 107.66363,
+        "ele": 1214
+      },
+      {
+        "lat": -6.83525,
+        "lon": 107.66378,
+        "ele": 1214
+      },
+      {
+        "lat": -6.83424,
+        "lon": 107.66368,
+        "ele": 1218
+      }
+    ]
   },
   {
-    id: 'sample-tahura-trail-15k',
-    title: 'Tahura Djuanda Tebing Keraton Trail Loop',
-    city: 'Bandung',
-    discipline: 'TRAIL',
-    distanceKm: 14.6,
-    elevGainM: 485,
-    elevLossM: 485,
-    uploader: 'Contoh Rute (Tahura Trail)',
-    note: 'Kombinasi jalan makadam, akar pohon hutan pinus, dan tanjakan Tebing Keraton.',
-    suggestedNames: ['Tahura Maribaya Keraton 15K'],
-    createdAt: '2026-12-07T06:10:00Z',
-    isSample: true,
-    featured: false,
-    points: [
-      { lat: -6.8585, lon: 107.6305, ele: 790 },
-      { lat: -6.8512, lon: 107.6382, ele: 880 },
-      { lat: -6.8425, lon: 107.6465, ele: 985 },
-      { lat: -6.8342, lon: 107.6588, ele: 1120 },
-      { lat: -6.8368, lon: 107.6636, ele: 1215 },
-      { lat: -6.8455, lon: 107.6552, ele: 1060 },
-      { lat: -6.8541, lon: 107.6425, ele: 910 },
-      { lat: -6.8585, lon: 107.6305, ele: 790 },
+    "id": "sample-bukit-tunggul",
+    "title": "Jalur Pendakian Gunung Bukit Tunggul 2209 mdpl",
+    "city": "Bandung Barat",
+    "discipline": "TRAIL",
+    "distanceKm": 2.62,
+    "elevGainM": 764,
+    "elevLossM": 0,
+    "uploader": "Database Peta Asli OSM (Jabar Trail)",
+    "note": "Jalur single track asli OpenStreetMap menuju Puncak Gunung Bukit Tunggul 2209 mdpl.",
+    "suggestedNames": [
+      "Single Track Puncak Bukit Tunggul"
     ],
+    "createdAt": "2026-12-02T05:30:00Z",
+    "isSample": true,
+    "featured": false,
+    "points": [
+      {
+        "lat": -6.81947,
+        "lon": 107.71157,
+        "ele": 1445
+      },
+      {
+        "lat": -6.81881,
+        "lon": 107.71213,
+        "ele": 1467
+      },
+      {
+        "lat": -6.81835,
+        "lon": 107.71298,
+        "ele": 1494
+      },
+      {
+        "lat": -6.818,
+        "lon": 107.71316,
+        "ele": 1506
+      },
+      {
+        "lat": -6.81786,
+        "lon": 107.7135,
+        "ele": 1517
+      },
+      {
+        "lat": -6.81834,
+        "lon": 107.71377,
+        "ele": 1533
+      },
+      {
+        "lat": -6.81881,
+        "lon": 107.71378,
+        "ele": 1548
+      },
+      {
+        "lat": -6.81884,
+        "lon": 107.71396,
+        "ele": 1553
+      },
+      {
+        "lat": -6.81909,
+        "lon": 107.71411,
+        "ele": 1562
+      },
+      {
+        "lat": -6.81897,
+        "lon": 107.71415,
+        "ele": 1566
+      },
+      {
+        "lat": -6.81893,
+        "lon": 107.71424,
+        "ele": 1569
+      },
+      {
+        "lat": -6.81931,
+        "lon": 107.71426,
+        "ele": 1581
+      },
+      {
+        "lat": -6.81945,
+        "lon": 107.71431,
+        "ele": 1586
+      },
+      {
+        "lat": -6.81932,
+        "lon": 107.71441,
+        "ele": 1591
+      },
+      {
+        "lat": -6.81935,
+        "lon": 107.71445,
+        "ele": 1592
+      },
+      {
+        "lat": -6.81976,
+        "lon": 107.71453,
+        "ele": 1606
+      },
+      {
+        "lat": -6.81809,
+        "lon": 107.71516,
+        "ele": 1662
+      },
+      {
+        "lat": -6.81763,
+        "lon": 107.71581,
+        "ele": 1688
+      },
+      {
+        "lat": -6.81761,
+        "lon": 107.71588,
+        "ele": 1690
+      },
+      {
+        "lat": -6.81792,
+        "lon": 107.71618,
+        "ele": 1704
+      },
+      {
+        "lat": -6.81801,
+        "lon": 107.71617,
+        "ele": 1706
+      },
+      {
+        "lat": -6.81809,
+        "lon": 107.71584,
+        "ele": 1717
+      },
+      {
+        "lat": -6.81834,
+        "lon": 107.71585,
+        "ele": 1725
+      },
+      {
+        "lat": -6.81875,
+        "lon": 107.71648,
+        "ele": 1750
+      },
+      {
+        "lat": -6.81883,
+        "lon": 107.71711,
+        "ele": 1770
+      },
+      {
+        "lat": -6.81879,
+        "lon": 107.71759,
+        "ele": 1786
+      },
+      {
+        "lat": -6.81885,
+        "lon": 107.71782,
+        "ele": 1794
+      },
+      {
+        "lat": -6.81859,
+        "lon": 107.71882,
+        "ele": 1828
+      },
+      {
+        "lat": -6.81819,
+        "lon": 107.71918,
+        "ele": 1846
+      },
+      {
+        "lat": -6.81779,
+        "lon": 107.71976,
+        "ele": 1869
+      },
+      {
+        "lat": -6.81743,
+        "lon": 107.71996,
+        "ele": 1883
+      },
+      {
+        "lat": -6.8169,
+        "lon": 107.72037,
+        "ele": 1906
+      },
+      {
+        "lat": -6.81666,
+        "lon": 107.72072,
+        "ele": 1920
+      },
+      {
+        "lat": -6.81627,
+        "lon": 107.72099,
+        "ele": 1935
+      },
+      {
+        "lat": -6.81566,
+        "lon": 107.72155,
+        "ele": 1963
+      },
+      {
+        "lat": -6.81555,
+        "lon": 107.72155,
+        "ele": 1967
+      },
+      {
+        "lat": -6.81512,
+        "lon": 107.72178,
+        "ele": 1984
+      },
+      {
+        "lat": -6.81465,
+        "lon": 107.72223,
+        "ele": 2006
+      },
+      {
+        "lat": -6.81445,
+        "lon": 107.72289,
+        "ele": 2029
+      },
+      {
+        "lat": -6.8141,
+        "lon": 107.72295,
+        "ele": 2041
+      },
+      {
+        "lat": -6.81373,
+        "lon": 107.72333,
+        "ele": 2060
+      },
+      {
+        "lat": -6.81307,
+        "lon": 107.72356,
+        "ele": 2084
+      },
+      {
+        "lat": -6.8124,
+        "lon": 107.7245,
+        "ele": 2123
+      },
+      {
+        "lat": -6.81208,
+        "lon": 107.72479,
+        "ele": 2138
+      },
+      {
+        "lat": -6.81181,
+        "lon": 107.72531,
+        "ele": 2158
+      },
+      {
+        "lat": -6.81168,
+        "lon": 107.72536,
+        "ele": 2163
+      },
+      {
+        "lat": -6.81109,
+        "lon": 107.72584,
+        "ele": 2190
+      },
+      {
+        "lat": -6.81103,
+        "lon": 107.726,
+        "ele": 2195
+      },
+      {
+        "lat": -6.81112,
+        "lon": 107.72639,
+        "ele": 2209
+      }
+    ]
   },
   {
-    id: 'sample-merbabu-suwanting',
-    title: 'Trekking Gunung Merbabu via Suwanting ke Kenteng Songo',
-    city: 'Magelang',
-    discipline: 'TREK',
-    distanceKm: 5.84,
-    elevGainM: 1732,
-    elevLossM: 18,
-    uploader: 'Contoh Rute (Trek Jawa Tengah)',
-    note: 'Jalur pendakian asli Basecamp Suwanting melewati Pos 1 Lembah Lempong, Pos 2, Lembah Manding, Pos 3 Dampit hingga Puncak Kenteng Songo 3142 mdpl.',
-    suggestedNames: ['Suwanting Kenteng Songo 3142m Trek'],
-    createdAt: '2026-12-08T05:00:00Z',
-    isSample: true,
-    featured: true,
-    points: [
-      { lat: -7.47321, lon: 110.40247, ele: 1410 },
-      { lat: -7.47044, lon: 110.4049, ele: 1467 },
-      { lat: -7.47022, lon: 110.40663, ele: 1529 },
-      { lat: -7.46968, lon: 110.40987, ele: 1593 },
-      { lat: -7.46913, lon: 110.41247, ele: 1658 },
-      { lat: -7.46908, lon: 110.41409, ele: 1725 },
-      { lat: -7.4678, lon: 110.41711, ele: 1792 },
-      { lat: -7.46635, lon: 110.41902, ele: 1859 },
-      { lat: -7.46522, lon: 110.42022, ele: 1928 },
-      { lat: -7.46466, lon: 110.42078, ele: 1996 },
-      { lat: -7.46424, lon: 110.42179, ele: 2066 },
-      { lat: -7.46317, lon: 110.42331, ele: 2135 },
-      { lat: -7.46181, lon: 110.42554, ele: 2206 },
-      { lat: -7.46089, lon: 110.42672, ele: 2276 },
-      { lat: -7.46006, lon: 110.42794, ele: 2347 },
-      { lat: -7.45986, lon: 110.42883, ele: 2418 },
-      { lat: -7.4598, lon: 110.42969, ele: 2489 },
-      { lat: -7.45954, lon: 110.43098, ele: 2561 },
-      { lat: -7.45869, lon: 110.43223, ele: 2633 },
-      { lat: -7.45619, lon: 110.43368, ele: 2705 },
-      { lat: -7.4548, lon: 110.43467, ele: 2777 },
-      { lat: -7.45453, lon: 110.43578, ele: 2850 },
-      { lat: -7.45426, lon: 110.437, ele: 2923 },
-      { lat: -7.45453, lon: 110.4382, ele: 2995 },
-      { lat: -7.45448, lon: 110.43912, ele: 3069 },
-      { lat: -7.45396, lon: 110.44026, ele: 3142 },
+    "id": "sample-gunung-butak",
+    "title": "Jalur Pendakian Gunung Butak via Panderman 2868 mdpl",
+    "city": "Batu",
+    "discipline": "TREK",
+    "distanceKm": 10.41,
+    "elevGainM": 1553,
+    "elevLossM": 0,
+    "uploader": "Database Peta Asli OSM (Jatim Trek)",
+    "note": "Jalur pendakian asli OpenStreetMap dari Toyomerto Panderman melewati Tanjakan PHP dan sabana menuju Puncak Gunung Butak 2868 mdpl.",
+    "suggestedNames": [
+      "Trek Sabana Butak via Panderman"
     ],
+    "createdAt": "2026-12-05T04:45:00Z",
+    "isSample": true,
+    "featured": true,
+    "points": [
+      {
+        "lat": -7.8904,
+        "lon": 112.49544,
+        "ele": 1315
+      },
+      {
+        "lat": -7.89068,
+        "lon": 112.49527,
+        "ele": 1319
+      },
+      {
+        "lat": -7.89084,
+        "lon": 112.49488,
+        "ele": 1324
+      },
+      {
+        "lat": -7.89155,
+        "lon": 112.494,
+        "ele": 1339
+      },
+      {
+        "lat": -7.89146,
+        "lon": 112.49392,
+        "ele": 1340
+      },
+      {
+        "lat": -7.89069,
+        "lon": 112.49412,
+        "ele": 1351
+      },
+      {
+        "lat": -7.89029,
+        "lon": 112.49396,
+        "ele": 1357
+      },
+      {
+        "lat": -7.89027,
+        "lon": 112.49354,
+        "ele": 1363
+      },
+      {
+        "lat": -7.89083,
+        "lon": 112.49359,
+        "ele": 1371
+      },
+      {
+        "lat": -7.89096,
+        "lon": 112.49348,
+        "ele": 1373
+      },
+      {
+        "lat": -7.89053,
+        "lon": 112.49306,
+        "ele": 1382
+      },
+      {
+        "lat": -7.89047,
+        "lon": 112.4929,
+        "ele": 1384
+      },
+      {
+        "lat": -7.89103,
+        "lon": 112.49268,
+        "ele": 1393
+      },
+      {
+        "lat": -7.89116,
+        "lon": 112.49252,
+        "ele": 1396
+      },
+      {
+        "lat": -7.89124,
+        "lon": 112.49213,
+        "ele": 1402
+      },
+      {
+        "lat": -7.89211,
+        "lon": 112.49119,
+        "ele": 1421
+      },
+      {
+        "lat": -7.89441,
+        "lon": 112.49079,
+        "ele": 1456
+      },
+      {
+        "lat": -7.89453,
+        "lon": 112.49056,
+        "ele": 1460
+      },
+      {
+        "lat": -7.89485,
+        "lon": 112.49029,
+        "ele": 1466
+      },
+      {
+        "lat": -7.89459,
+        "lon": 112.48991,
+        "ele": 1473
+      },
+      {
+        "lat": -7.89528,
+        "lon": 112.4892,
+        "ele": 1488
+      },
+      {
+        "lat": -7.89534,
+        "lon": 112.4894,
+        "ele": 1492
+      },
+      {
+        "lat": -7.89544,
+        "lon": 112.48944,
+        "ele": 1493
+      },
+      {
+        "lat": -7.89584,
+        "lon": 112.48898,
+        "ele": 1503
+      },
+      {
+        "lat": -7.89626,
+        "lon": 112.48876,
+        "ele": 1510
+      },
+      {
+        "lat": -7.8964,
+        "lon": 112.48879,
+        "ele": 1512
+      },
+      {
+        "lat": -7.89669,
+        "lon": 112.48924,
+        "ele": 1520
+      },
+      {
+        "lat": -7.89742,
+        "lon": 112.48972,
+        "ele": 1534
+      },
+      {
+        "lat": -7.8976,
+        "lon": 112.48966,
+        "ele": 1537
+      },
+      {
+        "lat": -7.8978,
+        "lon": 112.48904,
+        "ele": 1547
+      },
+      {
+        "lat": -7.89872,
+        "lon": 112.48841,
+        "ele": 1565
+      },
+      {
+        "lat": -7.89951,
+        "lon": 112.48823,
+        "ele": 1577
+      },
+      {
+        "lat": -7.90035,
+        "lon": 112.48853,
+        "ele": 1591
+      },
+      {
+        "lat": -7.90079,
+        "lon": 112.48841,
+        "ele": 1599
+      },
+      {
+        "lat": -7.90143,
+        "lon": 112.48847,
+        "ele": 1609
+      },
+      {
+        "lat": -7.90188,
+        "lon": 112.48871,
+        "ele": 1617
+      },
+      {
+        "lat": -7.90243,
+        "lon": 112.48876,
+        "ele": 1626
+      },
+      {
+        "lat": -7.9028,
+        "lon": 112.48874,
+        "ele": 1632
+      },
+      {
+        "lat": -7.90347,
+        "lon": 112.48854,
+        "ele": 1643
+      },
+      {
+        "lat": -7.90373,
+        "lon": 112.48852,
+        "ele": 1647
+      },
+      {
+        "lat": -7.90448,
+        "lon": 112.48873,
+        "ele": 1660
+      },
+      {
+        "lat": -7.90557,
+        "lon": 112.48864,
+        "ele": 1677
+      },
+      {
+        "lat": -7.9058,
+        "lon": 112.48853,
+        "ele": 1681
+      },
+      {
+        "lat": -7.90615,
+        "lon": 112.48802,
+        "ele": 1691
+      },
+      {
+        "lat": -7.90619,
+        "lon": 112.48772,
+        "ele": 1696
+      },
+      {
+        "lat": -7.90663,
+        "lon": 112.48672,
+        "ele": 1714
+      },
+      {
+        "lat": -7.90685,
+        "lon": 112.48658,
+        "ele": 1718
+      },
+      {
+        "lat": -7.90673,
+        "lon": 112.48641,
+        "ele": 1721
+      },
+      {
+        "lat": -7.90677,
+        "lon": 112.48624,
+        "ele": 1724
+      },
+      {
+        "lat": -7.90694,
+        "lon": 112.48595,
+        "ele": 1730
+      },
+      {
+        "lat": -7.90744,
+        "lon": 112.48547,
+        "ele": 1741
+      },
+      {
+        "lat": -7.90758,
+        "lon": 112.48518,
+        "ele": 1746
+      },
+      {
+        "lat": -7.9079,
+        "lon": 112.48495,
+        "ele": 1752
+      },
+      {
+        "lat": -7.90803,
+        "lon": 112.48455,
+        "ele": 1759
+      },
+      {
+        "lat": -7.90799,
+        "lon": 112.48443,
+        "ele": 1761
+      },
+      {
+        "lat": -7.90771,
+        "lon": 112.48448,
+        "ele": 1766
+      },
+      {
+        "lat": -7.90722,
+        "lon": 112.48472,
+        "ele": 1775
+      },
+      {
+        "lat": -7.90686,
+        "lon": 112.48428,
+        "ele": 1784
+      },
+      {
+        "lat": -7.9062,
+        "lon": 112.48429,
+        "ele": 1795
+      },
+      {
+        "lat": -7.90613,
+        "lon": 112.48406,
+        "ele": 1799
+      },
+      {
+        "lat": -7.90619,
+        "lon": 112.48346,
+        "ele": 1809
+      },
+      {
+        "lat": -7.90611,
+        "lon": 112.48314,
+        "ele": 1814
+      },
+      {
+        "lat": -7.9058,
+        "lon": 112.48286,
+        "ele": 1821
+      },
+      {
+        "lat": -7.90584,
+        "lon": 112.48253,
+        "ele": 1826
+      },
+      {
+        "lat": -7.90593,
+        "lon": 112.48246,
+        "ele": 1828
+      },
+      {
+        "lat": -7.90604,
+        "lon": 112.48264,
+        "ele": 1832
+      },
+      {
+        "lat": -7.90636,
+        "lon": 112.48262,
+        "ele": 1837
+      },
+      {
+        "lat": -7.90653,
+        "lon": 112.48287,
+        "ele": 1842
+      },
+      {
+        "lat": -7.90703,
+        "lon": 112.4832,
+        "ele": 1852
+      },
+      {
+        "lat": -7.90873,
+        "lon": 112.48047,
+        "ele": 1905
+      },
+      {
+        "lat": -7.9093,
+        "lon": 112.47996,
+        "ele": 1918
+      },
+      {
+        "lat": -7.90968,
+        "lon": 112.4798,
+        "ele": 1924
+      },
+      {
+        "lat": -7.91005,
+        "lon": 112.4798,
+        "ele": 1931
+      },
+      {
+        "lat": -7.91053,
+        "lon": 112.47994,
+        "ele": 1939
+      },
+      {
+        "lat": -7.91124,
+        "lon": 112.47985,
+        "ele": 1951
+      },
+      {
+        "lat": -7.91193,
+        "lon": 112.4801,
+        "ele": 1963
+      },
+      {
+        "lat": -7.91264,
+        "lon": 112.48013,
+        "ele": 1975
+      },
+      {
+        "lat": -7.91308,
+        "lon": 112.48062,
+        "ele": 1986
+      },
+      {
+        "lat": -7.91441,
+        "lon": 112.48116,
+        "ele": 2010
+      },
+      {
+        "lat": -7.91499,
+        "lon": 112.48128,
+        "ele": 2020
+      },
+      {
+        "lat": -7.91559,
+        "lon": 112.48109,
+        "ele": 2031
+      },
+      {
+        "lat": -7.91568,
+        "lon": 112.48156,
+        "ele": 2039
+      },
+      {
+        "lat": -7.91616,
+        "lon": 112.48175,
+        "ele": 2047
+      },
+      {
+        "lat": -7.91732,
+        "lon": 112.48183,
+        "ele": 2067
+      },
+      {
+        "lat": -7.91813,
+        "lon": 112.4817,
+        "ele": 2081
+      },
+      {
+        "lat": -7.9193,
+        "lon": 112.48131,
+        "ele": 2102
+      },
+      {
+        "lat": -7.91995,
+        "lon": 112.48099,
+        "ele": 2114
+      },
+      {
+        "lat": -7.92091,
+        "lon": 112.48088,
+        "ele": 2131
+      },
+      {
+        "lat": -7.92192,
+        "lon": 112.48056,
+        "ele": 2149
+      },
+      {
+        "lat": -7.92232,
+        "lon": 112.48054,
+        "ele": 2156
+      },
+      {
+        "lat": -7.92316,
+        "lon": 112.48062,
+        "ele": 2170
+      },
+      {
+        "lat": -7.92318,
+        "lon": 112.48101,
+        "ele": 2177
+      },
+      {
+        "lat": -7.92339,
+        "lon": 112.48119,
+        "ele": 2181
+      },
+      {
+        "lat": -7.92405,
+        "lon": 112.48144,
+        "ele": 2193
+      },
+      {
+        "lat": -7.92543,
+        "lon": 112.48152,
+        "ele": 2217
+      },
+      {
+        "lat": -7.92621,
+        "lon": 112.48139,
+        "ele": 2231
+      },
+      {
+        "lat": -7.92691,
+        "lon": 112.48108,
+        "ele": 2244
+      },
+      {
+        "lat": -7.92704,
+        "lon": 112.48093,
+        "ele": 2247
+      },
+      {
+        "lat": -7.92905,
+        "lon": 112.48023,
+        "ele": 2284
+      },
+      {
+        "lat": -7.93084,
+        "lon": 112.47911,
+        "ele": 2320
+      },
+      {
+        "lat": -7.93301,
+        "lon": 112.47848,
+        "ele": 2359
+      },
+      {
+        "lat": -7.93361,
+        "lon": 112.47799,
+        "ele": 2372
+      },
+      {
+        "lat": -7.93487,
+        "lon": 112.47741,
+        "ele": 2396
+      },
+      {
+        "lat": -7.93541,
+        "lon": 112.47696,
+        "ele": 2408
+      },
+      {
+        "lat": -7.93585,
+        "lon": 112.47609,
+        "ele": 2425
+      },
+      {
+        "lat": -7.93614,
+        "lon": 112.47469,
+        "ele": 2450
+      },
+      {
+        "lat": -7.93684,
+        "lon": 112.4736,
+        "ele": 2472
+      },
+      {
+        "lat": -7.93738,
+        "lon": 112.47365,
+        "ele": 2482
+      },
+      {
+        "lat": -7.9377,
+        "lon": 112.47354,
+        "ele": 2488
+      },
+      {
+        "lat": -7.93836,
+        "lon": 112.4735,
+        "ele": 2499
+      },
+      {
+        "lat": -7.93846,
+        "lon": 112.47358,
+        "ele": 2501
+      },
+      {
+        "lat": -7.93946,
+        "lon": 112.47276,
+        "ele": 2524
+      },
+      {
+        "lat": -7.9399,
+        "lon": 112.47254,
+        "ele": 2532
+      },
+      {
+        "lat": -7.94034,
+        "lon": 112.47205,
+        "ele": 2544
+      },
+      {
+        "lat": -7.94069,
+        "lon": 112.47188,
+        "ele": 2551
+      },
+      {
+        "lat": -7.94181,
+        "lon": 112.47201,
+        "ele": 2570
+      },
+      {
+        "lat": -7.94238,
+        "lon": 112.47178,
+        "ele": 2581
+      },
+      {
+        "lat": -7.94285,
+        "lon": 112.47135,
+        "ele": 2592
+      },
+      {
+        "lat": -7.9441,
+        "lon": 112.47073,
+        "ele": 2617
+      },
+      {
+        "lat": -7.94457,
+        "lon": 112.47019,
+        "ele": 2629
+      },
+      {
+        "lat": -7.94472,
+        "lon": 112.46972,
+        "ele": 2638
+      },
+      {
+        "lat": -7.94543,
+        "lon": 112.46968,
+        "ele": 2650
+      },
+      {
+        "lat": -7.94585,
+        "lon": 112.46976,
+        "ele": 2658
+      },
+      {
+        "lat": -7.94616,
+        "lon": 112.46967,
+        "ele": 2664
+      },
+      {
+        "lat": -7.94636,
+        "lon": 112.46956,
+        "ele": 2667
+      },
+      {
+        "lat": -7.94634,
+        "lon": 112.46926,
+        "ele": 2673
+      },
+      {
+        "lat": -7.9468,
+        "lon": 112.46917,
+        "ele": 2681
+      },
+      {
+        "lat": -7.94715,
+        "lon": 112.46896,
+        "ele": 2688
+      },
+      {
+        "lat": -7.94728,
+        "lon": 112.46909,
+        "ele": 2691
+      },
+      {
+        "lat": -7.94817,
+        "lon": 112.46865,
+        "ele": 2709
+      },
+      {
+        "lat": -7.94928,
+        "lon": 112.46827,
+        "ele": 2729
+      },
+      {
+        "lat": -7.95072,
+        "lon": 112.46826,
+        "ele": 2755
+      },
+      {
+        "lat": -7.95094,
+        "lon": 112.46834,
+        "ele": 2759
+      },
+      {
+        "lat": -7.95127,
+        "lon": 112.46775,
+        "ele": 2771
+      },
+      {
+        "lat": -7.95145,
+        "lon": 112.46761,
+        "ele": 2775
+      },
+      {
+        "lat": -7.95244,
+        "lon": 112.46752,
+        "ele": 2793
+      },
+      {
+        "lat": -7.95291,
+        "lon": 112.46701,
+        "ele": 2805
+      },
+      {
+        "lat": -7.95305,
+        "lon": 112.46643,
+        "ele": 2815
+      },
+      {
+        "lat": -7.95361,
+        "lon": 112.46583,
+        "ele": 2830
+      },
+      {
+        "lat": -7.95374,
+        "lon": 112.46556,
+        "ele": 2835
+      },
+      {
+        "lat": -7.95417,
+        "lon": 112.46548,
+        "ele": 2843
+      },
+      {
+        "lat": -7.9544,
+        "lon": 112.4651,
+        "ele": 2851
+      },
+      {
+        "lat": -7.95456,
+        "lon": 112.465,
+        "ele": 2854
+      },
+      {
+        "lat": -7.95501,
+        "lon": 112.465,
+        "ele": 2862
+      },
+      {
+        "lat": -7.95532,
+        "lon": 112.46514,
+        "ele": 2868
+      }
+    ]
   },
   {
-    id: 'sample-rinjani-sembalun',
-    title: 'Pendakian Gunung Rinjani via Sembalun ke Puncak 3726 mdpl',
-    city: 'Lombok Timur',
-    discipline: 'TREK',
-    distanceKm: 10.65,
-    elevGainM: 2570,
-    elevLossM: 40,
-    uploader: 'Contoh Rute (Trek Nusantara)',
-    note: 'Sabana Sembalun, Pos 2 Tengengean, Bukit Penyesalan, Plawangan Sembalun, hingga punggungan pasir vulkanik Puncak Rinjani 3726 mdpl.',
-    suggestedNames: ['Sembalun Summit Attack Rinjani 3726m'],
-    createdAt: '2026-12-09T04:15:00Z',
-    isSample: true,
-    featured: true,
-    points: [
-      { lat: -8.3742, lon: 116.5285, ele: 1156 },
-      { lat: -8.3778, lon: 116.5204, ele: 1280 },
-      { lat: -8.3812, lon: 116.5122, ele: 1415 },
-      { lat: -8.3845, lon: 116.5038, ele: 1545 },
-      { lat: -8.3862, lon: 116.4946, ele: 1695 },
-      { lat: -8.3889, lon: 116.4865, ele: 1850 },
-      { lat: -8.3904, lon: 116.4782, ele: 2040 },
-      { lat: -8.3921, lon: 116.4705, ele: 2235 },
-      { lat: -8.3915, lon: 116.4628, ele: 2430 },
-      { lat: -8.3934, lon: 116.4532, ele: 2639 },
-      { lat: -8.3976, lon: 116.4538, ele: 2890 },
-      { lat: -8.4022, lon: 116.4551, ele: 3180 },
-      { lat: -8.4068, lon: 116.4562, ele: 3460 },
-      { lat: -8.4113, lon: 116.4573, ele: 3726 },
+    "id": "sample-merbabu-suwanting",
+    "title": "Trekking Gunung Merbabu via Suwanting ke Kenteng Songo",
+    "city": "Magelang",
+    "discipline": "TREK",
+    "distanceKm": 5.47,
+    "elevGainM": 1732,
+    "elevLossM": 0,
+    "uploader": "Database Peta Asli OSM (Jateng Trek)",
+    "note": "Jalur pendakian asli OpenStreetMap dari Basecamp Suwanting melewati Pos 1-3 dan sabana menuju Puncak Kenteng Songo 3142 mdpl.",
+    "suggestedNames": [
+      "Suwanting Kenteng Songo 3142m"
     ],
+    "createdAt": "2026-12-08T05:00:00Z",
+    "isSample": true,
+    "featured": true,
+    "points": [
+      {
+        "lat": -7.47321,
+        "lon": 110.40247,
+        "ele": 1410
+      },
+      {
+        "lat": -7.47298,
+        "lon": 110.40277,
+        "ele": 1419
+      },
+      {
+        "lat": -7.47245,
+        "lon": 110.40322,
+        "ele": 1439
+      },
+      {
+        "lat": -7.47192,
+        "lon": 110.40347,
+        "ele": 1456
+      },
+      {
+        "lat": -7.471,
+        "lon": 110.40406,
+        "ele": 1489
+      },
+      {
+        "lat": -7.47052,
+        "lon": 110.40454,
+        "ele": 1510
+      },
+      {
+        "lat": -7.47031,
+        "lon": 110.40547,
+        "ele": 1540
+      },
+      {
+        "lat": -7.47012,
+        "lon": 110.4059,
+        "ele": 1555
+      },
+      {
+        "lat": -7.4703,
+        "lon": 110.40631,
+        "ele": 1569
+      },
+      {
+        "lat": -7.47022,
+        "lon": 110.40663,
+        "ele": 1580
+      },
+      {
+        "lat": -7.47028,
+        "lon": 110.40794,
+        "ele": 1622
+      },
+      {
+        "lat": -7.47023,
+        "lon": 110.40848,
+        "ele": 1640
+      },
+      {
+        "lat": -7.4698,
+        "lon": 110.40943,
+        "ele": 1674
+      },
+      {
+        "lat": -7.46968,
+        "lon": 110.40987,
+        "ele": 1689
+      },
+      {
+        "lat": -7.46966,
+        "lon": 110.41096,
+        "ele": 1726
+      },
+      {
+        "lat": -7.46952,
+        "lon": 110.41178,
+        "ele": 1754
+      },
+      {
+        "lat": -7.46889,
+        "lon": 110.41303,
+        "ele": 1801
+      },
+      {
+        "lat": -7.46897,
+        "lon": 110.41338,
+        "ele": 1813
+      },
+      {
+        "lat": -7.4689,
+        "lon": 110.41362,
+        "ele": 1822
+      },
+      {
+        "lat": -7.46912,
+        "lon": 110.41392,
+        "ele": 1834
+      },
+      {
+        "lat": -7.46902,
+        "lon": 110.41431,
+        "ele": 1848
+      },
+      {
+        "lat": -7.46864,
+        "lon": 110.41503,
+        "ele": 1876
+      },
+      {
+        "lat": -7.46841,
+        "lon": 110.41565,
+        "ele": 1899
+      },
+      {
+        "lat": -7.46816,
+        "lon": 110.4159,
+        "ele": 1911
+      },
+      {
+        "lat": -7.46816,
+        "lon": 110.41609,
+        "ele": 1918
+      },
+      {
+        "lat": -7.4678,
+        "lon": 110.41711,
+        "ele": 1955
+      },
+      {
+        "lat": -7.46756,
+        "lon": 110.41742,
+        "ele": 1969
+      },
+      {
+        "lat": -7.4676,
+        "lon": 110.41755,
+        "ele": 1974
+      },
+      {
+        "lat": -7.46701,
+        "lon": 110.41839,
+        "ele": 2009
+      },
+      {
+        "lat": -7.46663,
+        "lon": 110.41877,
+        "ele": 2028
+      },
+      {
+        "lat": -7.46633,
+        "lon": 110.41894,
+        "ele": 2040
+      },
+      {
+        "lat": -7.46635,
+        "lon": 110.41902,
+        "ele": 2043
+      },
+      {
+        "lat": -7.46656,
+        "lon": 110.4191,
+        "ele": 2051
+      },
+      {
+        "lat": -7.46599,
+        "lon": 110.41939,
+        "ele": 2074
+      },
+      {
+        "lat": -7.46597,
+        "lon": 110.41959,
+        "ele": 2081
+      },
+      {
+        "lat": -7.46545,
+        "lon": 110.42016,
+        "ele": 2108
+      },
+      {
+        "lat": -7.46522,
+        "lon": 110.42022,
+        "ele": 2117
+      },
+      {
+        "lat": -7.46511,
+        "lon": 110.42037,
+        "ele": 2123
+      },
+      {
+        "lat": -7.46483,
+        "lon": 110.4205,
+        "ele": 2134
+      },
+      {
+        "lat": -7.46462,
+        "lon": 110.42033,
+        "ele": 2144
+      },
+      {
+        "lat": -7.46458,
+        "lon": 110.42068,
+        "ele": 2156
+      },
+      {
+        "lat": -7.46487,
+        "lon": 110.42096,
+        "ele": 2171
+      },
+      {
+        "lat": -7.46455,
+        "lon": 110.42115,
+        "ele": 2184
+      },
+      {
+        "lat": -7.46485,
+        "lon": 110.42127,
+        "ele": 2196
+      },
+      {
+        "lat": -7.46485,
+        "lon": 110.42138,
+        "ele": 2199
+      },
+      {
+        "lat": -7.46385,
+        "lon": 110.42205,
+        "ele": 2243
+      },
+      {
+        "lat": -7.46346,
+        "lon": 110.42251,
+        "ele": 2264
+      },
+      {
+        "lat": -7.46306,
+        "lon": 110.42381,
+        "ele": 2313
+      },
+      {
+        "lat": -7.46185,
+        "lon": 110.42543,
+        "ele": 2385
+      },
+      {
+        "lat": -7.46179,
+        "lon": 110.4258,
+        "ele": 2399
+      },
+      {
+        "lat": -7.4614,
+        "lon": 110.42686,
+        "ele": 2440
+      },
+      {
+        "lat": -7.46129,
+        "lon": 110.42683,
+        "ele": 2444
+      },
+      {
+        "lat": -7.46107,
+        "lon": 110.42655,
+        "ele": 2457
+      },
+      {
+        "lat": -7.46097,
+        "lon": 110.42663,
+        "ele": 2462
+      },
+      {
+        "lat": -7.4607,
+        "lon": 110.42696,
+        "ele": 2477
+      },
+      {
+        "lat": -7.46052,
+        "lon": 110.42768,
+        "ele": 2504
+      },
+      {
+        "lat": -7.46007,
+        "lon": 110.42785,
+        "ele": 2522
+      },
+      {
+        "lat": -7.46007,
+        "lon": 110.42801,
+        "ele": 2527
+      },
+      {
+        "lat": -7.45988,
+        "lon": 110.42816,
+        "ele": 2536
+      },
+      {
+        "lat": -7.45993,
+        "lon": 110.4284,
+        "ele": 2545
+      },
+      {
+        "lat": -7.45983,
+        "lon": 110.42854,
+        "ele": 2551
+      },
+      {
+        "lat": -7.45997,
+        "lon": 110.42876,
+        "ele": 2560
+      },
+      {
+        "lat": -7.45967,
+        "lon": 110.42903,
+        "ele": 2575
+      },
+      {
+        "lat": -7.45976,
+        "lon": 110.4293,
+        "ele": 2586
+      },
+      {
+        "lat": -7.45966,
+        "lon": 110.42948,
+        "ele": 2593
+      },
+      {
+        "lat": -7.45982,
+        "lon": 110.42975,
+        "ele": 2605
+      },
+      {
+        "lat": -7.45969,
+        "lon": 110.43005,
+        "ele": 2617
+      },
+      {
+        "lat": -7.4598,
+        "lon": 110.43037,
+        "ele": 2629
+      },
+      {
+        "lat": -7.45987,
+        "lon": 110.43041,
+        "ele": 2632
+      },
+      {
+        "lat": -7.4598,
+        "lon": 110.43037,
+        "ele": 2635
+      },
+      {
+        "lat": -7.45976,
+        "lon": 110.43068,
+        "ele": 2647
+      },
+      {
+        "lat": -7.45941,
+        "lon": 110.43117,
+        "ele": 2669
+      },
+      {
+        "lat": -7.45903,
+        "lon": 110.43143,
+        "ele": 2686
+      },
+      {
+        "lat": -7.45913,
+        "lon": 110.43189,
+        "ele": 2703
+      },
+      {
+        "lat": -7.45891,
+        "lon": 110.43214,
+        "ele": 2715
+      },
+      {
+        "lat": -7.45869,
+        "lon": 110.43223,
+        "ele": 2724
+      },
+      {
+        "lat": -7.45828,
+        "lon": 110.43276,
+        "ele": 2749
+      },
+      {
+        "lat": -7.45723,
+        "lon": 110.43344,
+        "ele": 2795
+      },
+      {
+        "lat": -7.45643,
+        "lon": 110.43368,
+        "ele": 2826
+      },
+      {
+        "lat": -7.45531,
+        "lon": 110.43375,
+        "ele": 2868
+      },
+      {
+        "lat": -7.45497,
+        "lon": 110.43442,
+        "ele": 2896
+      },
+      {
+        "lat": -7.45448,
+        "lon": 110.435,
+        "ele": 2924
+      },
+      {
+        "lat": -7.45426,
+        "lon": 110.43538,
+        "ele": 2940
+      },
+      {
+        "lat": -7.45453,
+        "lon": 110.43578,
+        "ele": 2958
+      },
+      {
+        "lat": -7.45466,
+        "lon": 110.43656,
+        "ele": 2987
+      },
+      {
+        "lat": -7.45464,
+        "lon": 110.43666,
+        "ele": 2991
+      },
+      {
+        "lat": -7.45426,
+        "lon": 110.437,
+        "ele": 3010
+      },
+      {
+        "lat": -7.45422,
+        "lon": 110.43747,
+        "ele": 3028
+      },
+      {
+        "lat": -7.45455,
+        "lon": 110.4379,
+        "ele": 3048
+      },
+      {
+        "lat": -7.45454,
+        "lon": 110.43861,
+        "ele": 3074
+      },
+      {
+        "lat": -7.45448,
+        "lon": 110.43872,
+        "ele": 3079
+      },
+      {
+        "lat": -7.45454,
+        "lon": 110.43898,
+        "ele": 3089
+      },
+      {
+        "lat": -7.45406,
+        "lon": 110.43982,
+        "ele": 3125
+      },
+      {
+        "lat": -7.45396,
+        "lon": 110.44026,
+        "ele": 3142
+      }
+    ]
   },
+  {
+    "id": "sample-rinjani-sembalun",
+    "title": "Pendakian Gunung Rinjani via Sembalun ke Puncak 3726 mdpl",
+    "city": "Lombok Timur",
+    "discipline": "TREK",
+    "distanceKm": 16.22,
+    "elevGainM": 2546,
+    "elevLossM": 0,
+    "uploader": "Database Peta Asli OSM (Nusantara Trek)",
+    "note": "Jalur pendakian asli OpenStreetMap dari Sembalun melewati Pos Tengengean, Plawangan Sembalun, hingga Puncak Rinjani 3726 mdpl.",
+    "suggestedNames": [
+      "Sembalun Summit Rinjani 3726m"
+    ],
+    "createdAt": "2026-12-09T04:15:00Z",
+    "isSample": true,
+    "featured": true,
+    "points": [
+      {
+        "lat": -8.36198,
+        "lon": 116.47145,
+        "ele": 1180
+      },
+      {
+        "lat": -8.36167,
+        "lon": 116.4712,
+        "ele": 1185
+      },
+      {
+        "lat": -8.36259,
+        "lon": 116.47036,
+        "ele": 1201
+      },
+      {
+        "lat": -8.36256,
+        "lon": 116.47024,
+        "ele": 1202
+      },
+      {
+        "lat": -8.3623,
+        "lon": 116.47018,
+        "ele": 1206
+      },
+      {
+        "lat": -8.36237,
+        "lon": 116.46993,
+        "ele": 1210
+      },
+      {
+        "lat": -8.36439,
+        "lon": 116.4686,
+        "ele": 1244
+      },
+      {
+        "lat": -8.36436,
+        "lon": 116.46824,
+        "ele": 1250
+      },
+      {
+        "lat": -8.36452,
+        "lon": 116.4676,
+        "ele": 1259
+      },
+      {
+        "lat": -8.36467,
+        "lon": 116.46725,
+        "ele": 1265
+      },
+      {
+        "lat": -8.36521,
+        "lon": 116.46659,
+        "ele": 1278
+      },
+      {
+        "lat": -8.36521,
+        "lon": 116.46627,
+        "ele": 1282
+      },
+      {
+        "lat": -8.37242,
+        "lon": 116.46023,
+        "ele": 1429
+      },
+      {
+        "lat": -8.37234,
+        "lon": 116.45988,
+        "ele": 1434
+      },
+      {
+        "lat": -8.37271,
+        "lon": 116.45961,
+        "ele": 1442
+      },
+      {
+        "lat": -8.37366,
+        "lon": 116.45923,
+        "ele": 1458
+      },
+      {
+        "lat": -8.37388,
+        "lon": 116.45889,
+        "ele": 1465
+      },
+      {
+        "lat": -8.37496,
+        "lon": 116.45805,
+        "ele": 1487
+      },
+      {
+        "lat": -8.37548,
+        "lon": 116.45803,
+        "ele": 1495
+      },
+      {
+        "lat": -8.37571,
+        "lon": 116.45785,
+        "ele": 1500
+      },
+      {
+        "lat": -8.37606,
+        "lon": 116.45794,
+        "ele": 1506
+      },
+      {
+        "lat": -8.37598,
+        "lon": 116.45777,
+        "ele": 1509
+      },
+      {
+        "lat": -8.37634,
+        "lon": 116.45661,
+        "ele": 1529
+      },
+      {
+        "lat": -8.37771,
+        "lon": 116.45564,
+        "ele": 1556
+      },
+      {
+        "lat": -8.37782,
+        "lon": 116.45513,
+        "ele": 1564
+      },
+      {
+        "lat": -8.37813,
+        "lon": 116.45455,
+        "ele": 1575
+      },
+      {
+        "lat": -8.37894,
+        "lon": 116.45408,
+        "ele": 1591
+      },
+      {
+        "lat": -8.37952,
+        "lon": 116.45333,
+        "ele": 1606
+      },
+      {
+        "lat": -8.38022,
+        "lon": 116.45289,
+        "ele": 1620
+      },
+      {
+        "lat": -8.38089,
+        "lon": 116.452,
+        "ele": 1638
+      },
+      {
+        "lat": -8.38137,
+        "lon": 116.45157,
+        "ele": 1649
+      },
+      {
+        "lat": -8.38166,
+        "lon": 116.45148,
+        "ele": 1654
+      },
+      {
+        "lat": -8.38248,
+        "lon": 116.45009,
+        "ele": 1681
+      },
+      {
+        "lat": -8.38287,
+        "lon": 116.44966,
+        "ele": 1691
+      },
+      {
+        "lat": -8.38363,
+        "lon": 116.44916,
+        "ele": 1706
+      },
+      {
+        "lat": -8.38364,
+        "lon": 116.44845,
+        "ele": 1718
+      },
+      {
+        "lat": -8.38346,
+        "lon": 116.44802,
+        "ele": 1726
+      },
+      {
+        "lat": -8.38374,
+        "lon": 116.44721,
+        "ele": 1740
+      },
+      {
+        "lat": -8.38372,
+        "lon": 116.44689,
+        "ele": 1745
+      },
+      {
+        "lat": -8.38392,
+        "lon": 116.44634,
+        "ele": 1755
+      },
+      {
+        "lat": -8.38448,
+        "lon": 116.44545,
+        "ele": 1773
+      },
+      {
+        "lat": -8.38505,
+        "lon": 116.44404,
+        "ele": 1798
+      },
+      {
+        "lat": -8.38525,
+        "lon": 116.44387,
+        "ele": 1803
+      },
+      {
+        "lat": -8.38543,
+        "lon": 116.44302,
+        "ele": 1818
+      },
+      {
+        "lat": -8.38621,
+        "lon": 116.44272,
+        "ele": 1832
+      },
+      {
+        "lat": -8.3863,
+        "lon": 116.44254,
+        "ele": 1835
+      },
+      {
+        "lat": -8.38668,
+        "lon": 116.44246,
+        "ele": 1842
+      },
+      {
+        "lat": -8.3869,
+        "lon": 116.44246,
+        "ele": 1846
+      },
+      {
+        "lat": -8.38723,
+        "lon": 116.44271,
+        "ele": 1853
+      },
+      {
+        "lat": -8.38768,
+        "lon": 116.44285,
+        "ele": 1861
+      },
+      {
+        "lat": -8.38824,
+        "lon": 116.44264,
+        "ele": 1871
+      },
+      {
+        "lat": -8.38889,
+        "lon": 116.44256,
+        "ele": 1882
+      },
+      {
+        "lat": -8.3724,
+        "lon": 116.46035,
+        "ele": 2303
+      },
+      {
+        "lat": -8.37199,
+        "lon": 116.46109,
+        "ele": 2318
+      },
+      {
+        "lat": -8.37189,
+        "lon": 116.4616,
+        "ele": 2327
+      },
+      {
+        "lat": -8.37097,
+        "lon": 116.46206,
+        "ele": 2345
+      },
+      {
+        "lat": -8.37069,
+        "lon": 116.46237,
+        "ele": 2352
+      },
+      {
+        "lat": -8.3707,
+        "lon": 116.46253,
+        "ele": 2355
+      },
+      {
+        "lat": -8.36829,
+        "lon": 116.46357,
+        "ele": 2402
+      },
+      {
+        "lat": -8.36725,
+        "lon": 116.46419,
+        "ele": 2423
+      },
+      {
+        "lat": -8.36718,
+        "lon": 116.46447,
+        "ele": 2429
+      },
+      {
+        "lat": -8.36599,
+        "lon": 116.46501,
+        "ele": 2452
+      },
+      {
+        "lat": -8.36495,
+        "lon": 116.46574,
+        "ele": 2474
+      },
+      {
+        "lat": -8.36487,
+        "lon": 116.46604,
+        "ele": 2480
+      },
+      {
+        "lat": -8.36517,
+        "lon": 116.46604,
+        "ele": 2485
+      },
+      {
+        "lat": -8.38889,
+        "lon": 116.44256,
+        "ele": 3087
+      },
+      {
+        "lat": -8.39057,
+        "lon": 116.4423,
+        "ele": 3118
+      },
+      {
+        "lat": -8.39116,
+        "lon": 116.44206,
+        "ele": 3130
+      },
+      {
+        "lat": -8.39428,
+        "lon": 116.44011,
+        "ele": 3197
+      },
+      {
+        "lat": -8.3943,
+        "lon": 116.44019,
+        "ele": 3198
+      },
+      {
+        "lat": -8.39497,
+        "lon": 116.44017,
+        "ele": 3211
+      },
+      {
+        "lat": -8.39565,
+        "lon": 116.44064,
+        "ele": 3226
+      },
+      {
+        "lat": -8.39645,
+        "lon": 116.44038,
+        "ele": 3241
+      },
+      {
+        "lat": -8.3965,
+        "lon": 116.44051,
+        "ele": 3244
+      },
+      {
+        "lat": -8.39682,
+        "lon": 116.44043,
+        "ele": 3250
+      },
+      {
+        "lat": -8.39713,
+        "lon": 116.44062,
+        "ele": 3257
+      },
+      {
+        "lat": -8.39755,
+        "lon": 116.44055,
+        "ele": 3264
+      },
+      {
+        "lat": -8.39801,
+        "lon": 116.44063,
+        "ele": 3273
+      },
+      {
+        "lat": -8.39867,
+        "lon": 116.44049,
+        "ele": 3286
+      },
+      {
+        "lat": -8.39909,
+        "lon": 116.44124,
+        "ele": 3301
+      },
+      {
+        "lat": -8.39937,
+        "lon": 116.44284,
+        "ele": 3331
+      },
+      {
+        "lat": -8.39977,
+        "lon": 116.44382,
+        "ele": 3350
+      },
+      {
+        "lat": -8.40037,
+        "lon": 116.44588,
+        "ele": 3390
+      },
+      {
+        "lat": -8.40093,
+        "lon": 116.44722,
+        "ele": 3416
+      },
+      {
+        "lat": -8.40147,
+        "lon": 116.44805,
+        "ele": 3434
+      },
+      {
+        "lat": -8.40234,
+        "lon": 116.44887,
+        "ele": 3456
+      },
+      {
+        "lat": -8.40291,
+        "lon": 116.45052,
+        "ele": 3488
+      },
+      {
+        "lat": -8.40435,
+        "lon": 116.4524,
+        "ele": 3532
+      },
+      {
+        "lat": -8.40509,
+        "lon": 116.45394,
+        "ele": 3564
+      },
+      {
+        "lat": -8.40604,
+        "lon": 116.4552,
+        "ele": 3593
+      },
+      {
+        "lat": -8.40615,
+        "lon": 116.45554,
+        "ele": 3599
+      },
+      {
+        "lat": -8.40697,
+        "lon": 116.45639,
+        "ele": 3621
+      },
+      {
+        "lat": -8.408,
+        "lon": 116.4572,
+        "ele": 3646
+      },
+      {
+        "lat": -8.40947,
+        "lon": 116.45784,
+        "ele": 3675
+      },
+      {
+        "lat": -8.41024,
+        "lon": 116.45838,
+        "ele": 3693
+      },
+      {
+        "lat": -8.41108,
+        "lon": 116.45867,
+        "ele": 3709
+      },
+      {
+        "lat": -8.41138,
+        "lon": 116.45849,
+        "ele": 3716
+      },
+      {
+        "lat": -8.41151,
+        "lon": 116.45819,
+        "ele": 3722
+      },
+      {
+        "lat": -8.41172,
+        "lon": 116.45812,
+        "ele": 3726
+      }
+    ]
+  }
 ];

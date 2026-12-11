@@ -189,9 +189,17 @@ export const CoachTrackmasterTool: React.FC = () => {
                   const rem = (sec % 60).toFixed(1);
                   return (
                     <tr key={d.meters}>
-                      <td className="mono">{d.meters} m</td>
-                      <td className="mono">{(d.meters / 400).toFixed(2)} lap</td>
-                      <td className="mono" style={{ fontWeight: 600 }}>
+                      <td data-label="Jarak Lintasan" className="mono">
+                        {d.meters} m
+                      </td>
+                      <td data-label="Putaran" className="mono">
+                        {(d.meters / 400).toFixed(2)} lap
+                      </td>
+                      <td
+                        data-label="Target Split"
+                        className="mono"
+                        style={{ fontWeight: 600 }}
+                      >
                         {m > 0 ? `${m}m ${rem}d` : `${rem} detik`}
                       </td>
                     </tr>
@@ -286,11 +294,17 @@ export const CoachTrackmasterTool: React.FC = () => {
                     const absDiff = Math.abs(diffSec).toFixed(1);
                     return (
                       <tr key={lap.num}>
-                        <td className="mono">Rep #{lap.num}</td>
-                        <td className="mono" style={{ fontWeight: 600 }}>
+                        <td data-label="Repetisi" className="mono">
+                          Rep #{lap.num}
+                        </td>
+                        <td
+                          data-label="Waktu Split"
+                          className="mono"
+                          style={{ fontWeight: 600 }}
+                        >
                           {fmtStopwatch(lap.lapMs)}
                         </td>
-                        <td className="mono">
+                        <td data-label="Selisih Target" className="mono">
                           {Math.abs(diffSec) <= 1.2 ? (
                             <span style={{ color: 'var(--gain-ink)' }}>
                               Tepat ({diffSec >= 0 ? `+${absDiff}` : `-${absDiff}`}d)
@@ -305,7 +319,9 @@ export const CoachTrackmasterTool: React.FC = () => {
                             </span>
                           )}
                         </td>
-                        <td className="mono">{fmtStopwatch(lap.totalMs)}</td>
+                        <td data-label="Waktu Total" className="mono">
+                          {fmtStopwatch(lap.totalMs)}
+                        </td>
                       </tr>
                     );
                   })}

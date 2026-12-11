@@ -376,9 +376,15 @@ export const RunningCalculatorTool: React.FC = () => {
                   <tbody>
                     {splitRows.map((row) => (
                       <tr key={row.kmLabel}>
-                        <td className="mono">{row.kmLabel}</td>
-                        <td className="mono">{row.segPace}</td>
-                        <td className="mono">{row.cumTime}</td>
+                        <td data-label="Titik Jarak" className="mono">
+                          {row.kmLabel}
+                        </td>
+                        <td data-label="Target Pace Segmen" className="mono">
+                          {row.segPace}
+                        </td>
+                        <td data-label="Waktu Kumulatif" className="mono">
+                          {row.cumTime}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -789,10 +795,18 @@ export const RunningCalculatorTool: React.FC = () => {
                 <tbody>
                   {zones.map((z) => (
                     <tr key={z.zone}>
-                      <td style={{ fontWeight: 600 }}>{z.zone}</td>
-                      <td className="mono">{z.hr}</td>
-                      <td className="mono">{z.pace}</td>
-                      <td>{z.purpose}</td>
+                      <td data-label="Zona Latihan" style={{ fontWeight: 600 }}>
+                        {z.zone}
+                      </td>
+                      <td data-label="Detak Jantung" className="mono">
+                        {z.hr}
+                      </td>
+                      <td data-label="Rentang Pace" className="mono">
+                        {z.pace}
+                      </td>
+                      <td data-label="Fungsi Fisiologis" className="td-stack">
+                        <span>{z.purpose}</span>
+                      </td>
                     </tr>
                   ))}
                 </tbody>

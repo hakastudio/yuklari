@@ -1851,7 +1851,13 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
                 <label htmlFor="an-actor-size" className="field-label">
                   Ukuran Karakter &amp; Zoom Jalan
                 </label>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
+                    gap: '8px',
+                  }}
+                >
                   <select
                     id="an-actor-size"
                     className="select-control"
