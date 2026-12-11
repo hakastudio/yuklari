@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yuklari-pwa-v8';
+const CACHE_NAME = 'yuklari-pwa-v9';
 
 const PRECACHE_URLS = [
   '/',

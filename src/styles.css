@@ -1403,11 +1403,27 @@ body {
   display: none;
 }
 
+/* Desktop Website Only Install Control (strictly hidden on Mobile, PWA standalone, and Android APK) */
+.desktop-web-only {
+  display: inline-flex;
+}
+
+html.is-native-apk .desktop-web-only {
+  display: none !important;
+}
+
+@media (display-mode: standalone) {
+  .desktop-web-only {
+    display: none !important;
+  }
+}
+
 /* STATE 2: Tablet & Small Laptop (680px to 1079px) */
 @media (max-width: 1079px) {
+  .desktop-web-only,
   .site-nav-links,
   .site-header-desktop-cta {
-    display: none;
+    display: none !important;
   }
 
   .btn.site-mobile-menu-btn {

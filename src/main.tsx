@@ -10,6 +10,10 @@ const isNativeAndroidApp =
       window.Capacitor?.isNativePlatform?.()
   );
 
+if (typeof document !== 'undefined' && isNativeAndroidApp) {
+  document.documentElement.classList.add('is-native-apk');
+}
+
 if ('serviceWorker' in navigator && !isNativeAndroidApp) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {

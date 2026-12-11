@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { AppViewId, Discipline, GpxRouteItem, ToolId } from '../types';
 import { INDONESIA_REFERENCE_ZONES } from '../data/indonesiaRegions';
 import { GpxScopeSvg } from './GpxScopeSvg';
+import { DesktopInstallButton } from './SiteChrome';
 
 interface BerandaPageProps {
   routes: GpxRouteItem[];
@@ -189,6 +190,7 @@ export const BerandaPage: React.FC<BerandaPageProps> = ({
             >
               Rancang Rute Nusantara
             </button>
+            <DesktopInstallButton className="btn desktop-web-only" />
           </div>
         </div>
 
