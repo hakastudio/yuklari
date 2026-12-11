@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yuklari-pwa-v2';
+const CACHE_NAME = 'yuklari-pwa-v4';
 
 const PRECACHE_URLS = [
   '/',
@@ -52,10 +52,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // HTML page navigations: network-first, fallback to cached shell
+  // HTML page navigations: fresh network-first, fallback to cached shell offline
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();

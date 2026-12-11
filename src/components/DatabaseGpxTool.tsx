@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Discipline, GpxPoint, GpxRouteItem } from '../types';
 import {
   computeTrackStats,
@@ -6,6 +6,14 @@ import {
   parseGpxXml,
   triggerGpxDownload,
 } from '../utils/gpx';
+import {
+  computeOverviewZoom,
+  drawGroundMapTiles,
+  getMapStyleSpec,
+  latLonToWorldPx,
+  MapStyleId,
+  subscribeTileLoads,
+} from '../utils/mapTiles';
 import { GpxScopeSvg } from './GpxScopeSvg';
 import { ModalDialog } from './ModalDialog';
 
@@ -818,6 +826,10 @@ export const DatabaseGpxTool: React.FC<DatabaseGpxToolProps> = ({
           <RouteDetailContent
             route={detailRoute}
             onDownload={() => triggerGpxDownload(detailRoute)}
+            onSendToAnimator={() => {
+              onSendToAnimator(detailRoute);
+              setDetailRoute(null);
+            }}
             onSendToRaceMaster={() => {
               onSendToRaceMaster(detailRoute);
               setDetailRoute(null);
@@ -832,37 +844,155 @@ export const DatabaseGpxTool: React.FC<DatabaseGpxToolProps> = ({
 const RouteDetailContent: React.FC<{
   route: GpxRouteItem;
   onDownload: () => void;
+  onSendToAnimator: () => void;
   onSendToRaceMaster: () => void;
-}> = ({ route, onDownload, onSendToRaceMaster }) => {
+}> = ({ route, onDownload, onSendToAnimator, onSendToRaceMaster }) => {
+  const mapCanvasRef = useRef<HTMLCanvasElement>(null);
+  const [tileTick, setTileTick] = useState<number>(0);
+
+  const detailMapStyle: MapStyleId =
+    route.discipline === 'ROAD' ? 'osm-standard' : 'cyclosm-topo';
+
+  useEffect(() => {
+    return subscribeTileLoads(() => {
+      setTileTick((t) => (t + 1) % 100000);
+    });
+  }, []);
+
+  useEffect(() => {
+    const canvas = mapCanvasRef.current;
+    if (!canvas || route.points.length < 2) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const w = canvas.width;
+    const h = canvas.height;
+    const spec = getMapStyleSpec(detailMapStyle);
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = spec.bgFallback;
+    ctx.fillRect(0, 0, w, h);
+
+    const ov = computeOverviewZoom(
+      route.points,
+      w * 0.84,
+      h * 0.8,
+      spec.maxZoom
+    );
+    const centerWorld = latLonToWorldPx(
+      ov.centerLat,
+      ov.centerLon,
+      ov.tileZoom
+    );
+
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.scale(ov.zoomScale, ov.zoomScale);
+
+    drawGroundMapTiles(
+      ctx,
+      detailMapStyle,
+      ov.tileZoom,
+      centerWorld.wx,
+      centerWorld.wy,
+      w,
+      h,
+      ov.zoomScale,
+      1
+    );
+
+    const invZ = 1 / Math.max(0.3, ov.zoomScale);
+    const projected = route.points.map((pt) => {
+      const wp = latLonToWorldPx(pt.lat, pt.lon, ov.tileZoom);
+      return { x: wp.wx - centerWorld.wx, y: wp.wy - centerWorld.wy };
+    });
+
+    ctx.beginPath();
+    projected.forEach((p, idx) => {
+      if (idx === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    });
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+    ctx.lineWidth = 10 * invZ;
+    ctx.stroke();
+
+    ctx.strokeStyle = '#09273C';
+    ctx.lineWidth = 7.4 * invZ;
+    ctx.stroke();
+
+    ctx.strokeStyle = route.discipline === 'ROAD' ? '#0284C7' : '#EA580C';
+    ctx.lineWidth = 4.6 * invZ;
+    ctx.stroke();
+
+    // Start & Finish Pins
+    const sPt = projected[0];
+    const ePt = projected[projected.length - 1];
+    ctx.fillStyle = '#10B981';
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 2.2 * invZ;
+    ctx.beginPath();
+    ctx.arc(sPt.x, sPt.y, 6.5 * invZ, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#F43F5E';
+    ctx.beginPath();
+    ctx.arc(ePt.x, ePt.y, 6.5 * invZ, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.restore();
+
+    // Attribution badge
+    ctx.font = '500 10px "Plus Jakarta Sans", sans-serif';
+    const attrW = ctx.measureText(spec.attribution).width + 14;
+    ctx.fillStyle = 'rgba(11, 15, 25, 0.78)';
+    ctx.beginPath();
+    ctx.roundRect(w - attrW - 10, h - 24, attrW, 17, 5);
+    ctx.fill();
+    ctx.fillStyle = '#CBD5E1';
+    ctx.textAlign = 'right';
+    ctx.fillText(spec.attribution, w - 17, h - 12);
+  }, [route, detailMapStyle, tileTick]);
+
   const elevations = route.points.map((p) => p.ele);
   const minEle = Math.min(...elevations);
   const maxEle = Math.max(...elevations);
   const eleSpan = Math.max(maxEle - minEle, 10);
 
   const chartW = 560;
-  const chartH = 150;
-  const pad = 20;
+  const chartH = 136;
+  const pad = 18;
 
-  const profilePoints = route.points
-    .map((p, idx) => {
-      const x =
-        pad +
-        (idx / Math.max(route.points.length - 1, 1)) * (chartW - pad * 2);
-      const y =
-        chartH - pad - ((p.ele - minEle) / eleSpan) * (chartH - pad * 2);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
+  const coordList = route.points.map((p, idx) => {
+    const x =
+      pad + (idx / Math.max(route.points.length - 1, 1)) * (chartW - pad * 2);
+    const y =
+      chartH - pad - ((p.ele - minEle) / eleSpan) * (chartH - pad * 2);
+    return { x, y };
+  });
+
+  const profilePoints = coordList
+    .map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`)
     .join(' ');
+  const areaPoints =
+    coordList.length > 1
+      ? `${pad},${chartH - pad} ${profilePoints} ${chartW - pad},${chartH - pad}`
+      : '';
 
   const avgGrade =
     route.distanceKm > 0
       ? ((route.elevGainM / (route.distanceKm * 1000)) * 100).toFixed(1)
       : '0.0';
 
-  // Estimated finish times: Road (6:00/km), Trail GAP (7:00/km + 1 min per 15m gain), Trek Naismith (5km/h + 1h per 600m gain)
   const roadMin = Math.round(route.distanceKm * 6);
   const trailMin = Math.round(route.distanceKm * 7 + route.elevGainM / 15);
-  const trekMin = Math.round((route.distanceKm / 4) * 60 + (route.elevGainM / 600) * 60);
+  const trekMin = Math.round(
+    (route.distanceKm / 4) * 60 + (route.elevGainM / 600) * 60
+  );
 
   const fmtMin = (m: number) => {
     const h = Math.floor(m / 60);
@@ -871,38 +1001,66 @@ const RouteDetailContent: React.FC<{
   };
 
   return (
-    <div style={{ display: 'grid', gap: '16px' }}>
+    <div style={{ display: 'grid', gap: '14px' }}>
       <div className="three-col-grid">
         <div className="inset-box">
-          <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
-            Lokasi & Disiplin
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            Lokasi &amp; Disiplin
           </div>
           <div style={{ fontWeight: 700, marginTop: '2px' }}>
             {route.city} ({route.discipline})
           </div>
         </div>
         <div className="inset-box">
-          <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
-            Rentang Ketinggian
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            Jarak &amp; Gain Elevasi
           </div>
           <div className="mono" style={{ fontWeight: 700, marginTop: '2px' }}>
-            {Math.round(minEle)} - {Math.round(maxEle)} mdpl
+            {route.distanceKm.toFixed(2)} km | +{route.elevGainM} m
           </div>
         </div>
         <div className="inset-box">
-          <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
-            Gradien Tanjakan Rata-Rata
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            Rentang Mdpl &amp; Titik Peta
           </div>
           <div className="mono" style={{ fontWeight: 700, marginTop: '2px' }}>
-            {avgGrade}% ({route.points.length} titik)
+            {Math.round(minEle)}-{Math.round(maxEle)} m ({route.points.length} titik)
           </div>
         </div>
       </div>
 
+      {/* Real Street / Topo Map Preview */}
       <div>
         <div
           style={{
-            fontSize: '0.84rem',
+            fontSize: '0.82rem',
+            fontWeight: 600,
+            marginBottom: '6px',
+            color: 'var(--text-secondary)',
+          }}
+        >
+          Peta Jalur Asli ({route.discipline === 'ROAD' ? 'Peta Jalan OSM' : 'Peta Kontur Gunung'} | Gradien rata-rata {avgGrade}%)
+        </div>
+        <canvas
+          ref={mapCanvasRef}
+          width={640}
+          height={250}
+          aria-label={`Peta jalur asli ${route.title}`}
+          style={{
+            width: '100%',
+            height: 'auto',
+            display: 'block',
+            borderRadius: '10px',
+            border: '1px solid var(--border-control)',
+          }}
+        />
+      </div>
+
+      {/* Elevation Profile Chart */}
+      <div>
+        <div
+          style={{
+            fontSize: '0.82rem',
             fontWeight: 600,
             marginBottom: '6px',
             color: 'var(--text-secondary)',
@@ -922,10 +1080,16 @@ const RouteDetailContent: React.FC<{
           <svg
             viewBox={`0 0 ${chartW} ${chartH}`}
             width="100%"
-            height="150"
+            height="136"
             role="img"
             aria-label={`Grafik profil elevasi ${route.title} dari ${Math.round(minEle)} mdpl hingga ${Math.round(maxEle)} mdpl`}
           >
+            <defs>
+              <linearGradient id="detail-elev-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#B8FF00" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="#B8FF00" stopOpacity="0.02" />
+              </linearGradient>
+            </defs>
             <line
               x1={pad}
               y1={chartH - pad}
@@ -934,6 +1098,9 @@ const RouteDetailContent: React.FC<{
               stroke="var(--scope-grid)"
               strokeWidth="1"
             />
+            {areaPoints && (
+              <polygon points={areaPoints} fill="url(#detail-elev-fill)" />
+            )}
             <polyline
               points={profilePoints}
               fill="none"
@@ -973,7 +1140,7 @@ const RouteDetailContent: React.FC<{
       </div>
 
       {route.note && (
-        <div className="inset-box" style={{ fontSize: '0.88rem' }}>
+        <div className="inset-box" style={{ fontSize: '0.86rem' }}>
           <strong>Catatan Lapangan:</strong> {route.note}
         </div>
       )}
@@ -983,13 +1150,18 @@ const RouteDetailContent: React.FC<{
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'space-between',
-          gap: '10px',
-          paddingTop: '8px',
+          gap: '8px',
+          paddingTop: '4px',
         }}
       >
-        <button type="button" className="btn" onClick={onSendToRaceMaster}>
-          Gunakan di Strategi Race Master
-        </button>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <button type="button" className="btn" onClick={onSendToAnimator}>
+            Buat Video Animasi 3D
+          </button>
+          <button type="button" className="btn" onClick={onSendToRaceMaster}>
+            Strategi Race Master
+          </button>
+        </div>
         <button type="button" className="btn btn-primary" onClick={onDownload}>
           Unduh File .GPX ({route.distanceKm.toFixed(2)} km)
         </button>

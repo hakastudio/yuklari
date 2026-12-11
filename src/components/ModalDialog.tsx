@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 
 interface ModalDialogProps {
   title: string;
@@ -15,6 +16,9 @@ export const ModalDialog: React.FC<ModalDialogProps> = ({
 
   useEffect(() => {
     const prevActive = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -23,13 +27,15 @@ export const ModalDialog: React.FC<ModalDialogProps> = ({
     };
     window.addEventListener('keydown', handleKeyDown);
     dialogRef.current?.focus();
+
     return () => {
+      document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
       prevActive?.focus?.();
     };
   }, [onClose]);
 
-  return (
+  const modalNode = (
     <div
       className="modal-backdrop"
       onClick={(e) => {
@@ -45,18 +51,24 @@ export const ModalDialog: React.FC<ModalDialogProps> = ({
         tabIndex={-1}
       >
         <div className="modal-header">
-          <h2 style={{ margin: 0, fontSize: '1.2rem' }}>{title}</h2>
+          <h2 className="modal-title">{title}</h2>
           <button
             type="button"
             className="btn btn-compact"
             onClick={onClose}
             aria-label="Tutup dialog"
+            style={{ flexShrink: 0 }}
           >
             Tutup (Esc)
           </button>
         </div>
-        {children}
+        <div className="modal-body">{children}</div>
       </div>
     </div>
   );
+
+  if (typeof document !== 'undefined' && document.body) {
+    return createPortal(modalNode, document.body);
+  }
+  return modalNode;
 };
