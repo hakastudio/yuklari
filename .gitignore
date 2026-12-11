@@ -12,6 +12,10 @@ release-apk/
 *.log
 npm-debug.log*
 
+# Keystore & APK signing secrets
+*.jks
+*.keystore
+
 # OS & editor artifacts
 .DS_Store
 Thumbs.db

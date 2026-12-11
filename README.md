@@ -1,142 +1,98 @@
-# yuklari
+<div align="center">
 
-Platform web app (PWA) dan aplikasi Android untuk komunitas **Road Running**, **Trail Running**, dan **Trekking Gunung** di Indonesia.
+<h1>yuklari</h1>
 
-Website resmi: [yuklari.biz.id](https://yuklari.biz.id)
+<p><strong>Aplikasi Android &amp; Web PWA untuk komunitas Road Running, Trail Running, dan Trekking Gunung Nusantara, lengkap dengan Animasi Rute Peta 3D + Audio MP4 serta 10 Perangkat Pelatihan langsung di HP!</strong></p>
 
----
+<p>
+  <a href="https://github.com/hakastudio/yuklari/releases">
+    <img src="https://img.shields.io/badge/DOWNLOAD%20APK-v1.0.0-B8FF00?style=for-the-badge&labelColor=111625" alt="Download APK v1.0.0" />
+  </a>
+  <img src="https://img.shields.io/badge/ANDROID-6.0%2B%20(API%2023%2B)-22E5B6?style=for-the-badge&labelColor=111625" alt="Android 6.0+" />
+  <img src="https://img.shields.io/badge/MODE-ANDROID%20%26%20PWA-38BDF8?style=for-the-badge&labelColor=111625" alt="Mode Android dan PWA" />
+</p>
 
-## Fitur & 10 Perangkat Olahraga Terpadu
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/showcase-1.png" alt="Animasi Rute Peta 3D dan Audio Yuklari" width="260" /><br />
+      <sub><strong>Animasi Rute Peta 3D &amp; Audio</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/showcase-2.png" alt="Karakter 3D Chibi, Peta Asli dan MP4 Stereo" width="260" /><br />
+      <sub><strong>3D Chibi, Peta Asli &amp; MP4 Stereo</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/showcase-3.png" alt="10 Perangkat Lari, Trail dan Gunung" width="260" /><br />
+      <sub><strong>10 Perangkat Lari &amp; Gunung</strong></sub>
+    </td>
+  </tr>
+</table>
 
-1. **Database GPX Nusantara**
-   - Koleksi rute real berbasis jaringan jalan dan jalur pendakian OpenStreetMap / OSRM (Bandar Lampung, Jakarta GBK, Bandung Dago/Tahura, Yogyakarta UGM, Bukit Tunggul, Gunung Butak, Gunung Merbabu, dan Gunung Rinjani).
-   - Dilengkapi pratinjau peta asli, grafik profil elevasi, filter disiplin (`ROAD` / `TRAIL` / `TREK`), pengurutan jarak terdekat GPS, unggah `.GPX`, serta unduh GPX siap pakai ke jam tangan GPS.
-2. **Buat Rute Lari & Trekking Nusantara**
-   - Pembuat rute berbasis koordinat WGS84 dengan zona referensi kota, stadion, kampus, dan gunung se-Indonesia (Sumatera, Jawa, Bali & Nusa Tenggara, Kalimantan, Sulawesi, Maluku & Papua).
-   - Mendukung tombol **Ikuti Jalan Peta Asli (OSM)** agar waypoint menempel langsung ke belokan jalan peta sebenarnya, penanda POI (`WS`, `POS`, `AIR`, `TOP`), dan ekspor `.GPX`.
-3. **Animasi Peta 3D, Karakter Chibi & Audio Video (.MP4 / .WebM)**
-   - Studio pembuat video perjalanan olahraga di atas peta jalan OSM, peta kontur pegunungan (CyclOSM Topo / World Topo), citra satelit 3D Earth, atau peta malam bebas watermark.
-   - Pilihan kamera **3D Miring Diagonal** & **3D Lurus Ikuti Jalan**, tata letak aman untuk **Story 9:16** (Instagram Story, TikTok, WhatsApp Status), serta karakter animasi **3D Chibi** (pelari, pesepeda helm toska, skuter, pendaki trail, motor touring, mobil 4WD).
-   - Mendukung impor file Strava (`.GPX`, `.TCX`, `.GeoJSON`), Strava Polyline, rekaman **Live GPS**, musik stereo bawaan atau unggah lagu sendiri (`.MP3` / `.WAV` / `.M4A`), hingga ekspor **480p - 1440p 2K** dengan audio AAC/Opus.
-4. **Running Calculator**: Kalkulator Pace Road Run, Split 400m/KM, Prediksi Waktu Riegel, Trail **GAP** (Grade Adjusted Pace), Rumus Naismith, dan Zona Detak Jantung Karvonen.
-5. **Buat Program Lari**: Generator program latihan periodisasi multi-minggu (5K s/d Full Marathon, Trail, dan persiapan Trekking) yang dapat dikirim langsung ke kalender.
-6. **Smart Mileage Builder**: Perencana progresi jarak dan elevasi mingguan aman dengan siklus minggu pemulihan (*deload*).
-7. **Form Analisis**: Evaluasi panjang langkah (*stride length*), rasio tinggi badan, cadence sasaran, dan rekomendasi teknik lari/trekking.
-8. **Running Calendar Pro**: Agenda latihan bulanan lokal lengkap dengan ekspor file kalender `.ICS`.
-9. **Coach Trackmaster**: Kalkulator target split lintasan 400m + stopwatch pencatat repetisi langsung.
-10. **Race Master**: Strategi checkpoint, estimasi jam tiba per pos, status aman *Cut-Off Time* (COT), dan rencana nutrisi.
-
----
-
-## Teknologi
-
-- **Frontend**: React 18, TypeScript, Vite 5
-- **Video & Audio Engine**: HTML5 Canvas 2D/2.5D, WebCodecs (`VideoEncoder` / `AudioEncoder`), `mp4-muxer` (H.264 + AAC/Opus), Web Audio API
-- **Peta & Rute**: OpenStreetMap Tiles, CyclOSM Topo, Esri World Topo / Imagery, OSRM Foot Routing
-- **PWA & Hosting**: Service Worker (`public/sw.js`), Web Manifest (`public/manifest.webmanifest`), Cloudflare Workers Static Assets (`wrangler.jsonc`)
-- **Android Native**: Capacitor 7 (`id.biz.yuklari`, proyek native lengkap di folder `android/`)
+</div>
 
 ---
 
-## Menjalankan Pengembangan Web Lokal
+## Download APK
 
-### Menggunakan Deno (direkomendasikan)
+Unduh file `.apk` versi terbaru langsung dari halaman [GitHub Releases](https://github.com/hakastudio/yuklari/releases/tag/v1.0.0):
+
+- `arm64-v8a` (`yuklari-v1.0.0-arm64-v8a.apk`, ~3.2 MB) | Direkomendasikan untuk mayoritas HP Android 64-bit modern
+- `armeabi-v7a` (`yuklari-v1.0.0-armeabi-v7a.apk`, ~3.2 MB) | Untuk HP Android 32-bit / perangkat lawas
+- `universal` (`yuklari-v1.0.0-universal.apk`, ~3.2 MB) | Kompatibel untuk semua arsitektur perangkat
+
+Atau akses langsung versi Web App (PWA) di [yuklari.biz.id](https://yuklari.biz.id).
+
+---
+
+## 10 Perangkat Olahraga Terpadu
+
+1. **Database GPX Nusantara**: Koleksi rute real OpenStreetMap / OSRM untuk kota, stadion, kampus, trail, dan puncak gunung (Bandar Lampung, Jakarta GBK, Bandung Dago/Tahura, Yogyakarta UGM, Bukit Tunggul, Gunung Butak, Gunung Merbabu, dan Gunung Rinjani) lengkap dengan pratinjau peta asli, profil elevasi, serta ekspor `.GPX`.
+2. **Buat Rute Lari & Trekking Nusantara**: Arsitek koordinat WGS84 dengan referensi zona kota/gunung seluruh Indonesia dan tombol **Ikuti Jalan Peta Asli (OSM)**.
+3. **Animasi Peta 3D, Karakter Chibi & Audio Video (.MP4 / .WebM)**:
+   - Peta latar OpenStreetMap, Esri World Topo, OpenTopoMap, Citra Satelit 3D Earth, dan Peta Malam gelap.
+   - Kamera **3D Miring Diagonal** & **3D Lurus Ikuti Jalan**, posisi HUD aman untuk **Story 9:16**, karakter **3D Chibi 360 derajat** (pelari, pesepeda helm toska, skuter, pendaki trail, motor, mobil 4WD).
+   - Impor Strava `.GPX` / `.TCX` / `.GeoJSON`, Strava Polyline, rekaman **Live GPS**, musik stereo tersinkron durasi + unggah lagu sendiri, dan ekspor `480p` hingga `1440p 2K`.
+4. **Running Calculator**: Kalkulator Pace Road, Split 400m/KM, Prediksi Riegel, Trail **GAP**, Rumus Naismith, dan Zona Detak Jantung Karvonen.
+5. **Buat Program Lari**: Program periodisasi 5K s/d Full Marathon, Trail, dan persiapan Trekking dengan kirim otomatis ke kalender.
+6. **Smart Mileage Builder**: Perencana progresi jarak dan tanjakan mingguan aman dengan minggu pemulihan (*deload*).
+7. **Form Analisis**: Evaluasi panjang langkah, rasio tinggi badan, cadence sasaran, dan rekomendasi teknik.
+8. **Running Calendar Pro**: Agenda latihan bulanan lokal lengkap dengan ekspor `.ICS`.
+9. **Coach Trackmaster**: Target split lintasan 400m + stopwatch pencatat repetisi langsung.
+10. **Race Master**: Strategi checkpoint, estimasi jam tiba tiap pos, status *Cut-Off Time* (COT), dan nutrisi.
+
+---
+
+## Build Sendiri Dari Sumber
+
+### Prasyarat Web & Android APK
+
+- **Deno 2+** (atau Node.js 20+)
+- **Java OpenJDK 21** (`JAVA_HOME`)
+- **Android SDK 35** (`ANDROID_HOME`)
+
+### Menjalankan Web Lokal
 
 ```bash
 deno install --node-modules-dir=auto
 deno task dev
 ```
 
-Build produksi:
-
-```bash
-deno task build
-```
-
-### Menggunakan Node.js / npm
-
-```bash
-npm install
-npm run dev
-npm run build
-```
-
----
-
-## Build Aplikasi Android & File .APK
-
-Proyek ini sudah dikonfigurasi menggunakan **Capacitor Android** pada direktori `android/` (ID Paket: `id.biz.yuklari`) dengan dukungan izin sensor GPS (`ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION`), akses jaringan peta, ikon peluncur gelap yuklari, serta splash screen `#070A12`.
-
-### Prasyarat Kompilasi APK
-
-- **Java JDK 17 atau JDK 21**
-- **Android Studio** atau **Android SDK (Command-line Tools)** dengan `ANDROID_HOME` terkonfigurasi
-
-### Opsi 1: Lewat Skrip PowerShell (Windows)
-
-```powershell
-# Membangun dist/, menyinkronkan ke Capacitor Android, dan mengompilasi release-apk/yuklari-debug.apk
-.\scripts\build-apk.ps1 -Variant debug
-```
-
-Untuk varian rilis (`app-release-unsigned.apk`):
+### Kompilasi File APK (arm64-v8a, armeabi-v7a, universal)
 
 ```powershell
 .\scripts\build-apk.ps1 -Variant release
 ```
 
-### Opsi 2: Lewat Android Studio (GUI)
-
-1. Bangun aset web terbaru dan sinkronkan ke proyek Android:
-   ```bash
-   deno task build
-   deno run -A npm:@capacitor/cli sync android
-   ```
-   *(Atau `npm run cap:sync` jika memakai Node.js)*
-2. Buka folder `android/` di **Android Studio** (`npm run cap:open`).
-3. Tunggu sinkronisasi Gradle selesai, lalu pilih menu **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
-4. File `.apk` siap instal berada di `android/app/build/outputs/apk/debug/app-debug.apk`.
-
-### Opsi 3: Lewat Gradle CLI Langsung
-
-```bash
-deno task build
-deno run -A npm:@capacitor/cli sync android
-cd android
-./gradlew assembleDebug
-```
+Hasil `.apk` siap pasang akan tersimpan otomatis ke folder `release-apk/`.
 
 ---
 
 ## Deploy Web ke Cloudflare Workers
 
-Konfigurasi aset statis sudah tersedia di `wrangler.jsonc`:
+Konfigurasi aset statis tersedia di `wrangler.jsonc`:
 
 ```bash
-npm run build
-npx wrangler deploy
-```
-
-Atau hubungkan repositori GitHub `hakastudio/yuklari` ke **Cloudflare Workers Builds** dengan konfigurasi:
-- **Build command**: `npm run build`
-- **Deploy command**: `npx wrangler deploy`
-- **Output / Assets directory**: `./dist`
-
----
-
-## Struktur Direktori
-
-```text
-yuklari/
-|-- android/                 # Proyek native Android Gradle (Capacitor)
-|-- public/                  # Ikon PWA, Service Worker, latar kontur SVG, logo resmi
-|-- scripts/
-|   |-- build-apk.ps1        # Skrip otomatis build dist + sync + compile APK
-|-- src/
-|   |-- components/          # Seluruh 10 tools & halaman informasi situs
-|   |-- data/                # Database GPX real & zona koordinat Nusantara
-|   |-- utils/               # Engine peta 2.5D, audio stereo, aktor 3D Chibi, muxer MP4
-|-- capacitor.config.ts      # Konfigurasi Capacitor Android (id.biz.yuklari)
-|-- package.json
-|-- wrangler.jsonc           # Konfigurasi deploy Cloudflare Workers Static Assets
+deno task build
+deno run -A npm:wrangler deploy
 ```
