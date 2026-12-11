@@ -108,8 +108,18 @@ export const App: React.FC = () => {
 
   const [routes, setRoutes] = useState<GpxRouteItem[]>(() => {
     try {
-      const saved = localStorage.getItem('yuklari-routes-v2');
-      if (saved) return JSON.parse(saved) as GpxRouteItem[];
+      const savedV3 = localStorage.getItem('yuklari-routes-v3');
+      if (savedV3) {
+        const parsed = JSON.parse(savedV3) as GpxRouteItem[];
+        const customOnly = parsed.filter((r) => !r.isSample);
+        return [...customOnly, ...SAMPLE_ROUTES];
+      }
+      const savedV2 = localStorage.getItem('yuklari-routes-v2');
+      if (savedV2) {
+        const parsed = JSON.parse(savedV2) as GpxRouteItem[];
+        const customOnly = parsed.filter((r) => !r.isSample);
+        return [...customOnly, ...SAMPLE_ROUTES];
+      }
     } catch {
       // Fallback to sample routes
     }
@@ -145,7 +155,7 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     try {
-      localStorage.setItem('yuklari-routes-v2', JSON.stringify(routes));
+      localStorage.setItem('yuklari-routes-v3', JSON.stringify(routes));
     } catch {
       // Ignore quota errors
     }

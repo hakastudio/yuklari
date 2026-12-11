@@ -135,10 +135,20 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
     () => defaultRoute?.id ?? ''
   );
 
-  // Map Style, Camera 2.5D Follow, Route Color & HUD Mode (defaults match uploaded reference screenshots)
-  const [mapStyle, setMapStyle] = useState<MapStyleId>('osm-standard');
+  // Map Style, Camera 2.5D Follow, Route Color & HUD Mode
+  const [mapStyle, setMapStyle] = useState<MapStyleId>(() =>
+    defaultRoute?.discipline === 'TREK' || defaultRoute?.discipline === 'TRAIL'
+      ? 'cyclosm-topo'
+      : 'osm-standard'
+  );
   const [cameraMode, setCameraMode] = useState<CameraMode>('chase-iso');
-  const [followZoomMeters, setFollowZoomMeters] = useState<number>(340);
+  const [followZoomMeters, setFollowZoomMeters] = useState<number>(() =>
+    defaultRoute?.discipline === 'TREK'
+      ? 950
+      : defaultRoute?.discipline === 'TRAIL'
+      ? 680
+      : 340
+  );
   const [routeColor, setRouteColor] = useState<RouteColorId>('navy-classic');
   const [hudMode, setHudMode] = useState<HudModeId>('compact');
 
@@ -228,6 +238,16 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
     setLocationLabel(initialRoute.city);
     setDiscipline(initialRoute.discipline);
     setActorKind(defaultActorForDiscipline(initialRoute.discipline));
+    if (initialRoute.discipline === 'TREK') {
+      setMapStyle('cyclosm-topo');
+      setFollowZoomMeters(950);
+    } else if (initialRoute.discipline === 'TRAIL') {
+      setMapStyle('cyclosm-topo');
+      setFollowZoomMeters(680);
+    } else {
+      setMapStyle('osm-standard');
+      setFollowZoomMeters(340);
+    }
     setProgress(0);
     startOffsetProgressRef.current = 0;
     animStartRef.current = null;
@@ -432,7 +452,14 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
       const isLandscape = w > h;
       const styleSpec = getMapStyleSpec(mapStyle);
       const routePalette = ROUTE_COLOR_THEMES[routeColor];
-      const isDarkBase = mapStyle === 'carto-dark' || mapStyle === 'radar-dark';
+      const isDarkBase =
+        mapStyle === 'osm-night' ||
+        mapStyle === 'radar-dark' ||
+        mapStyle === 'esri-satellite';
+      const isMountainMap =
+        mapStyle === 'cyclosm-topo' ||
+        mapStyle === 'esri-topo' ||
+        mapStyle === 'esri-satellite';
 
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = styleSpec.bgFallback;
@@ -630,6 +657,13 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
 
+        // Bright contrast rim on contour/forest mountain maps so the route never blends into contour lines or trees
+        if (isMountainMap) {
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.84)';
+          ctx.lineWidth = 12.2 * u * invZ;
+          ctx.stroke();
+        }
+
         // Outer border casing
         ctx.strokeStyle = routePalette.casing;
         ctx.lineWidth = 9.2 * u * invZ;
@@ -717,30 +751,43 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
         }
       );
 
-      // ==================== 3. ATTRIBUTION PILL (REQUIRED FOR OSM / CARTO) ====================
+      // ==================== 3. STORY SAFE-ZONE OFFSETS & ATTRIBUTION PILL ====================
+      const isVerticalStory = h / w >= 1.55; // 9:16 Story / Reels / WA Status
+      const isPortraitFeed = !isVerticalStory && h > w; // 4:5 Portrait
+      const topSafeY = isVerticalStory
+        ? 106 * u
+        : isPortraitFeed
+        ? 40 * u
+        : 22 * u;
+      const bottomSafeMargin = isVerticalStory ? 72 * u : 16 * u;
+
+      const botH =
+        hudMode === 'full-telemetry'
+          ? (isLandscape ? 142 : 204) * u
+          : (isLandscape ? 58 : 68) * u;
+      const hudY = h - botH - bottomSafeMargin;
+
       ctx.font = `500 ${Math.round(9.5 * u)}px "Plus Jakarta Sans", sans-serif`;
       const attrText = styleSpec.attribution;
       const attrW = ctx.measureText(attrText).width + 14 * u;
       const attrY =
         hudMode === 'clean-map'
-          ? h - 24 * u
-          : hudMode === 'compact'
-          ? h - (isLandscape ? 82 : 96) * u
-          : h - (isLandscape ? 168 : 236) * u;
+          ? h - (isVerticalStory ? 68 : 24) * u
+          : hudY - 22 * u;
 
       ctx.fillStyle = 'rgba(13, 17, 29, 0.72)';
       ctx.beginPath();
-      ctx.roundRect(w - attrW - 14 * u, attrY, attrW, 17 * u, 5 * u);
+      ctx.roundRect(w - attrW - 16 * u, attrY, attrW, 17 * u, 5 * u);
       ctx.fill();
       ctx.fillStyle = '#CBD5E1';
       ctx.textAlign = 'right';
-      ctx.fillText(attrText, w - 21 * u, attrY + 12 * u);
+      ctx.fillText(attrText, w - 23 * u, attrY + 12 * u);
 
       if (hudMode === 'clean-map') {
         return;
       }
 
-      // ==================== 4. FLOATING TRANSLUCENT TOP & BOTTOM HUD ====================
+      // ==================== 4. FLOATING TRANSLUCENT TOP & BOTTOM HUD (STORY SAFE) ====================
       const liveElapsed = Math.round(clampedP * effectiveDurationSec);
       const isVehicleOrBike =
         actorKind === 'bicycle' ||
@@ -748,14 +795,14 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
         actorKind === 'motorcycle' ||
         actorKind === 'car';
 
-      // Top Floating Pill Card
+      // Top Floating Pill Card positioned safely below IG Story / WA Status / TikTok header bars
       const topCardX = 16 * u;
-      const topCardY = 16 * u;
+      const topCardY = topSafeY;
       const topCardW = w - 32 * u;
-      const topCardH = 68 * u;
+      const topCardH = 70 * u;
 
-      ctx.fillStyle = 'rgba(11, 15, 25, 0.84)';
-      ctx.strokeStyle = 'rgba(148, 163, 196, 0.28)';
+      ctx.fillStyle = 'rgba(11, 15, 25, 0.86)';
+      ctx.strokeStyle = 'rgba(148, 163, 196, 0.3)';
       ctx.lineWidth = 1.2 * u;
       ctx.beginPath();
       ctx.roundRect(topCardX, topCardY, topCardW, topCardH, 14 * u);
@@ -804,25 +851,32 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
       ctx.textAlign = 'center';
       ctx.fillText(modeBadgeText, w - 67 * u, topCardY + 24 * u);
 
+      // Pixel-width aware title fitting so titles utilize the full card width cleanly
       ctx.textAlign = 'left';
       ctx.fillStyle = '#F8FAFC';
-      ctx.font = `700 ${Math.round(15.5 * u)}px "Plus Jakarta Sans", sans-serif`;
-      const maxChars = isLandscape ? 58 : 34;
-      const clippedTitle =
-        activityTitle.length > maxChars
-          ? `${activityTitle.slice(0, maxChars - 1)}...`
-          : activityTitle;
-      ctx.fillText(clippedTitle, topCardX + 16 * u, topCardY + 47 * u);
+      ctx.font = `700 ${Math.round(15 * u)}px "Plus Jakarta Sans", sans-serif`;
+      const maxTitleWidth = topCardW - 32 * u;
+      let fittedTitle = activityTitle;
+      if (ctx.measureText(fittedTitle).width > maxTitleWidth) {
+        while (
+          fittedTitle.length > 8 &&
+          ctx.measureText(`${fittedTitle}...`).width > maxTitleWidth
+        ) {
+          fittedTitle = fittedTitle.slice(0, -1);
+        }
+        fittedTitle = `${fittedTitle.trimEnd()}...`;
+      }
+      ctx.fillText(fittedTitle, topCardX + 16 * u, topCardY + 48 * u);
 
       ctx.fillStyle = '#94A3B8';
       ctx.font = `500 ${Math.round(11 * u)}px "Plus Jakarta Sans", sans-serif`;
       ctx.fillText(
         `${locationLabel}  |  ${runnerName}`,
         topCardX + 16 * u,
-        topCardY + 62 * u
+        topCardY + 63 * u
       );
 
-      // Bottom Floating Telemetry Card
+      // Bottom Floating Telemetry Card (positioned safely above Story reply bar)
       const metrics = [
         { label: 'JARAK', value: `${currentPt.cumKm.toFixed(2)} km` },
         { label: 'WAKTU', value: fmtClockDuration(liveElapsed) },
@@ -836,12 +890,6 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
             : `+${Math.round(currentPt.cumGainM)} m`,
         },
       ];
-
-      const botH =
-        hudMode === 'full-telemetry'
-          ? (isLandscape ? 142 : 204) * u
-          : (isLandscape ? 58 : 68) * u;
-      const hudY = h - botH - 14 * u;
 
       ctx.fillStyle = 'rgba(11, 15, 25, 0.86)';
       ctx.strokeStyle = 'rgba(148, 163, 196, 0.28)';
@@ -1249,6 +1297,16 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
     setLocationLabel(found.city);
     setDiscipline(found.discipline);
     setActorKind(defaultActorForDiscipline(found.discipline));
+    if (found.discipline === 'TREK') {
+      setMapStyle('cyclosm-topo');
+      setFollowZoomMeters(950);
+    } else if (found.discipline === 'TRAIL') {
+      setMapStyle('cyclosm-topo');
+      setFollowZoomMeters(680);
+    } else {
+      setMapStyle('osm-standard');
+      setFollowZoomMeters(340);
+    }
     startOffsetProgressRef.current = 0;
     setProgress(0);
     animStartRef.current = null;
@@ -1272,6 +1330,18 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
         lower.endsWith('.json') || lower.endsWith('.geojson')
           ? parseStravaTextData(text)
           : parseGpxXml(text);
+
+      const parsedStats = computeTrackStats(parsed.points);
+      const maxElevation = parsed.points.reduce(
+        (acc, pt) => Math.max(acc, pt.ele),
+        0
+      );
+      if (parsedStats.elevGainM >= 260 || maxElevation >= 850) {
+        setDiscipline('TREK');
+        setActorKind('trail-hiker');
+        setMapStyle('cyclosm-topo');
+        setFollowZoomMeters(950);
+      }
 
       setActivePoints(parsed.points);
       const cleanName = file.name.replace(/\.[^/.]+$/, '');
@@ -1302,6 +1372,18 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
     userHasInteractedRef.current = true;
     try {
       const parsed = parseStravaTextData(stravaPasteText);
+      const parsedStats = computeTrackStats(parsed.points);
+      const maxElevation = parsed.points.reduce(
+        (acc, pt) => Math.max(acc, pt.ele),
+        0
+      );
+      if (parsedStats.elevGainM >= 260 || maxElevation >= 850) {
+        setDiscipline('TREK');
+        setActorKind('trail-hiker');
+        setMapStyle('cyclosm-topo');
+        setFollowZoomMeters(950);
+      }
+
       setActivePoints(parsed.points);
       if (parsed.name) setActivityTitle(parsed.name);
       startOffsetProgressRef.current = 0;
@@ -1795,8 +1877,9 @@ export const AnimasiLariTool: React.FC<AnimasiLariToolProps> = ({
                   >
                     <option value={210}>Zoom Dekat</option>
                     <option value={340}>Zoom Jalan</option>
-                    <option value={560}>Zoom Kota</option>
-                    <option value={950}>Zoom Luas</option>
+                    <option value={680}>Zoom Trail</option>
+                    <option value={950}>Zoom Gunung</option>
+                    <option value={1450}>Zoom Punggungan</option>
                   </select>
                 </div>
               </div>

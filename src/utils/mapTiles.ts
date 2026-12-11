@@ -2,9 +2,10 @@ import { GpxPoint } from '../types';
 
 export type MapStyleId =
   | 'osm-standard'
-  | 'carto-voyager'
-  | 'opentopomap'
-  | 'carto-dark'
+  | 'cyclosm-topo'
+  | 'esri-topo'
+  | 'esri-satellite'
+  | 'osm-night'
   | 'radar-dark';
 
 export interface MapStyleOption {
@@ -19,35 +20,43 @@ export interface MapStyleOption {
 export const MAP_STYLE_OPTIONS: MapStyleOption[] = [
   {
     id: 'osm-standard',
-    label: 'Peta Jalan Klasik OSM (Seperti Gambar)',
+    label: 'Peta Jalan Klasik OSM (Perkotaan)',
     attribution: '(c) OpenStreetMap contributors',
     maxZoom: 18,
     bgFallback: '#EFECE6',
     gridColor: 'rgba(100, 116, 139, 0.16)',
   },
   {
-    id: 'carto-voyager',
-    label: 'Peta Jalan Cerah Modern (Voyager)',
-    attribution: '(c) OpenStreetMap, (c) CARTO',
-    maxZoom: 18,
-    bgFallback: '#F4F3EF',
-    gridColor: 'rgba(100, 116, 139, 0.14)',
+    id: 'cyclosm-topo',
+    label: 'Peta Kontur & Jalur Pendakian Gunung (Topo)',
+    attribution: '(c) OpenStreetMap, CyclOSM',
+    maxZoom: 17,
+    bgFallback: '#E9EFE4',
+    gridColor: 'rgba(71, 85, 105, 0.16)',
   },
   {
-    id: 'opentopomap',
-    label: 'Peta Kontur Gunung & Trail (Topo)',
-    attribution: '(c) OpenStreetMap, OpenTopoMap',
+    id: 'esri-topo',
+    label: 'Peta Relief Pegunungan & Lembah (World Topo)',
+    attribution: 'Tiles (c) Esri World Topo',
     maxZoom: 16,
-    bgFallback: '#EAE7DC',
-    gridColor: 'rgba(100, 116, 139, 0.16)',
+    bgFallback: '#EBE9E1',
+    gridColor: 'rgba(71, 85, 105, 0.15)',
   },
   {
-    id: 'carto-dark',
-    label: 'Peta Jalan Malam Gelap (Dark Map)',
-    attribution: '(c) OpenStreetMap, (c) CARTO',
+    id: 'esri-satellite',
+    label: 'Citra Satelit Hutan & Gunung (3D Earth)',
+    attribution: 'Imagery (c) Esri World Imagery',
+    maxZoom: 17,
+    bgFallback: '#13261C',
+    gridColor: 'rgba(203, 213, 225, 0.14)',
+  },
+  {
+    id: 'osm-night',
+    label: 'Peta Jalan Malam Gelap (Tanpa Watermark)',
+    attribution: '(c) OpenStreetMap contributors',
     maxZoom: 18,
-    bgFallback: '#0E131F',
-    gridColor: 'rgba(148, 163, 196, 0.12)',
+    bgFallback: '#0C111D',
+    gridColor: 'rgba(148, 163, 196, 0.14)',
   },
   {
     id: 'radar-dark',
@@ -72,7 +81,8 @@ export function buildTileUrl(
   styleId: MapStyleId,
   z: number,
   x: number,
-  y: number
+  y: number,
+  useBackup = false
 ): string | null {
   if (styleId === 'radar-dark') return null;
   const maxTile = 1 << z;
@@ -80,24 +90,26 @@ export function buildTileUrl(
   if (y < 0 || y >= maxTile) return null;
   const sub = SUBDOMAINS[Math.abs(wrappedX + y) % SUBDOMAINS.length];
 
+  if (useBackup) {
+    // Reliable global ArcGIS World Topo backup if community topo server is busy
+    return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/${z}/${y}/${wrappedX}`;
+  }
+
   switch (styleId) {
     case 'osm-standard':
+    case 'osm-night':
       return `https://tile.openstreetmap.org/${z}/${wrappedX}/${y}.png`;
-    case 'carto-voyager':
-      return `https://${sub}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${wrappedX}/${y}.png`;
-    case 'opentopomap':
-      return `https://${sub}.tile.opentopomap.org/${z}/${wrappedX}/${y}.png`;
-    case 'carto-dark':
-      return `https://${sub}.basemaps.cartocdn.com/dark_all/${z}/${wrappedX}/${y}.png`;
+    case 'cyclosm-topo':
+      return `https://${sub}.tile-cyclosm.openstreetmap.fr/cyclosm/${z}/${wrappedX}/${y}.png`;
+    case 'esri-topo':
+      return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/${z}/${y}/${wrappedX}`;
+    case 'esri-satellite':
+      return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${wrappedX}`;
     default:
       return null;
   }
 }
 
-/**
- * Converts (lat, lon) into global Web Mercator pixel coordinates at integer zoom `z`
- * where the world is (256 * 2^z) x (256 * 2^z) pixels.
- */
 export function latLonToWorldPx(
   lat: number,
   lon: number,
@@ -112,18 +124,11 @@ export function latLonToWorldPx(
   return { wx, wy };
 }
 
-/**
- * Meters per Web Mercator pixel at latitude `lat` and integer zoom `z`.
- */
 export function metersPerPixelAtLat(lat: number, z: number): number {
   const cosLat = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
   return (156543.03392 * cosLat) / Math.pow(2, z);
 }
 
-/**
- * Picks optimal integer tile zoom + smooth fractional scale factor so a desired ground view radius (in meters)
- * fills the target viewport cleanly with crisp street labels.
- */
 export function computeZoomForMetersSpan(
   centerLat: number,
   targetMetersAcrossShortEdge: number,
@@ -136,20 +141,13 @@ export function computeZoomForMetersSpan(
   );
   const cosLat = Math.max(0.2, Math.cos((centerLat * Math.PI) / 180));
   const exactZoom = Math.log2((156543.03392 * cosLat) / desiredMpp);
-  const tileZoom = Math.max(
-    4,
-    Math.min(maxZoom, Math.round(exactZoom))
-  );
+  const tileZoom = Math.max(4, Math.min(maxZoom, Math.round(exactZoom)));
   const actualMpp = metersPerPixelAtLat(centerLat, tileZoom);
-  // Scale factor applied to 256px tiles on canvas (typically between 0.72 and 1.65 for crispness)
   const rawScale = actualMpp / desiredMpp;
   const zoomScale = Math.max(0.55, Math.min(2.4, rawScale));
   return { tileZoom, zoomScale };
 }
 
-/**
- * Picks optimal integer tile zoom + scale to fit an entire route bounding box in overview mode.
- */
 export function computeOverviewZoom(
   points: GpxPoint[],
   availW: number,
@@ -200,9 +198,11 @@ export function computeOverviewZoom(
   return { tileZoom: chosenZ, zoomScale, centerLat, centerLon };
 }
 
+type DrawableTileSource = HTMLImageElement | HTMLCanvasElement;
+
 interface TileCacheEntry {
   status: 'loading' | 'ready' | 'error';
-  img: HTMLImageElement;
+  drawable: DrawableTileSource | null;
   promise: Promise<void>;
 }
 
@@ -220,73 +220,109 @@ function notifyTileLoaded(): void {
   tileLoadListeners.forEach((cb) => cb());
 }
 
+/**
+ * Converts a standard CORS-clean OSM tile into a watermark-free Midnight Navy dark-mode street tile.
+ */
+function buildDarkMapCanvasTile(img: HTMLImageElement): DrawableTileSource {
+  const c = document.createElement('canvas');
+  c.width = TILE_SIZE;
+  c.height = TILE_SIZE;
+  const ctx = c.getContext('2d');
+  if (!ctx) return img;
+
+  ctx.filter =
+    'invert(0.92) hue-rotate(186deg) saturate(0.82) brightness(0.86) contrast(1.04)';
+  ctx.drawImage(img, 0, 0, TILE_SIZE, TILE_SIZE);
+  ctx.filter = 'none';
+  return c;
+}
+
 function ensureTileEntry(
   styleId: MapStyleId,
   z: number,
   tx: number,
   ty: number
 ): TileCacheEntry | null {
-  const url = buildTileUrl(styleId, z, tx, ty);
-  if (!url) return null;
+  const primaryUrl = buildTileUrl(styleId, z, tx, ty, false);
+  if (!primaryUrl) return null;
 
-  const existing = tileCache.get(url);
+  const cacheKey = `${styleId}:${z}:${tx}:${ty}`;
+  const existing = tileCache.get(cacheKey);
   if (existing) return existing;
 
-  // Prune cache gently if user explores hundreds of tiles across many cities
-  if (tileCache.size > 480) {
+  if (tileCache.size > 520) {
     const firstKey = tileCache.keys().next().value;
     if (firstKey) tileCache.delete(firstKey);
   }
 
-  const img = new Image();
-  img.crossOrigin = 'anonymous';
-  img.decoding = 'async';
-
   let entry!: TileCacheEntry;
-  const promise = new Promise<void>((resolve) => {
-    const timeoutId = window.setTimeout(() => {
-      if (entry.status === 'loading') {
-        entry.status = 'error';
-      }
-      resolve();
-    }, 6500);
 
-    img.onload = () => {
-      window.clearTimeout(timeoutId);
-      entry.status = 'ready';
-      notifyTileLoaded();
-      resolve();
-    };
-    img.onerror = () => {
-      window.clearTimeout(timeoutId);
-      entry.status = 'error';
-      resolve();
-    };
-  });
+  const loadWithUrl = (url: string, allowBackupRetry: boolean) =>
+    new Promise<void>((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.decoding = 'async';
+
+      const timeoutId = window.setTimeout(() => {
+        img.onload = null;
+        img.onerror = null;
+        if (allowBackupRetry) {
+          const backupUrl = buildTileUrl(styleId, Math.min(16, z), tx, ty, true);
+          if (backupUrl && z <= 16) {
+            loadWithUrl(backupUrl, false).then(resolve);
+            return;
+          }
+        }
+        entry.status = 'error';
+        resolve();
+      }, 6000);
+
+      img.onload = () => {
+        window.clearTimeout(timeoutId);
+        entry.drawable =
+          styleId === 'osm-night' ? buildDarkMapCanvasTile(img) : img;
+        entry.status = 'ready';
+        notifyTileLoaded();
+        resolve();
+      };
+
+      img.onerror = () => {
+        window.clearTimeout(timeoutId);
+        if (allowBackupRetry && z <= 16) {
+          const backupUrl = buildTileUrl(styleId, z, tx, ty, true);
+          if (backupUrl && backupUrl !== url) {
+            loadWithUrl(backupUrl, false).then(resolve);
+            return;
+          }
+        }
+        entry.status = 'error';
+        resolve();
+      };
+
+      img.src = url;
+    });
+
+  const allowBackup = styleId === 'cyclosm-topo';
+  const promise = loadWithUrl(primaryUrl, allowBackup);
 
   entry = {
     status: 'loading',
-    img,
+    drawable: null,
     promise,
   };
-  tileCache.set(url, entry);
-  img.src = url;
+  tileCache.set(cacheKey, entry);
   return entry;
 }
 
-/**
- * Returns the loaded CORS-clean HTMLImageElement if ready, or triggers background load.
- * If exact zoom tile is still loading, checks parent zoom (z - 1) for instant progressive fallback!
- */
 export function getOrRequestTile(
   styleId: MapStyleId,
   z: number,
   tx: number,
   ty: number
 ): {
-  img: HTMLImageElement | null;
+  drawable: DrawableTileSource | null;
   parentFallback?: {
-    img: HTMLImageElement;
+    drawable: DrawableTileSource;
     sx: number;
     sy: number;
     sw: number;
@@ -294,42 +330,39 @@ export function getOrRequestTile(
   };
 } {
   const entry = ensureTileEntry(styleId, z, tx, ty);
-  if (entry && entry.status === 'ready') {
-    return { img: entry.img };
+  if (entry && entry.status === 'ready' && entry.drawable) {
+    return { drawable: entry.drawable };
   }
 
-  // Check parent tile (z - 1) if already cached for zero-flicker progressive display
-  if (z > 4) {
-    const parentZ = z - 1;
-    const ptx = Math.floor(tx / 2);
-    const pty = Math.floor(ty / 2);
-    const parentUrl = buildTileUrl(styleId, parentZ, ptx, pty);
-    if (parentUrl) {
-      const parentEntry = tileCache.get(parentUrl);
-      if (parentEntry && parentEntry.status === 'ready') {
-        const quadX = ((tx % 2) + 2) % 2;
-        const quadY = ((ty % 2) + 2) % 2;
-        return {
-          img: null,
-          parentFallback: {
-            img: parentEntry.img,
-            sx: quadX * 128,
-            sy: quadY * 128,
-            sw: 128,
-            sh: 128,
-          },
-        };
-      }
+  // Check parent tile (z - 1 or z - 2) for progressive display on mountain zooms
+  for (let stepUp = 1; stepUp <= 2; stepUp++) {
+    const parentZ = z - stepUp;
+    if (parentZ < 4) break;
+    const factor = 1 << stepUp;
+    const ptx = Math.floor(tx / factor);
+    const pty = Math.floor(ty / factor);
+    const parentKey = `${styleId}:${parentZ}:${ptx}:${pty}`;
+    const parentEntry = tileCache.get(parentKey);
+    if (parentEntry && parentEntry.status === 'ready' && parentEntry.drawable) {
+      const subSize = TILE_SIZE / factor;
+      const qx = ((tx % factor) + factor) % factor;
+      const qy = ((ty % factor) + factor) % factor;
+      return {
+        drawable: null,
+        parentFallback: {
+          drawable: parentEntry.drawable,
+          sx: qx * subSize,
+          sy: qy * subSize,
+          sw: subSize,
+          sh: subSize,
+        },
+      };
     }
   }
 
-  return { img: null };
+  return { drawable: null };
 }
 
-/**
- * Computes all tile coordinates (tx, ty) visible around world center `(centerWx, centerWy)`
- * given canvas dimensions, zoomScale, pitchSquash, and arbitrary 360-degree map rotation.
- */
 export function getVisibleTileRange(
   centerWx: number,
   centerWy: number,
@@ -339,9 +372,8 @@ export function getVisibleTileRange(
   pitchSquash: number,
   z: number
 ): { minTx: number; maxTx: number; minTy: number; maxTy: number } {
-  // Worst-case unrotated radius in world pixels considering diagonal + pitch foreshortening + camera vertical offset
   const effW = canvasW / Math.max(0.35, zoomScale);
-  const effH = (canvasH * 1.32) / Math.max(0.35, zoomScale * pitchSquash);
+  const effH = (canvasH * 1.35) / Math.max(0.35, zoomScale * pitchSquash);
   const halfDiagWorldPx = Math.hypot(effW, effH) * 0.56 + 64;
 
   const maxTile = (1 << z) - 1;
@@ -359,10 +391,6 @@ export function getVisibleTileRange(
   return { minTx, maxTx, minTy, maxTy };
 }
 
-/**
- * Draws the Web Mercator tile layer inside the active ground-plane transform
- * (where origin (0,0) in canvas space corresponds to `(centerWx, centerWy)` in world pixels!).
- */
 export function drawGroundMapTiles(
   ctx: CanvasRenderingContext2D,
   styleId: MapStyleId,
@@ -386,7 +414,6 @@ export function drawGroundMapTiles(
   );
 
   if (styleId === 'radar-dark') {
-    // Draw subtle world-anchored coordinate grid so camera motion still feels grounded offline
     ctx.strokeStyle = spec.gridColor;
     ctx.lineWidth = 1 / Math.max(0.5, zoomScale);
     for (let tx = range.minTx; tx <= range.maxTx + 1; tx++) {
@@ -410,16 +437,15 @@ export function drawGroundMapTiles(
     for (let tx = range.minTx; tx <= range.maxTx; tx++) {
       const dx = tx * TILE_SIZE - centerWx;
       const dy = ty * TILE_SIZE - centerWy;
-      // Draw 0.6px overlap to eliminate hairline seams on rotated/tilted 2.5D canvases
       const drawSize = TILE_SIZE + 0.65;
 
       const res = getOrRequestTile(styleId, z, tx, ty);
-      if (res.img) {
-        ctx.drawImage(res.img, dx, dy, drawSize, drawSize);
+      if (res.drawable) {
+        ctx.drawImage(res.drawable, dx, dy, drawSize, drawSize);
       } else if (res.parentFallback) {
         const pf = res.parentFallback;
         ctx.drawImage(
-          pf.img,
+          pf.drawable,
           pf.sx,
           pf.sy,
           pf.sw,
@@ -440,10 +466,6 @@ export function drawGroundMapTiles(
   }
 }
 
-/**
- * Prefetches all map tiles needed across the entire video timeline before encoding MP4/WebM,
- * guaranteeing crisp, complete street maps on every exported frame.
- */
 export async function prefetchTilesForVideoExport(params: {
   styleId: MapStyleId;
   sampleWorldCenters: Array<{ wx: number; wy: number }>;
@@ -484,7 +506,6 @@ export async function prefetchTilesForVideoExport(params: {
         if (!uniqueCoords.has(key)) {
           uniqueCoords.set(key, { tx, ty });
         }
-        // Cap prefetch count to keep export fast and polite to tile servers
         if (uniqueCoords.size >= 140) break;
       }
       if (uniqueCoords.size >= 140) break;
@@ -499,21 +520,23 @@ export async function prefetchTilesForVideoExport(params: {
   const total = list.length;
   onTileProgress?.(0, total);
 
-  // Load in polite concurrency batches of 6
   const concurrency = 6;
   let cursor = 0;
-  const workers = Array.from({ length: Math.min(concurrency, total) }, async () => {
-    while (cursor < total) {
-      const idx = cursor++;
-      const item = list[idx];
-      const entry = ensureTileEntry(styleId, tileZoom, item.tx, item.ty);
-      if (entry && entry.status === 'loading') {
-        await entry.promise;
+  const workers = Array.from(
+    { length: Math.min(concurrency, total) },
+    async () => {
+      while (cursor < total) {
+        const idx = cursor++;
+        const item = list[idx];
+        const entry = ensureTileEntry(styleId, tileZoom, item.tx, item.ty);
+        if (entry && entry.status === 'loading') {
+          await entry.promise;
+        }
+        done++;
+        onTileProgress?.(done, total);
       }
-      done++;
-      onTileProgress?.(done, total);
     }
-  });
+  );
 
   await Promise.all(workers);
 }
