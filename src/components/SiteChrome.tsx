@@ -101,7 +101,7 @@ export const DesktopInstallButton: React.FC<DesktopInstallButtonProps> = ({
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                     <a
                       href={ANDROID_APK_DOWNLOADS.arm64}
-                      target="_blank"
+                      download="yuklari-v1.1.0-arm64-v8a.apk"
                       rel="noopener noreferrer"
                       className="btn btn-primary btn-compact"
                       style={{ textDecoration: 'none' }}
@@ -110,21 +110,12 @@ export const DesktopInstallButton: React.FC<DesktopInstallButtonProps> = ({
                     </a>
                     <a
                       href={ANDROID_APK_DOWNLOADS.universal}
-                      target="_blank"
+                      download="yuklari-v1.1.0-universal.apk"
                       rel="noopener noreferrer"
                       className="btn btn-compact"
                       style={{ textDecoration: 'none' }}
                     >
                       Unduh APK Universal
-                    </a>
-                    <a
-                      href={ANDROID_APK_DOWNLOADS.releasePage}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-compact"
-                      style={{ textDecoration: 'none' }}
-                    >
-                      Halaman Rilis GitHub
                     </a>
                   </div>
                 </div>

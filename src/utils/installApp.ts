@@ -9,7 +9,6 @@ const APK_RELEASE_BASE =
   'https://github.com/hakastudio/yuklari/releases/download/v1.1.0';
 
 export const ANDROID_APK_DOWNLOADS = {
-  releasePage: 'https://github.com/hakastudio/yuklari/releases/tag/v1.1.0',
   arm64: `${APK_RELEASE_BASE}/yuklari-v1.1.0-arm64-v8a.apk`,
   armeabi: `${APK_RELEASE_BASE}/yuklari-v1.1.0-armeabi-v7a.apk`,
   universal: `${APK_RELEASE_BASE}/yuklari-v1.1.0-universal.apk`,
